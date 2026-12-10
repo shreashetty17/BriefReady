@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BriefReady — Project brief workspace</title><link rel="stylesheet" href="./styles.css"></head>
+<body>
+<header><div class="top"><a class="brand" href="./"><span class="logo" aria-hidden="true">◈</span> BriefReady</a><nav aria-label="Workflow"><a href="#request">Request</a><a href="#review">Review</a><a href="#brief">Brief</a></nav></div></header>
+<main>
+<section class="intro"><div class="kicker">PROJECT BRIEF WORKSPACE</div><h1>Get clear before<br>you build<span>.</span></h1><p>Turn a client message into a clear scope, focused questions, and a brief you can share.</p></section>
+<div class="workspace">
+<div class="left">
+<section class="card" id="request"><div class="section-label">01 / INTAKE</div><h2>Client request</h2><p>Paste the original message to see what’s agreed and what still needs an answer.</p>
+<form id="intake"><label class="sr" for="message">Client message</label><textarea id="message" required maxlength="12000" rows="6" placeholder="Paste the client’s message here…"></textarea><div class="actions"><button>Review request <span aria-hidden="true">↗</span></button><button type="button" class="quiet" id="example">Try bakery example</button></div></form></section>
+<section class="card" id="source-card" hidden><div class="section-label">EVIDENCELOCK</div><h2>Source message</h2><div class="source" id="source"></div><p class="hint">Select a requirement to highlight its exact wording.</p><div id="history"></div></section>
+</div>
+<div class="right">
+<section class="card" id="review"><div class="section-label">02 / EVIDENCELOCK</div><h2>Requirement review</h2><p id="empty">Review a request to see confirmed requirements, unclear wording, and missing decisions.</p><div id="results" hidden><div id="counts"></div><p id="readiness" class="hint"></p><div id="rows"></div></div></section>
+<section class="card" id="questions" hidden><div class="section-label">CLARITYLOOP</div><h2>Client questions</h2><ol id="question-list"></ol><button type="button" class="quiet" id="copy-questions">Copy questions</button>
+<form id="reply-form"><label for="field">Decision to clarify</label><select id="field" required></select><label for="reply">Actual client reply</label><textarea id="reply" rows="3" required maxlength="12000" placeholder="Paste the client’s answer…"></textarea><button>Review reply</button></form><div id="pending" hidden><p id="pending-text"></p><div class="actions"><button id="apply" type="button">Apply reply</button><button id="cancel-reply" class="quiet" type="button">Cancel</button></div></div><button id="undo" class="quiet" type="button" hidden>Undo last reply</button></section>
+</div></div>
+<section class="card wide" id="scope" hidden><div class="section-label">SCOPEIQ</div><h2>Compare scope options</h2><p>Explore possible answers before agreeing on a decision.</p><label for="scenario">Open decision</label><select id="scenario"></select><div id="options"></div><div id="comparison" hidden><p id="impact"></p><button id="clear-preview" class="quiet" type="button">Close preview</button></div></section>
+<section class="card wide" id="brief" hidden><div class="section-label">03 / EXPORT</div><h2>Editable brief</h2><label for="draft">Draft brief</label><textarea id="draft" rows="10"></textarea><p id="edit-note" class="hint" hidden>Contains your manual edits.</p><div class="actions"><button id="copy-brief">Copy draft brief</button><button id="reset-draft" class="quiet" hidden>Restore generated draft</button></div><h3>Deliverables checklist</h3><div id="checklist"></div><button id="copy-checklist" class="quiet">Copy checklist</button></section>
+</main><footer>BriefReady <span>•</span> Client messages stay in this tab.</footer><div id="toast" role="status" aria-live="polite"></div><script type="module" src="./app.mjs"></script>
+</body></html>
