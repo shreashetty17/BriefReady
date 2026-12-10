@@ -1,20 +1,26 @@
 # BriefReady
 
-BriefReady turns a pasted client request into a source-linked requirement review, an editable project brief, a deliverables checklist, and a ranked list of clarification questions.
+BriefReady turns a pasted client request into a source-linked requirement review, an editable project brief, a deliverables checklist, and ranked clarification questions.
 
 ## Run locally
 
-From the project directory, run:
+Use Python 3.10 or newer. No packages or API keys are required.
 
 ```sh
-python3 -m http.server 3000
+python3 server.py
 ```
 
-Open <http://localhost:3000> and choose **Try bakery example** or paste your own request.
+Open <http://localhost:3000>. Guest mode supports reviewing the bakery example or your own request. Create an account to save and reopen briefs.
 
-- Select a requirement to highlight its exact quote in the original message or a recorded client reply.
-- Compare two ScopeIQ options for an open decision. Previewing leaves the brief unchanged.
-- Review and apply an actual client reply in ClarityLoop. Undo restores the previous review state.
-- Edit and copy the brief, or copy questions and the checklist separately. Manual edits persist through reply updates in the same tab.
+- **Projects** lists saved briefs with search, reopen, and delete.
+- **Intake** captures the project title and client request.
+- **Review** highlights exact quotes, filters requirements by status, previews scope options, and applies client replies with undo.
+- **Brief** provides an editable draft, a deliverables checklist, and copy and plain-text export.
 
-This implementation uses local JavaScript rules for the website checklist and general fallback. The proposal's Gemini, FastAPI, and Supabase services are not used. No client requests or drafts are sent to a server or stored after the tab is closed. Rules have limited language coverage, so review classifications before sharing a brief.
+## Data and hosting
+
+Extraction uses browser-based rules for website projects with a general fallback. Review classifications before sharing a brief.
+
+Guest drafts stay in the open tab. Clicking **Save brief** stores the original request, replies, checklist, and draft in a private account. SQLite persists data in `.briefready.sqlite3` by default. Passwords are salted and hashed with PBKDF2, and sessions use HTTP-only cookies. Email verification and password recovery are outside this demo.
+
+For a hosted demo, use HTTPS at the reverse proxy and run `python3 server.py --host 0.0.0.0 --secure-cookie --database /path/to/persistent/briefready.sqlite3`. The built-in server is intended for local development and single-instance demos. Keep the database on a private persistent volume.

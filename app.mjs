@@ -70,21 +70,11 @@ function renderOptions() {
     return card;
   }));
 }
-function render() {
+function renderRows() {
+  if (!state) return;
   const fields = applicable(source,state);
-  const open = openFields(source,state);
-  $('empty').hidden = true;
-  for (const id of ['source-card','results','questions','brief']) $(id).hidden = false;
-  $('history').replaceChildren(...history.map((entry,index) => {
-    const article = make('article','');
-    article.append(make('h3',`Client reply ${index + 1}`),make('div',entry.reply,'source'));
-    return article;
-  }));
-  highlight();
-  $('counts').replaceChildren(...statuses.map(status => make('span',`${fields.filter(f => state[f.id].status === status).length} ${title(status)}`,`status ${status}`)));
-  const percent = Math.round(100 * (fields.length-open.length)/fields.length);
-  $('readiness').textContent = `${percent}% resolved · ${open.some(field => field.critical) ? 'Critical decisions still open' : 'Ready for review'}`;
-  $('rows').replaceChildren(...fields.map(field => {
+  const filter = $('status-filter').value;
+  $('rows').replaceChildren(...fields.filter(field => filter === 'all' || state[field.id].status === filter).map(field => {
     const item = state[field.id];
     const row = button('',() => {
       document.querySelectorAll('.row').forEach(node => node.setAttribute('aria-pressed',String(node === row)));
@@ -96,13 +86,30 @@ function render() {
     row.append(details,make('span',title(item.status),`status ${item.status}`));
     return row;
   }));
+  if (!$('rows').children.length) $('rows').append(make('p','No requirements match this status.'));
+}
+function render() {
+  const fields = applicable(source,state);
+  const open = openFields(source,state);
+  $('empty').hidden = true;
+  for (const id of ['results','questions']) $(id).hidden = false;
+  $('history').replaceChildren(...history.map((entry,index) => {
+    const article = make('article','');
+    article.append(make('h3',`Client reply ${index + 1}`),make('div',entry.reply,'source'));
+    return article;
+  }));
+  highlight();
+  $('counts').replaceChildren(...statuses.map(status => make('span',`${fields.filter(f => state[f.id].status === status).length} ${title(status)}`,`status ${status}`)));
+  const percent = Math.round(100 * (fields.length-open.length)/fields.length);
+  $('readiness').textContent = `${percent}% resolved · ${open.some(field => field.critical) ? 'Critical decisions still open' : 'Ready for review'}`;
+  renderRows();
   $('question-list').replaceChildren(...open.map(field => make('li',field.question)));
   if (!open.length) $('question-list').append(make('li','All applicable decisions are resolved.'));
   $('copy-questions').hidden = !open.length;
   $('reply-form').hidden = !open.length;
   selectOptions($('field'),open);
   const scenarios = open.filter(field => field.options);
-  $('scope').hidden = !scenarios.length;
+  $('scope').hidden = location.pathname !== '/review' || !scenarios.length;
   selectOptions($('scenario'),scenarios);
   renderOptions();
   $('undo').hidden = !history.length;
@@ -135,7 +142,7 @@ $('intake').addEventListener('submit',event => {
     $('reply').value = '';
   }
   render();
-  $('review').scrollIntoView({block:'nearest'});
+  document.dispatchEvent(new Event('brief:reviewed'));
 });
 $('example').addEventListener('click',() => {
   $('message').value = example;
@@ -189,3 +196,24 @@ $('reset-draft').addEventListener('click',() => {
 $('copy-brief').addEventListener('click',() => copy($('draft').value));
 $('copy-questions').addEventListener('click',() => copy(openFields(source,state).map((f,i) => `${i+1}. ${f.question}`).join('\n')));
 $('copy-checklist').addEventListener('click',() => copy(deliverables(source,state).map(item => `[${checked.has(item.id) ? 'x' : ' '}] ${item.text}`).join('\n') || 'No confirmed deliverables yet.'));
+
+export function workspaceSnapshot() {
+  if (!state) return null;
+  return {source, state, checked:[...checked], edited:edited ?? null,
+    history:history.map(entry => ({...entry, checked:[...entry.checked]}))};
+}
+
+export function restoreWorkspace(snapshot) {
+  source = snapshot?.source ?? '';
+  state = snapshot?.state;
+  edited = snapshot?.edited ?? undefined;
+  checked = new Set(snapshot?.checked);
+  history = (snapshot?.history ?? []).map(entry => ({...entry, checked:new Set(entry.checked)}));
+  pending = undefined;
+  $('message').value = source;
+  $('reply').value = '';
+  $('status-filter').value = 'all';
+  if (state) render();
+}
+
+$('status-filter').addEventListener('change',renderRows);
