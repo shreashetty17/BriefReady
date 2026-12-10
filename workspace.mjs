@@ -1,5 +1,5 @@
 import {workspaceSnapshot, restoreWorkspace} from './app.mjs';
-import {example} from './rules.mjs';
+import {analyze, applicable, example} from './rules.mjs';
 
 const demos = {
   bakery: {
@@ -355,3 +355,9 @@ try {
   $('toast').textContent = 'Account service unavailable. You can still review a request.';
 }
 renderPage();
+
+const sampleState = analyze(example);
+const sampleFields = applicable(example,sampleState);
+const sampleReadiness = Math.round(100 * sampleFields.filter(field => sampleState[field.id].status === 'confirmed').length / sampleFields.length);
+$('sample-meter').value = sampleReadiness;
+$('sample-meter-caption').textContent = `${sampleReadiness}% at intake`;

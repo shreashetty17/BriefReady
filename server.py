@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 PAGES = {'/', '/dashboard', '/request', '/review', '/brief', '/login', '/signup'}
-ASSETS = {'/styles.css', '/workspace.css', '/app.mjs', '/workspace.mjs', '/rules.mjs'}
+ASSETS = {'/styles.css', '/workspace.css', '/app.mjs', '/workspace.mjs', '/rules.mjs', '/city-courier.webp'}
 SESSION_TTL = 7 * 86400
 PASSWORD_ROUNDS = 600_000
 AUTH_LIMIT = 30
@@ -104,7 +104,7 @@ class Handler(BaseHTTPRequestHandler):
             elif method == 'GET' and path in PAGES | ASSETS:
                 file = ROOT / ('index.html' if path in PAGES else path[1:])
                 content_type = 'text/javascript' if file.suffix == '.mjs' else mimetypes.guess_type(file)[0]
-                self.response(200, file.read_bytes(), content_type + '; charset=utf-8')
+                self.response(200, file.read_bytes(), content_type if content_type.startswith('image/') else content_type + '; charset=utf-8')
             else:
                 raise ApiError(404, 'Page not found.')
         except ApiError as error:
