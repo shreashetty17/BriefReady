@@ -5,22 +5,22 @@
 <header><div class="top">
 <a class="brand" href="/" data-route><span class="logo" aria-hidden="true">◈</span> BriefReady</a>
 <nav aria-label="Workspace" id="workspace-nav"><a href="/dashboard" data-route>Projects</a><a href="/request" data-route>Intake</a><a href="/review" data-route>Review</a><a href="/brief" data-route>Brief</a></nav>
-<div class="account"><a href="/login" data-route id="sign-in">Sign in</a><span id="account-name" hidden></span><button type="button" id="sign-out" class="quiet" hidden>Sign out</button></div>
+<div class="account"><a href="/login" data-route id="sign-in">Sign in</a><a href="/request" class="primary" id="header-start" data-route>Start a review <span class="demo-arrow" aria-hidden="true"></span></a><span id="account-name" hidden></span><button type="button" id="sign-out" class="quiet" hidden>Sign out</button></div>
 </div></header>
 <main>
 <section id="home-page" class="page">
 <div class="launch">
   <div class="launch-copy">
-    <h1>Good briefs.<br><em>Better builds.</em></h1>
-    <p>Turn a rough client request into a project brief backed by evidence, with the right questions to ask before you commit.</p>
+    <h1>Go from a vague request to a <em>clear brief.</em></h1>
+    <p>See what your client actually asked for, what still needs an answer, and how each decision changes the scope.</p>
     <div class="actions">
       <button type="button" class="primary" data-demo="bakery">Try the live demo <span class="demo-arrow" aria-hidden="true"></span></button>
-      <a class="launch-link" href="/request" data-route>Review my own request</a>
+      <a class="secondary" href="/#how-it-works" data-route>How it works</a>
     </div>
-    <small>Use the demo without signing up.</small>
+    <small>No account needed to try a demo.</small>
   </div>
   <section class="live-review" aria-labelledby="live-title">
-    <header class="live-top"><div><span class="live-dot" aria-hidden="true"></span> <strong id="live-title">Bakery website</strong></div><span class="live-sample">Interactive preview</span></header>
+    <header class="live-top"><div><span class="live-dot" aria-hidden="true"></span> <strong id="live-title">Bakery website</strong></div><span class="live-sample">Live scope review</span></header>
     <div class="live-body">
       <div class="live-source">
         <h2>Client message</h2>
@@ -34,9 +34,17 @@
         <meter id="live-meter" min="0" max="100" value="0"></meter>
       </div>
     </div>
-    <div class="live-foot"><span id="live-outcome" role="status"></span><button type="button" id="live-toggle">Apply sample reply</button></div>
+    <div class="live-foot"><div><strong id="live-foot-label">Next question</strong><span id="live-outcome" role="status"></span></div><button type="button" id="live-toggle">Apply sample reply</button></div>
   </section>
 </div>
+<section id="how-it-works" class="workflow-section" aria-labelledby="workflow-title">
+  <h2 id="workflow-title">Review the request before you commit.</h2>
+  <div class="workflow-grid">
+    <article><span class="module-symbol" aria-hidden="true">✓</span><h3>EvidenceLock</h3><p>Trace each requirement back to the words that support it.</p></article>
+    <article><span class="module-symbol" aria-hidden="true">↔</span><h3>ScopeIQ</h3><p>Compare possible answers and see what each one adds to the work.</p></article>
+    <article><span class="module-symbol" aria-hidden="true">↶</span><h3>ClarityLoop</h3><p>Preview a client reply, then apply it or undo it with a decision trail.</p></article>
+  </div>
+</section>
 <section id="demos" aria-labelledby="demo-heading">
   <div class="demo-heading"><h2 id="demo-heading">Choose a project to try</h2><a href="/request" data-route>Use my own request <span class="demo-arrow" aria-hidden="true"></span></a></div>
   <div class="demo-grid">

@@ -66,7 +66,8 @@ function refreshSaveStatus() {
 function navigate(path, replace = false) {
   window.history[replace ? 'replaceState' : 'pushState']({}, '', path);
   renderPage();
-  if (location.hash === '#demos') $('demos').scrollIntoView();
+  const anchor = ['#demos','#how-it-works'].includes(location.hash) && $(location.hash.slice(1));
+  if (anchor) anchor.scrollIntoView();
   else {
     const heading = document.querySelector('.page:not([hidden]) h1');
     heading.setAttribute('tabindex','-1');
@@ -133,6 +134,8 @@ function renderPage() {
     else link.removeAttribute('aria-current');
   });
   renderAccount();
+  $('workspace-nav').hidden = page === 'home-page';
+  $('header-start').hidden = page !== 'home-page';
   if (page === 'auth-page') showAuth(path === '/signup');
   if (page === 'dashboard-page') loadDashboard(current);
   if (page === 'editor-page') {
@@ -389,7 +392,8 @@ function renderLivePreview() {
 
   $('live-meter').value = resolved;
   $('live-score').textContent = resolved + '%';
-  $('live-outcome').textContent = sampleApplied ? 'Order form added. Online payments excluded.' : 'Two ordering decisions still open.';
+  $('live-foot-label').textContent = sampleApplied ? 'Scope updated' : 'Next question';
+  $('live-outcome').textContent = sampleApplied ? 'Order form added. Online payments excluded.' : 'Should customers pay online or only submit orders?';
   $('live-toggle').textContent = sampleApplied ? 'Undo sample reply' : 'Apply sample reply';
 }
 $('live-toggle').addEventListener('click',() => {
