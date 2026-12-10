@@ -9,34 +9,45 @@
 </div></header>
 <main>
 <section id="home-page" class="page">
-<div class="intro">
-  <div class="hero-copy">
-    <span class="concept-label">PROJECT BRIEF WORKSPACE</span>
-    <h1>BriefReady</h1>
-    <p>Turn a client message into a brief you can agree on.</p>
+<div class="launch">
+  <div class="launch-copy">
+    <h1>Good briefs.<br><em>Better builds.</em></h1>
+    <p>Turn a rough client request into a project brief backed by evidence, with the right questions to ask before you commit.</p>
+    <div class="actions">
+      <button type="button" class="primary" data-demo="bakery">Try the live demo <span class="demo-arrow" aria-hidden="true"></span></button>
+      <a class="launch-link" href="/request" data-route>Review my own request</a>
+    </div>
+    <small>Use the demo without signing up.</small>
   </div>
-  <div class="concept">
-    <span class="concept-label">HOW IT WORKS</span>
-    <ol><li>Read the original request.</li><li>Clarify what’s missing.</li><li>Review and export the brief.</li></ol>
-  </div>
+  <section class="live-review" aria-labelledby="live-title">
+    <header class="live-top"><div><span class="live-dot" aria-hidden="true"></span> <strong id="live-title">Bakery website</strong></div><span class="live-sample">Interactive preview</span></header>
+    <div class="live-body">
+      <div class="live-source">
+        <h2>Client message</h2>
+        <blockquote id="live-quote"></blockquote>
+        <div class="live-comment" id="live-comment" hidden><strong>Client reply</strong><p id="live-reply-text"></p></div>
+      </div>
+      <div class="live-findings">
+        <h2>Scope review</h2>
+        <div id="live-findings"></div>
+        <div class="live-readiness"><label for="live-meter">Requirements resolved</label><strong id="live-score"></strong></div>
+        <meter id="live-meter" min="0" max="100" value="0"></meter>
+      </div>
+    </div>
+    <div class="live-foot"><span id="live-outcome" role="status"></span><button type="button" id="live-toggle">Apply sample reply</button></div>
+  </section>
 </div>
-<figure class="device">
-  <div class="device-screen">
-    <div class="device-meter"><label for="sample-meter">Brief readiness</label><meter id="sample-meter" min="0" max="100" value="0"></meter><small id="sample-meter-caption"></small></div>
-    <button type="button" class="primary device-launch" data-demo="bakery">Try the bakery demo <span aria-hidden="true">→</span></button>
-  </div>
-</figure>
 <section id="demos" aria-labelledby="demo-heading">
-  <div class="demo-heading"><h2 id="demo-heading">Demo library</h2><a href="/request" data-route>Use my own request <span class="demo-arrow" aria-hidden="true"></span></a></div>
+  <div class="demo-heading"><h2 id="demo-heading">Choose a project to try</h2><a href="/request" data-route>Use my own request <span class="demo-arrow" aria-hidden="true"></span></a></div>
   <div class="demo-grid">
     <button type="button" data-demo="bakery" class="demo-card">
-      <span class="demo-icon bakery-icon" aria-hidden="true"></span><span><strong>Bakery website</strong><small>Online ordering and payment decisions</small></span><span class="demo-arrow" aria-hidden="true"></span>
+      <span class="demo-icon bakery-icon" aria-hidden="true"></span><span><strong>Bakery website</strong><small>Resolve online ordering and payments</small></span><span class="demo-arrow" aria-hidden="true"></span>
     </button>
     <button type="button" data-demo="portfolio" class="demo-card">
-      <span class="demo-icon portfolio-icon" aria-hidden="true"></span><span><strong>Portfolio site</strong><small>Conflicting page counts and content</small></span><span class="demo-arrow" aria-hidden="true"></span>
+      <span class="demo-icon portfolio-icon" aria-hidden="true"></span><span><strong>Portfolio site</strong><small>Reconcile conflicting page counts</small></span><span class="demo-arrow" aria-hidden="true"></span>
     </button>
     <button type="button" data-demo="app" class="demo-card">
-      <span class="demo-icon app-icon" aria-hidden="true"></span><span><strong>Mobile app</strong><small>Delivery date and sign-off criteria</small></span><span class="demo-arrow" aria-hidden="true"></span>
+      <span class="demo-icon app-icon" aria-hidden="true"></span><span><strong>Mobile app</strong><small>Clarify delivery and sign-off</small></span><span class="demo-arrow" aria-hidden="true"></span>
     </button>
   </div>
 </section>
@@ -55,6 +66,11 @@
   <div><div class="section-label">DEMO</div><h2 id="demo-title"></h2><p id="demo-instruction"></p></div>
   <div class="actions"><button type="button" class="quiet" id="try-demo-reply">Try sample reply</button><a class="secondary" href="/brief" data-route id="demo-open-brief">Open draft brief</a><a class="secondary" href="/#demos" data-route>All demos</a></div>
 </aside>
+<nav id="editor-flow" class="editor-flow" aria-label="Brief workflow">
+  <a href="/request" data-route><span>1</span> Intake</a>
+  <a href="/review" data-route><span>2</span> Review</a>
+  <a href="/brief" data-route><span>3</span> Export</a>
+</nav>
 <div id="editor-empty" class="card" hidden><h2>Start with a client request</h2><p>Review a message to create your first brief.</p><div class="actions"><a class="primary" href="/request" data-route>Go to intake</a><a class="secondary" href="/#demos" data-route>Browse demos</a></div></div>
 <div class="workspace" id="workspace">
 <div class="left">
@@ -63,11 +79,11 @@
 <section class="card" id="source-card" hidden><div class="section-label">EVIDENCELOCK</div><h2>Source message</h2><div class="source" id="source"></div><p class="hint">Select a requirement to highlight its exact wording.</p><div id="history"></div></section>
 </div>
 <div class="right">
-<section class="card" id="review"><div class="section-label">02 / EVIDENCELOCK</div><h2>Requirement review</h2><p id="empty">Review a request to see confirmed requirements, unclear wording, and missing decisions.</p><div id="results" hidden><div id="counts"></div><label class="sr" for="status-filter">Filter requirements</label><select id="status-filter"><option value="all">All statuses</option><option value="confirmed">Confirmed</option><option value="unclear">Unclear</option><option value="missing">Missing</option></select><p id="readiness" class="hint"></p><div class="review-actions actions"><a class="primary" href="/brief" data-route>View draft brief</a><a href="#questions" class="secondary">See client questions</a></div><div id="rows"></div></div></section>
+<section class="card" id="review"><div class="section-label">02 / EVIDENCELOCK</div><h2>Requirement review</h2><p id="empty">Review a request to see confirmed requirements, unclear wording, and missing decisions.</p><div id="results" hidden><div id="counts"></div><label class="sr" for="status-filter">Filter requirements</label><select id="status-filter"><option value="all">All statuses</option><option value="confirmed">Confirmed</option><option value="unclear">Unclear</option><option value="missing">Missing</option></select><p id="readiness" class="hint"></p><div class="review-actions actions"><a class="primary" href="/brief" data-route>View draft brief</a><a href="#questions" class="secondary">Client questions</a><a href="#scope" id="jump-scope" class="secondary" hidden>Compare scope</a></div><div id="rows"></div></div></section>
 <section class="card" id="questions" hidden><div class="section-label">CLARITYLOOP</div><h2>Client questions</h2><ol id="question-list"></ol><button type="button" class="quiet" id="copy-questions">Copy questions</button>
-<form id="reply-form"><label for="field">Decision to clarify</label><select id="field" required></select><label for="reply">Actual client reply</label><textarea id="reply" rows="3" required maxlength="12000" placeholder="Paste the client’s answer…"></textarea><button>Review reply</button></form><div id="pending" hidden><h3 id="reply-preview-heading" tabindex="-1">Reply preview</h3><p id="pending-text"></p><div class="actions"><button id="apply" type="button">Apply reply</button><button id="cancel-reply" class="quiet" type="button">Cancel</button></div></div><button id="undo" class="quiet" type="button" hidden>Undo last reply</button></section>
+<form id="reply-form"><label for="field">Decision to clarify</label><select id="field" required></select><label for="reply">Actual client reply</label><textarea id="reply" rows="3" required maxlength="12000" placeholder="Paste the client’s answer…"></textarea><button>Review reply</button></form><div id="pending" hidden><h3 id="reply-preview-heading" tabindex="-1">Reply preview</h3><p id="pending-text"></p><div id="pending-impact" hidden><h4>What changes in scope</h4><ul></ul></div><div class="actions"><button id="apply" type="button">Apply reply</button><button id="cancel-reply" class="quiet" type="button">Cancel</button></div></div><button id="undo" class="quiet" type="button" hidden>Undo last reply</button></section>
 </div></div>
 <section class="card wide" id="scope" hidden><div class="section-label">SCOPEIQ</div><h2>Compare scope options</h2><p>Explore possible answers before agreeing on a decision.</p><label for="scenario">Open decision</label><select id="scenario"></select><div id="options"></div><div id="comparison" hidden><p id="impact"></p><button id="clear-preview" class="quiet" type="button">Close preview</button></div></section>
-<section class="card wide" id="brief" hidden><div class="section-label">03 / EXPORT</div><h2>Editable brief</h2><label for="draft">Draft brief</label><textarea id="draft" rows="10"></textarea><p id="edit-note" class="hint" hidden>Contains your manual edits.</p><div class="actions"><button id="copy-brief">Copy draft brief</button><button id="download-brief" type="button" class="quiet">Download brief</button><button id="reset-draft" class="quiet" hidden>Restore generated draft</button></div><h3>Deliverables checklist</h3><div id="checklist"></div><button id="copy-checklist" class="quiet">Copy checklist</button></section>
-</section></main><footer>BriefReady <span>•</span> Drafts are stored when you save them to your account.</footer><div id="toast" role="status" aria-live="polite"></div><script type="module" src="/workspace.mjs"></script>
+<section class="card wide" id="brief" hidden><div class="section-label">03 / EXPORT</div><h2>Editable brief</h2><label for="draft">Draft brief</label><textarea id="draft" rows="10"></textarea><p id="edit-note" class="hint" hidden>Contains your manual edits.</p><div class="actions"><button id="copy-brief">Copy draft brief</button><button id="download-brief" type="button" class="quiet">Download brief</button><button id="print-brief" type="button" class="quiet">Print / save PDF</button><button id="reset-draft" class="quiet" hidden>Restore generated draft</button></div><h3>Deliverables checklist</h3><div id="checklist"></div><button id="copy-checklist" class="quiet">Copy checklist</button></section>
+</section><article id="print-document" hidden><h1 id="print-title"></h1><div id="print-content"></div></article></main><footer>BriefReady <span>•</span> Drafts are stored when you save them to your account.</footer><div id="toast" role="status" aria-live="polite"></div><script type="module" src="/workspace.mjs"></script>
 </body></html>

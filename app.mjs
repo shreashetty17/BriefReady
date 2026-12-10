@@ -95,7 +95,18 @@ function render() {
   for (const id of ['results','questions']) $(id).hidden = false;
   $('history').replaceChildren(...history.map((entry,index) => {
     const article = make('article','');
+    const updated = history[index + 1]?.previous ?? state;
+    const changed = applicable(source,updated).filter(field =>
+      updated[field.id].evidence?.origin === index
+    );
     article.append(make('h3',`Client reply ${index + 1}`),make('div',entry.reply,'source'));
+    if (changed.length) {
+      const list = make('ul','','reply-changes');
+      for (const field of changed) {
+        list.append(make('li',`${field.label}: ${describe(updated[field.id])}`));
+      }
+      article.append(list);
+    }
     return article;
   }));
   highlight();
@@ -110,6 +121,7 @@ function render() {
   selectOptions($('field'),open);
   const scenarios = open.filter(field => field.options);
   $('scope').hidden = location.pathname !== '/review' || !scenarios.length;
+  $('jump-scope').hidden = !scenarios.length;
   selectOptions($('scenario'),scenarios);
   renderOptions();
   $('undo').hidden = !history.length;
@@ -154,6 +166,17 @@ $('reply-form').addEventListener('submit',event => {
   const changes = applicable(source,next).filter(field => next[field.id] !== state[field.id]);
   pending = {reply,next};
   $('pending-text').textContent = changes.map(field => `${field.label}: ${describe(next[field.id])}`).join('\n');
+  const previousItems = deliverables(source,state);
+  const nextItems = deliverables(source,next);
+  const compare = (items, other, label) => items
+    .filter(item => !other.some(old => old.id === item.id && old.text === item.text))
+    .map(item => make('li',`${label} ${item.text}`));
+  const scopeChanges = [
+    ...compare(nextItems,previousItems,'Add'),
+    ...compare(previousItems,nextItems,'Remove')
+  ];
+  $('pending-impact').querySelector('ul').replaceChildren(...scopeChanges);
+  $('pending-impact').hidden = !scopeChanges.length;
   $('pending').hidden = false;
   $('reply-preview-heading').focus();
 });

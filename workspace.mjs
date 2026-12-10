@@ -1,5 +1,5 @@
 import {workspaceSnapshot, restoreWorkspace} from './app.mjs';
-import {analyze, applicable, example} from './rules.mjs';
+import {analyze, applicable, clarify, describe, example} from './rules.mjs';
 
 const demos = {
   bakery: {
@@ -128,7 +128,7 @@ function renderPage() {
   if (page === 'auth-page' && user) return navigate('/dashboard',true);
   const current = ++routeVersion;
   document.querySelectorAll('.page').forEach(node => node.hidden = node.id !== page);
-  document.querySelectorAll('#workspace-nav a').forEach(link => {
+  document.querySelectorAll('#workspace-nav a, #editor-flow a').forEach(link => {
     if (link.pathname === path) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
@@ -357,7 +357,49 @@ try {
 renderPage();
 
 const sampleState = analyze(example);
-const sampleFields = applicable(example,sampleState);
-const sampleReadiness = Math.round(100 * sampleFields.filter(field => sampleState[field.id].status === 'confirmed').length / sampleFields.length);
-$('sample-meter').value = sampleReadiness;
-$('sample-meter-caption').textContent = `${sampleReadiness}% at intake`;
+let sampleApplied = false;
+
+function renderLivePreview() {
+  const {decision, reply} = demos.bakery;
+  const state = sampleApplied ? clarify(sampleState,decision,reply,0) : sampleState;
+  const fields = applicable(example,state);
+  const resolved = Math.round(100 * fields.filter(field => state[field.id].status === 'confirmed').length / fields.length);
+
+  const ordering = sampleState.ordering.evidence;
+  const quote = document.createElement('mark');
+  quote.textContent = ordering.quote;
+  $('live-quote').replaceChildren(
+    '“' + example.slice(0,ordering.start),quote,example.slice(ordering.end) + '”'
+  );
+  $('live-comment').hidden = !sampleApplied;
+  $('live-reply-text').textContent = reply;
+  $('live-findings').replaceChildren(...['ordering','method','payment'].map(id => {
+    const entry = fields.find(field => field.id === id);
+    const item = state[id];
+    const row = document.createElement('div');
+    const title = document.createElement('strong');
+    const status = document.createElement('span');
+    title.textContent = item.status === 'confirmed' && id !== 'ordering' ? describe(item) : entry.label;
+    status.className = 'status ' + item.status;
+    status.textContent = {confirmed:'Confirmed',unclear:'Unclear',missing:'Open'}[item.status];
+    row.className = 'live-finding';
+    row.append(title,status);
+    return row;
+  }));
+
+  $('live-meter').value = resolved;
+  $('live-score').textContent = resolved + '%';
+  $('live-outcome').textContent = sampleApplied ? 'Order form added. Online payments excluded.' : 'Two ordering decisions still open.';
+  $('live-toggle').textContent = sampleApplied ? 'Undo sample reply' : 'Apply sample reply';
+}
+$('live-toggle').addEventListener('click',() => {
+  sampleApplied = !sampleApplied;
+  renderLivePreview();
+});
+renderLivePreview();
+
+$('print-brief').addEventListener('click',() => {
+  $('print-title').textContent = workspaceData().title;
+  $('print-content').textContent = $('draft').value;
+  window.print();
+});

@@ -14,8 +14,8 @@ Open <http://localhost:3000>. Guest mode includes bakery, portfolio, and mobile 
 
 - **Projects** lists saved briefs with search, reopen, and delete.
 - **Intake** captures the project title and client request.
-- **Review** highlights exact quotes, filters requirements by status, previews scope options, and applies client replies with undo.
-- **Brief** provides an editable draft, a deliverables checklist, and copy and plain-text export.
+- **Review** highlights exact quotes, filters requirements by status, previews scope options, and shows deliverables added or removed by a client reply before applying it. Applied replies have a traceable decision log and can be undone.
+- **Brief** provides an editable draft, a deliverables checklist, and copy, plain-text download, and a print layout for saving as PDF.
 
 ## Data and hosting
 
