@@ -1,4 +1,4 @@
-import {example, analyze, applicable, clarify, openFields, describe, deliverables, draftText, previewImpact} from './rules.mjs';
+import {analyze, applicable, clarify, openFields, describe, deliverables, draftText, previewImpact} from './rules.mjs';
 const $ = id => document.getElementById(id);
 const make = (tag,text,className) => {
   const node = document.createElement(tag);
@@ -144,10 +144,6 @@ $('intake').addEventListener('submit',event => {
   render();
   document.dispatchEvent(new Event('brief:reviewed'));
 });
-$('example').addEventListener('click',() => {
-  $('message').value = example;
-  $('intake').requestSubmit();
-});
 $('scenario').addEventListener('change',renderOptions);
 $('clear-preview').addEventListener('click',() => $('comparison').hidden = true);
 $('reply-form').addEventListener('submit',event => {
@@ -159,6 +155,7 @@ $('reply-form').addEventListener('submit',event => {
   pending = {reply,next};
   $('pending-text').textContent = changes.map(field => `${field.label}: ${describe(next[field.id])}`).join('\n');
   $('pending').hidden = false;
+  $('reply-preview-heading').focus();
 });
 $('cancel-reply').addEventListener('click',() => {
   pending = undefined;

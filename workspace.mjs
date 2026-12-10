@@ -1,4 +1,22 @@
 import {workspaceSnapshot, restoreWorkspace} from './app.mjs';
+import {example} from './rules.mjs';
+
+const demos = {
+  bakery: {
+    title:'Bakery website', source:example, decision:'payment',
+    reply:'No online payments. Just an order form.'
+  },
+  portfolio: {
+    title:'Portfolio site', decision:'pages',
+    source:'I need a modern portfolio website for my studio. I was thinking three pages, but maybe five pages. I will provide photos and copy. Budget is $1200.',
+    reply:'Three pages: Home, Work, and Contact.'
+  },
+  app: {
+    title:'Mobile app', decision:'deadline',
+    source:'Build a mobile app for volunteers. We need it soon. We will provide copy and screenshots. Budget is $2400. Done when volunteers can complete registration.',
+    reply:'Please deliver by 15 August 2027.'
+  }
+};
 
 const $ = id => document.getElementById(id);
 const routes = {
@@ -14,6 +32,7 @@ let user = null;
 let briefId = null;
 let revision = 0;
 let savedSignature = null;
+let demoBaseline = null;
 let savedBriefs = [];
 let routeVersion = 0;
 let busy = false;
@@ -47,10 +66,48 @@ function refreshSaveStatus() {
 function navigate(path, replace = false) {
   window.history[replace ? 'replaceState' : 'pushState']({}, '', path);
   renderPage();
+  if (location.hash === '#demos') $('demos').scrollIntoView();
+  else {
+    const heading = document.querySelector('.page:not([hidden]) h1');
+    heading.setAttribute('tabindex','-1');
+    heading.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+
+function currentDemo() {
+  const source = workspaceSnapshot()?.source;
+  return Object.values(demos).find(demo => demo.source === source);
+}
+
+function updateDemoGuide() {
+  const demo = currentDemo();
+  const reviewing = location.pathname === '/review';
+  $('demo-guide').hidden = !demo || !['/review','/brief'].includes(location.pathname);
+  if (!demo) return;
+  const canReply = reviewing && Array.from($('field').options).some(option => option.value === demo.decision);
+  $('demo-title').textContent = demo.title;
+  $('demo-instruction').textContent = canReply
+    ? 'Select a requirement to highlight the evidence, then try a sample reply.'
+    : reviewing ? 'Open the draft to see what the review added.' : 'Edit, copy, or download the sample brief.';
+  $('try-demo-reply').hidden = !canReply;
+  $('demo-open-brief').hidden = !reviewing;
+}
+
+function startDemo(key) {
+  const demo = demos[key];
+  const changed = dirty() && JSON.stringify(workspaceData()) !== demoBaseline;
+  const unreviewed = $('message').value.trim() && $('message').value !== workspaceSnapshot()?.source;
+  if (busy || ((changed || unreviewed) && !confirm('Replace your unsaved workspace with this demo?'))) return;
+  clearWorkspace();
+  $('project-title').value = demo.title;
+  $('message').value = demo.source;
+  $('intake').requestSubmit();
+  demoBaseline = JSON.stringify(workspaceData());
 }
 
 function renderAccount() {
-  $('sign-in').hidden = $('home-signup').hidden = Boolean(user);
+  $('sign-in').hidden = Boolean(user);
   $('account-name').hidden = $('sign-out').hidden = !user;
   $('account-name').textContent = user?.name ?? '';
 }
@@ -93,6 +150,7 @@ function renderPage() {
     $('scope').hidden = path !== '/review' || !$('scenario').options.length;
     $('brief').hidden = path !== '/brief' || !hasReview;
     refreshSaveStatus();
+    updateDemoGuide();
   }
   const title = document.getElementById(page).querySelector('h1').textContent;
   document.title = path === '/' ? 'BriefReady — Project brief workspace' : title + ' · BriefReady';
@@ -182,6 +240,7 @@ function clearWorkspace() {
   briefId = null;
   revision = 0;
   savedSignature = null;
+  demoBaseline = null;
 }
 
 async function saveBrief() {
@@ -207,10 +266,21 @@ document.addEventListener('click',event => {
   const link = event.target.closest('a[data-route]');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  navigate(link.pathname + link.search);
-  window.scrollTo(0,0);
+  navigate(link.pathname + link.search + link.hash);
 });
 window.addEventListener('popstate',renderPage);
+document.querySelectorAll('[data-demo]').forEach(button =>
+  button.addEventListener('click',() => startDemo(button.dataset.demo))
+);
+$('try-demo-reply').addEventListener('click',() => {
+  const demo = currentDemo();
+  if (!demo) return;
+  $('field').value = demo.decision;
+  $('reply').value = demo.reply;
+  $('reply-form').requestSubmit();
+});
+$('apply').addEventListener('click',updateDemoGuide);
+$('undo').addEventListener('click',updateDemoGuide);
 window.addEventListener('beforeunload',event => {
   if (dirty() || busy) event.preventDefault();
 });
@@ -221,7 +291,6 @@ document.addEventListener('brief:reviewed',() => {
     savedSignature = null;
   }
   navigate('/review');
-  window.scrollTo(0,0);
 });
 let pendingSource;
 $('intake').addEventListener('submit',() => pendingSource = workspaceSnapshot()?.source,{capture:true});

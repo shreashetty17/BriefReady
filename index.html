@@ -9,10 +9,40 @@
 </div></header>
 <main>
 <section id="home-page" class="page">
-<div class="intro"><div class="hero-copy"><h1>Get clear before<br>you build<span>.</span></h1><p>Bring order to ambiguous client requests. Verify the evidence, explore scope, and write a brief your team can agree on.</p>
-<div class="actions hero-actions"><a class="primary" href="/request" data-route>Start a brief <span aria-hidden="true">↗</span></a><a class="secondary" href="/signup" data-route id="home-signup">Create an account</a></div></div>
-<div class="hero-preview" aria-hidden="true"><div class="preview-label"><span>◈</span> REQUIREMENT REVIEW</div><strong>Bakery website</strong><div class="preview-line"><span>Online ordering</span><b>Confirmed</b></div><div class="preview-line"><span>Delivery date</span><b>Unclear</b></div><div class="preview-line"><span>Page count</span><b>Missing</b></div></div></div>
-<div class="feature-grid"><article class="card"><span class="section-label">EVIDENCELOCK</span><h2>Check the source</h2><p>Trace each extracted requirement to the client’s exact words.</p></article><article class="card"><span class="section-label">SCOPEIQ</span><h2>Compare decisions</h2><p>See how alternative answers could change the deliverables.</p></article><article class="card"><span class="section-label">CLARITYLOOP</span><h2>Apply real answers</h2><p>Review client replies, update the brief, and undo changes when needed.</p></article></div>
+<div class="intro">
+  <div class="hero-copy">
+    <h1>Get clear before<br>you build<span>.</span></h1>
+    <p>Turn a rough client message into a project brief you can agree on.</p>
+    <div class="actions hero-actions">
+      <button type="button" class="primary" data-demo="bakery">Try the bakery demo <span class="demo-arrow" aria-hidden="true"></span></button>
+      <a class="secondary" href="/request" data-route>Use my own request</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <i class="orbit orbit-outer"></i><i class="orbit orbit-inner"></i><i class="orbit-sun"></i>
+    <div class="hero-preview">
+      <div class="preview-label"><span>◈</span> REQUIREMENT REVIEW</div>
+      <strong>Bakery website</strong>
+      <div class="preview-line"><span>Online ordering</span><b>Confirmed</b></div>
+      <div class="preview-line"><span>Delivery date</span><b>Unclear</b></div>
+      <div class="preview-line"><span>Page count</span><b>Missing</b></div>
+    </div>
+  </div>
+</div>
+<section id="demos" aria-labelledby="demo-heading">
+  <div class="demo-heading"><h2 id="demo-heading">Explore a sample project</h2><p>Each demo includes a client request and a reply you can apply.</p></div>
+  <div class="demo-grid">
+    <button type="button" data-demo="bakery" class="demo-card">
+      <span class="demo-icon bakery-icon" aria-hidden="true"></span><span><strong>Bakery website</strong><small>Online ordering and payment decisions</small></span><span class="demo-arrow" aria-hidden="true"></span>
+    </button>
+    <button type="button" data-demo="portfolio" class="demo-card">
+      <span class="demo-icon portfolio-icon" aria-hidden="true"></span><span><strong>Portfolio site</strong><small>Conflicting page counts and content</small></span><span class="demo-arrow" aria-hidden="true"></span>
+    </button>
+    <button type="button" data-demo="app" class="demo-card">
+      <span class="demo-icon app-icon" aria-hidden="true"></span><span><strong>Mobile app</strong><small>Delivery date and sign-off criteria</small></span><span class="demo-arrow" aria-hidden="true"></span>
+    </button>
+  </div>
+</section>
 </section>
 <section id="auth-page" class="page" hidden><div class="card auth-card"><h1 id="auth-title">Sign in</h1><p>Save and reopen your briefs from your account.</p>
 <form id="auth-form"><div id="name-field" hidden><label for="full-name">Name</label><input id="full-name" name="name" maxlength="80" autocomplete="name"></div>
@@ -20,21 +50,25 @@
 <label for="password">Password</label><input id="password" name="password" type="password" minlength="8" maxlength="128" required autocomplete="current-password">
 <p id="auth-error" role="alert" hidden></p><button id="auth-submit">Sign in</button></form>
 <p class="auth-switch"><a id="auth-switch" href="/signup" data-route>Create an account</a></p></div></section>
-<section id="dashboard-page" class="page" hidden><div class="page-heading"><div><h1>Your briefs</h1><p>Find previous projects and pick up where you left off.</p></div><button type="button" id="new-brief">New brief ↗</button></div>
+<section id="dashboard-page" class="page" hidden><div class="page-heading"><div><h1>Your briefs</h1><p>Find previous projects and pick up where you left off.</p></div><button type="button" id="new-brief">New brief</button></div>
 <div id="dashboard-guest" class="card" hidden><h2>Save briefs to your account</h2><p>Sign in or create an account to keep your client requests, replies, and draft briefs together.</p><div class="actions"><a class="primary" href="/login" data-route>Sign in</a><a href="/signup" data-route>Create an account</a></div></div>
 <section id="saved-section" class="card" hidden><label for="brief-search">Search saved briefs</label><input id="brief-search" type="search" placeholder="Filter by project title"><p id="saved-status" role="status"></p><div id="saved-list"></div></section></section>
 <section id="editor-page" class="page" hidden><div class="page-heading"><div><h1 id="page-title">Project intake</h1><p id="page-description"></p></div><div class="actions" id="editor-actions" hidden><span id="save-status" role="status"></span><button type="button" id="save-brief">Save brief</button></div></div>
-<div id="editor-empty" class="card" hidden><h2>Start with a client request</h2><p>Review a message to create your first brief.</p><a class="primary" href="/request" data-route>Go to intake</a></div>
+<aside id="demo-guide" class="demo-guide" aria-labelledby="demo-title" hidden>
+  <div><div class="section-label">DEMO</div><h2 id="demo-title"></h2><p id="demo-instruction"></p></div>
+  <div class="actions"><button type="button" class="quiet" id="try-demo-reply">Try sample reply</button><a class="secondary" href="/brief" data-route id="demo-open-brief">Open draft brief</a><a class="secondary" href="/#demos" data-route>All demos</a></div>
+</aside>
+<div id="editor-empty" class="card" hidden><h2>Start with a client request</h2><p>Review a message to create your first brief.</p><div class="actions"><a class="primary" href="/request" data-route>Go to intake</a><a class="secondary" href="/#demos" data-route>Browse demos</a></div></div>
 <div class="workspace" id="workspace">
 <div class="left">
-<section class="card" id="request"><label for="project-title">Project title <small>(optional)</small></label><input id="project-title" maxlength="100" placeholder="e.g. Bakery website"><div class="section-label">01 / INTAKE</div><h2>Client request</h2><p>Paste the original message to see what’s agreed and what still needs an answer.</p>
-<form id="intake"><label class="sr" for="message">Client message</label><textarea id="message" required maxlength="12000" rows="6" placeholder="Paste the client’s message here…"></textarea><div class="actions"><button>Review request <span aria-hidden="true">↗</span></button><button type="button" class="quiet" id="example">Try bakery example</button></div></form></section>
+<section class="card" id="request"><div class="section-label">01 / INTAKE</div><h2>Client request</h2><p>Paste the original message to see what’s agreed and what still needs an answer.</p>
+<form id="intake"><label for="project-title">Project title <small>(optional)</small></label><input id="project-title" maxlength="100" placeholder="e.g. Bakery website"><label class="sr" for="message">Client message</label><textarea id="message" required maxlength="12000" rows="6" placeholder="Paste the client’s message here…"></textarea><div class="actions"><button>Review request <span class="demo-arrow" aria-hidden="true"></span></button><a class="secondary" href="/#demos" data-route>Browse demos</a></div></form></section>
 <section class="card" id="source-card" hidden><div class="section-label">EVIDENCELOCK</div><h2>Source message</h2><div class="source" id="source"></div><p class="hint">Select a requirement to highlight its exact wording.</p><div id="history"></div></section>
 </div>
 <div class="right">
-<section class="card" id="review"><div class="section-label">02 / EVIDENCELOCK</div><h2>Requirement review</h2><p id="empty">Review a request to see confirmed requirements, unclear wording, and missing decisions.</p><div id="results" hidden><div id="counts"></div><label class="sr" for="status-filter">Filter requirements</label><select id="status-filter"><option value="all">All statuses</option><option value="confirmed">Confirmed</option><option value="unclear">Unclear</option><option value="missing">Missing</option></select><p id="readiness" class="hint"></p><div id="rows"></div></div></section>
+<section class="card" id="review"><div class="section-label">02 / EVIDENCELOCK</div><h2>Requirement review</h2><p id="empty">Review a request to see confirmed requirements, unclear wording, and missing decisions.</p><div id="results" hidden><div id="counts"></div><label class="sr" for="status-filter">Filter requirements</label><select id="status-filter"><option value="all">All statuses</option><option value="confirmed">Confirmed</option><option value="unclear">Unclear</option><option value="missing">Missing</option></select><p id="readiness" class="hint"></p><div class="review-actions actions"><a class="primary" href="/brief" data-route>View draft brief</a><a href="#questions" class="secondary">See client questions</a></div><div id="rows"></div></div></section>
 <section class="card" id="questions" hidden><div class="section-label">CLARITYLOOP</div><h2>Client questions</h2><ol id="question-list"></ol><button type="button" class="quiet" id="copy-questions">Copy questions</button>
-<form id="reply-form"><label for="field">Decision to clarify</label><select id="field" required></select><label for="reply">Actual client reply</label><textarea id="reply" rows="3" required maxlength="12000" placeholder="Paste the client’s answer…"></textarea><button>Review reply</button></form><div id="pending" hidden><p id="pending-text"></p><div class="actions"><button id="apply" type="button">Apply reply</button><button id="cancel-reply" class="quiet" type="button">Cancel</button></div></div><button id="undo" class="quiet" type="button" hidden>Undo last reply</button></section>
+<form id="reply-form"><label for="field">Decision to clarify</label><select id="field" required></select><label for="reply">Actual client reply</label><textarea id="reply" rows="3" required maxlength="12000" placeholder="Paste the client’s answer…"></textarea><button>Review reply</button></form><div id="pending" hidden><h3 id="reply-preview-heading" tabindex="-1">Reply preview</h3><p id="pending-text"></p><div class="actions"><button id="apply" type="button">Apply reply</button><button id="cancel-reply" class="quiet" type="button">Cancel</button></div></div><button id="undo" class="quiet" type="button" hidden>Undo last reply</button></section>
 </div></div>
 <section class="card wide" id="scope" hidden><div class="section-label">SCOPEIQ</div><h2>Compare scope options</h2><p>Explore possible answers before agreeing on a decision.</p><label for="scenario">Open decision</label><select id="scenario"></select><div id="options"></div><div id="comparison" hidden><p id="impact"></p><button id="clear-preview" class="quiet" type="button">Close preview</button></div></section>
 <section class="card wide" id="brief" hidden><div class="section-label">03 / EXPORT</div><h2>Editable brief</h2><label for="draft">Draft brief</label><textarea id="draft" rows="10"></textarea><p id="edit-note" class="hint" hidden>Contains your manual edits.</p><div class="actions"><button id="copy-brief">Copy draft brief</button><button id="download-brief" type="button" class="quiet">Download brief</button><button id="reset-draft" class="quiet" hidden>Restore generated draft</button></div><h3>Deliverables checklist</h3><div id="checklist"></div><button id="copy-checklist" class="quiet">Copy checklist</button></section>

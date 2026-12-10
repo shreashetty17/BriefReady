@@ -10,7 +10,7 @@ Use Python 3.10 or newer. No packages or API keys are required.
 python3 server.py
 ```
 
-Open <http://localhost:3000>. Guest mode supports reviewing the bakery example or your own request. Create an account to save and reopen briefs.
+Open <http://localhost:3000>. Guest mode includes bakery, portfolio, and mobile app demos. Each starts with a sample client request and a sample reply you can preview and apply. You can also review your own request. Create an account to save and reopen briefs.
 
 - **Projects** lists saved briefs with search, reopen, and delete.
 - **Intake** captures the project title and client request.
