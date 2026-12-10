@@ -1,5 +1,5 @@
 import {workspaceSnapshot, restoreWorkspace} from './app.mjs';
-import {analyze, applicable, clarify, describe, example} from './rules.mjs';
+import {example} from './rules.mjs';
 
 const demos = {
   bakery: {
@@ -12,7 +12,7 @@ const demos = {
     reply:'Three pages: Home, Work, and Contact.'
   },
   app: {
-    title:'Mobile app', decision:'deadline',
+    title:'Volunteer app', decision:'deadline',
     source:'Build a mobile app for volunteers. We need it soon. We will provide copy and screenshots. Budget is $2400. Done when volunteers can complete registration.',
     reply:'Please deliver by 15 August 2027.'
   }
@@ -20,12 +20,14 @@ const demos = {
 
 const $ = id => document.getElementById(id);
 const routes = {
-  '/':'home-page', '/login':'auth-page', '/signup':'auth-page', '/dashboard':'dashboard-page',
-  '/request':'editor-page', '/review':'editor-page', '/brief':'editor-page'
+  '/':'home-page', '/demos':'demos-page', '/login':'auth-page', '/signup':'auth-page', '/dashboard':'dashboard-page',
+  '/request':'editor-page', '/review':'editor-page', '/scope':'editor-page', '/clarify':'editor-page', '/brief':'editor-page'
 };
 const headings = {
   '/request':['Project intake','Capture the original request before defining scope.'],
-  '/review':['Requirement review','Verify the evidence, compare options, and record clarifications.'],
+  '/review':['Evidence review','Check what the client said and find decisions that need an answer.'],
+  '/scope':['Scope comparison','Explore what each answer could change before committing.'],
+  '/clarify':['Client clarifications','Turn open questions into confirmed decisions with real client replies.'],
   '/brief':['Project brief','Refine the draft and export the agreed deliverables.']
 };
 let user = null;
@@ -66,14 +68,10 @@ function refreshSaveStatus() {
 function navigate(path, replace = false) {
   window.history[replace ? 'replaceState' : 'pushState']({}, '', path);
   renderPage();
-  const anchor = ['#demos','#how-it-works'].includes(location.hash) && $(location.hash.slice(1));
-  if (anchor) anchor.scrollIntoView();
-  else {
-    const heading = document.querySelector('.page:not([hidden]) h1');
-    heading.setAttribute('tabindex','-1');
-    heading.focus({preventScroll:true});
-    window.scrollTo(0,0);
-  }
+  const heading = document.querySelector('.page:not([hidden]) h1');
+  heading.setAttribute('tabindex','-1');
+  heading.focus({preventScroll:true});
+  window.scrollTo(0,0);
 }
 
 function currentDemo() {
@@ -83,16 +81,20 @@ function currentDemo() {
 
 function updateDemoGuide() {
   const demo = currentDemo();
-  const reviewing = location.pathname === '/review';
-  $('demo-guide').hidden = !demo || !['/review','/brief'].includes(location.pathname);
+  const path = location.pathname.replace(/\/$/,'');
+  $('demo-guide').hidden = !demo || !['/review','/scope','/clarify','/brief'].includes(path);
   if (!demo) return;
-  const canReply = reviewing && Array.from($('field').options).some(option => option.value === demo.decision);
+  const canReply = path === '/clarify' && Array.from($('field').options).some(option => option.value === demo.decision);
+  const guidance = {
+    '/review':'Select a requirement to highlight the exact words that support it.',
+    '/scope':'Preview the impact of each option before you choose an answer.',
+    '/clarify':canReply ? 'Try the sample reply to see what it would change.' : 'Open the draft to see the decisions you applied.',
+    '/brief':'Edit, copy, or download the sample brief.'
+  };
   $('demo-title').textContent = demo.title;
-  $('demo-instruction').textContent = canReply
-    ? 'Select a requirement to highlight the evidence, then try a sample reply.'
-    : reviewing ? 'Open the draft to see what the review added.' : 'Edit, copy, or download the sample brief.';
+  $('demo-instruction').textContent = guidance[path] ?? '';
   $('try-demo-reply').hidden = !canReply;
-  $('demo-open-brief').hidden = !reviewing;
+  $('demo-open-clarify').hidden = path !== '/review';
 }
 
 function startDemo(key) {
@@ -135,7 +137,7 @@ function renderPage() {
   });
   renderAccount();
   $('workspace-nav').hidden = page === 'home-page';
-  $('header-start').hidden = page !== 'home-page';
+  document.querySelector('.header-demos').hidden = page === 'demos-page';
   if (page === 'auth-page') showAuth(path === '/signup');
   if (page === 'dashboard-page') loadDashboard(current);
   if (page === 'editor-page') {
@@ -144,14 +146,20 @@ function renderPage() {
     $('page-title').textContent = title;
     $('page-description').textContent = description;
     $('editor-actions').hidden = !hasReview;
-    $('editor-empty').hidden = hasReview || path === '/request';
-    $('workspace').hidden = path === '/brief' || (!hasReview && path === '/review');
-    $('workspace').classList.toggle('intake-layout',path === '/request');
-    $('request').hidden = path !== '/request';
-    $('workspace').querySelector('.right').hidden = path !== '/review';
-    $('source-card').hidden = !hasReview || path !== '/review';
-    $('scope').hidden = path !== '/review' || !$('scenario').options.length;
-    $('brief').hidden = path !== '/brief' || !hasReview;
+    const showingIntake = path === '/request';
+    const showingEvidence = hasReview && path === '/review';
+    const showingClarifications = hasReview && path === '/clarify';
+    $('editor-empty').hidden = hasReview || showingIntake;
+    $('workspace').hidden = !showingIntake && !showingEvidence && !showingClarifications;
+    $('workspace').classList.toggle('intake-layout',showingIntake);
+    $('request').hidden = !showingIntake;
+    $('workspace').querySelector('.right').hidden = !showingEvidence && !showingClarifications;
+    $('source-card').hidden = !showingEvidence && !showingClarifications;
+    $('source-hint').hidden = !showingEvidence;
+    $('review').hidden = !showingEvidence;
+    $('questions').hidden = !showingClarifications;
+    $('scope').hidden = !hasReview || path !== '/scope';
+    $('brief').hidden = !hasReview || path !== '/brief';
     refreshSaveStatus();
     updateDemoGuide();
   }
@@ -358,49 +366,6 @@ try {
   $('toast').textContent = 'Account service unavailable. You can still review a request.';
 }
 renderPage();
-
-const sampleState = analyze(example);
-let sampleApplied = false;
-
-function renderLivePreview() {
-  const {decision, reply} = demos.bakery;
-  const state = sampleApplied ? clarify(sampleState,decision,reply,0) : sampleState;
-  const fields = applicable(example,state);
-  const resolved = Math.round(100 * fields.filter(field => state[field.id].status === 'confirmed').length / fields.length);
-
-  const ordering = sampleState.ordering.evidence;
-  const quote = document.createElement('mark');
-  quote.textContent = ordering.quote;
-  $('live-quote').replaceChildren(
-    '“' + example.slice(0,ordering.start),quote,example.slice(ordering.end) + '”'
-  );
-  $('live-comment').hidden = !sampleApplied;
-  $('live-reply-text').textContent = reply;
-  $('live-findings').replaceChildren(...['ordering','method','payment'].map(id => {
-    const entry = fields.find(field => field.id === id);
-    const item = state[id];
-    const row = document.createElement('div');
-    const title = document.createElement('strong');
-    const status = document.createElement('span');
-    title.textContent = item.status === 'confirmed' && id !== 'ordering' ? describe(item) : entry.label;
-    status.className = 'status ' + item.status;
-    status.textContent = {confirmed:'Confirmed',unclear:'Unclear',missing:'Open'}[item.status];
-    row.className = 'live-finding';
-    row.append(title,status);
-    return row;
-  }));
-
-  $('live-meter').value = resolved;
-  $('live-score').textContent = resolved + '%';
-  $('live-foot-label').textContent = sampleApplied ? 'Scope updated' : 'Next question';
-  $('live-outcome').textContent = sampleApplied ? 'Order form added. Online payments excluded.' : 'Should customers pay online or only submit orders?';
-  $('live-toggle').textContent = sampleApplied ? 'Undo sample reply' : 'Apply sample reply';
-}
-$('live-toggle').addEventListener('click',() => {
-  sampleApplied = !sampleApplied;
-  renderLivePreview();
-});
-renderLivePreview();
 
 $('print-brief').addEventListener('click',() => {
   $('print-title').textContent = workspaceData().title;

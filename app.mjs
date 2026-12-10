@@ -92,7 +92,7 @@ function render() {
   const fields = applicable(source,state);
   const open = openFields(source,state);
   $('empty').hidden = true;
-  for (const id of ['results','questions']) $(id).hidden = false;
+  for (const id of ['results']) $(id).hidden = false;
   $('history').replaceChildren(...history.map((entry,index) => {
     const article = make('article','');
     const updated = history[index + 1]?.previous ?? state;
@@ -120,8 +120,8 @@ function render() {
   $('reply-form').hidden = !open.length;
   selectOptions($('field'),open);
   const scenarios = open.filter(field => field.options);
-  $('scope').hidden = location.pathname !== '/review' || !scenarios.length;
-  $('jump-scope').hidden = !scenarios.length;
+  $('scope-empty').hidden = Boolean(scenarios.length);
+  $('scope-controls').hidden = !scenarios.length;
   selectOptions($('scenario'),scenarios);
   renderOptions();
   $('undo').hidden = !history.length;

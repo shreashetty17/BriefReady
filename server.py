@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-PAGES = {'/', '/dashboard', '/request', '/review', '/brief', '/login', '/signup'}
+PAGES = {'/', '/demos', '/dashboard', '/request', '/review', '/scope', '/clarify', '/brief', '/login', '/signup'}
 ASSETS = {'/styles.css', '/workspace.css', '/app.mjs', '/workspace.mjs', '/rules.mjs'}
 SESSION_TTL = 7 * 86400
 PASSWORD_ROUNDS = 600_000

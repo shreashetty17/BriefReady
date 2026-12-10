@@ -10,11 +10,13 @@ Use Python 3.10 or newer. No packages or API keys are required.
 python3 server.py
 ```
 
-Open <http://localhost:3000>. Guest mode includes bakery, portfolio, and mobile app demos. Each starts with a sample client request and a sample reply you can preview and apply. You can also review your own request. Create an account to save and reopen briefs.
+Open <http://localhost:3000>. The Demos page offers portfolio, volunteer app, and bakery projects without an account. Each starts with a sample client request and a sample reply you can preview and apply. You can also review your own request. Create an account to save and reopen briefs.
 
 - **Projects** lists saved briefs with search, reopen, and delete.
 - **Intake** captures the project title and client request.
-- **Review** highlights exact quotes, filters requirements by status, previews scope options, and shows deliverables added or removed by a client reply before applying it. Applied replies have a traceable decision log and can be undone.
+- **Evidence** highlights exact quotes and filters requirements by status.
+- **Scope** compares the consequences of different answers.
+- **Clarify** lists client questions and previews deliverables added or removed by a reply. Applied replies have a decision log and can be undone.
 - **Brief** provides an editable draft, a deliverables checklist, and copy, plain-text download, and a print layout for saving as PDF.
 
 ## Data and hosting
