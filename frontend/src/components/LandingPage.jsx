@@ -41,14 +41,13 @@ export default function LandingPage({
           >
             {isAuthenticated ? "Workspace" : "Sign in"}
           </button>
-          <button
-            type="button"
-            onClick={() => onNavigateAuth("signin")}
+          <a
+            href={isAuthenticated ? "/dashboard" : "/demo"}
             className="rounded-full bg-[var(--forest)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[var(--forest-dark)]"
           >
-            <span>{isAuthenticated ? "Open workspace" : "Try BriefReady"}</span>
+            <span>{isAuthenticated ? "Open workspace" : "Try demo"}</span>
             <ArrowUpRight className="ml-1 inline h-4 w-4" aria-hidden="true" />
-          </button>
+          </a>
         </div>
       </header>
 
@@ -72,14 +71,13 @@ export default function LandingPage({
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigateAuth("signin")}
+              <a
+                href={isAuthenticated ? "/review" : "/demo"}
                 className="inline-flex items-center gap-2 rounded-xl bg-[var(--forest)] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#25624a]/15 transition hover:-translate-y-0.5 hover:bg-[var(--forest-dark)]"
               >
-                <span>Review a project</span>
+                <span>{isAuthenticated ? "Review a project" : "Try the sample review"}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={onScrollToHowItWorks}
@@ -284,14 +282,13 @@ export default function LandingPage({
             </div>
 
             <div>
-              <button
-                type="button"
-                onClick={() => onNavigateAuth("signin")}
+              <a
+                href={isAuthenticated ? "/review" : "/demo"}
                 className="rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-[var(--forest-dark)] transition hover:bg-[#e8f1e7]"
               >
                 <span>Create your first review</span>
                 <ArrowRight className="ml-2 inline h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </div>
         </section>

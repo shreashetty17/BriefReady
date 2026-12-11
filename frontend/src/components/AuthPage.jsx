@@ -166,14 +166,9 @@ export default function AuthPage({
             </div>
 
             {/* Form */}
-            {!supabase && (
-              <div className="space-y-3 text-sm">
-                <p>Demo mode. Briefs are kept in this browser tab.</p>
-                <button type="button" className="font-semibold underline" onClick={() => onAuthenticated({ name: "Demo visitor" })}>
-                  Continue to demo
-                </button>
-              </div>
-            )}
+            <p className="pb-4 text-sm">
+              <a className="font-semibold underline" href="/demo">Try the demo without an account</a>
+            </p>
             {supabase && <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               {isSignUp && (
                 <label className="block">

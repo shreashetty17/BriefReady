@@ -224,6 +224,7 @@ if (frontend_dist / "index.html").is_file():
 
     @app.get("/", include_in_schema=False)
     @app.get("/auth", include_in_schema=False)
+    @app.get("/demo", include_in_schema=False)
     @app.get("/dashboard", include_in_schema=False)
     @app.get("/review", include_in_schema=False)
     @app.get("/workspace", include_in_schema=False)

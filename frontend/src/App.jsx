@@ -8,6 +8,7 @@ import DashboardPage from "./components/DashboardPage.jsx";
 import ReviewPage from "./components/ReviewPage.jsx";
 import BriefPage from "./components/BriefPage.jsx";
 
+const DEMO_REQUEST = "I need a modern website for my bakery with online ordering. Please launch it ASAP, but no online payments.";
 const USER_STORAGE_KEY = "briefready_user";
 const BRIEFS_STORAGE_KEY = "briefready_briefs";
 
@@ -23,7 +24,7 @@ function getRouteFromPath() {
   const path = window.location.pathname;
   if (path === "/auth") return "auth";
   if (path === "/dashboard") return "dashboard";
-  if (path === "/review" || path === "/workspace") return "review";
+  if (path === "/demo" || path === "/review" || path === "/workspace") return "review";
   if (path === "/brief") return "brief";
   return "landing";
 }
@@ -55,17 +56,19 @@ export default function App() {
 function Workspace({ account }) {
   const [route, setRoute] = useState(getRouteFromPath);
   const [authMode, setAuthMode] = useState("signin");
-  const [demoUser, setDemoUser] = useState(() => supabase ? null : loadStoredJson(USER_STORAGE_KEY, null));
+  const [demoUser, setDemoUser] = useState(() => window.location.pathname === "/demo"
+    ? { name: "Demo visitor" }
+    : loadStoredJson(USER_STORAGE_KEY, null));
   const user = account
     ? { name: account.user_metadata?.full_name || account.email, email: account.email }
     : demoUser;
-  const [briefs, setBriefs] = useState(() => supabase ? [] : loadStoredJson(BRIEFS_STORAGE_KEY, []));
+  const [briefs, setBriefs] = useState(() => account ? [] : loadStoredJson(BRIEFS_STORAGE_KEY, []));
   const [savedId, setSavedId] = useState(null);
   const [libraryError, setLibraryError] = useState("");
   const [savingSnapshot, setSavingSnapshot] = useState(false);
   const [loadingBriefId, setLoadingBriefId] = useState(null);
 
-  const [requestText, setRequestText] = useState("");
+  const [requestText, setRequestText] = useState(() => window.location.pathname === "/demo" ? DEMO_REQUEST : "");
   const [privacyAck, setPrivacyAck] = useState(false);
   const [session, setSession] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -90,7 +93,7 @@ function Workspace({ account }) {
   }, []);
 
   useEffect(() => {
-    if (supabase) return;
+    if (account) return;
     try {
       if (demoUser) {
         window.sessionStorage.setItem(USER_STORAGE_KEY, JSON.stringify(demoUser));
@@ -100,16 +103,16 @@ function Workspace({ account }) {
     } catch {
       // Ignore storage errors in restricted environments
     }
-  }, [demoUser]);
+  }, [account, demoUser]);
 
   useEffect(() => {
-    if (supabase) return;
+    if (account) return;
     try {
       window.sessionStorage.setItem(BRIEFS_STORAGE_KEY, JSON.stringify(briefs));
     } catch {
       // Ignore storage errors in restricted environments
     }
-  }, [briefs]);
+  }, [account, briefs]);
 
   const accountId = account?.id;
   useEffect(() => {
@@ -149,7 +152,7 @@ function Workspace({ account }) {
   };
 
   const upsertDemoBrief = (nextSession) => {
-    if (supabase || !nextSession?.session_id) return;
+    if (account || !nextSession?.session_id) return;
     const stamped = { ...nextSession, updatedAt: new Date().toISOString() };
     setBriefs((prev) => {
       const idx = prev.findIndex((b) => b.session_id === stamped.session_id);
@@ -335,7 +338,7 @@ function Workspace({ account }) {
   };
 
   const handleSignOut = async () => {
-    if (supabase) {
+    if (account) {
       const { error } = await supabase.auth.signOut({ scope: "local" });
       if (error) {
         setActionError(error.message);
@@ -355,9 +358,9 @@ function Workspace({ account }) {
   if (route === "landing") {
     return (
       <LandingPage
-        isAuthenticated={Boolean(user)}
+        isAuthenticated={Boolean(account)}
         onNavigateAuth={(mode = "signin") => {
-          if (user) {
+          if (account) {
             navigate("dashboard");
           } else {
             setAuthMode(mode);
@@ -398,6 +401,11 @@ function Workspace({ account }) {
     >
       {route === "brief" && actionError && (
         <p role="alert" className="mx-auto max-w-6xl px-5 pt-4 text-sm text-red-700">{actionError}</p>
+      )}
+      {!account && (
+        <p className="mx-auto max-w-6xl px-5 pt-4 text-sm text-[var(--muted)]">
+          Demo mode · Briefs are kept in this browser tab.
+        </p>
       )}
       {route === "dashboard" && libraryError && (
         <p role="alert" className="mx-auto max-w-6xl px-5 pt-4 text-sm text-red-700">{libraryError}</p>
