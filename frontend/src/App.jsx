@@ -346,7 +346,7 @@ function Workspace({ account, auth, authError }) {
   return (
     <SidebarLayout
       activeRoute={route}
-      onNavigate={(next) => next === "request" ? handleStartNewReview() : navigate(next)}
+      onNavigate={navigate}
       onGoHome={() => navigate("landing")}
       user={user}
       onSignOut={handleSignOut}

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FileText, LayoutGrid, LogOut, Menu, Plus, Star } from "lucide-react";
+import { FileText, LayoutGrid, LogOut, Menu, Star } from "lucide-react";
 import BrandLogo from "./BrandLogo.jsx";
 
 const NAV_ITEMS = [
@@ -44,15 +44,6 @@ export default function SidebarLayout({
         }`}
       >
         <BrandLogo onClick={onGoHome} />
-
-        <button
-          type="button"
-          onClick={() => handleNav("request")}
-          className="mt-6 flex w-full items-center justify-center gap-2 border-2 border-[#0b132b] bg-[#2ee59d] px-4 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b132b] shadow-brutal-sm brutal-press hover:bg-[#22d38d]"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>NEW REVIEW</span>
-        </button>
 
         <div className="mt-8">
           <p className="mb-3 px-2 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-[#475569]">
