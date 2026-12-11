@@ -83,7 +83,7 @@ export default function LandingPage({
   return (
     <div className="min-h-screen bg-[#f8f9f5] text-[#24283a]">
       <header className="border-b-[3px] border-[#292d43] bg-[#f8f9f5]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-7 lg:px-10">
+        <div className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-7 lg:px-10">
           <BrandLogo onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
           <nav aria-label="Account" className="flex flex-wrap items-center gap-2 text-sm font-bold sm:gap-4">
             {isAuthenticated ? (
@@ -100,75 +100,24 @@ export default function LandingPage({
       </header>
 
       <main>
-        <section className="upload-hero border-b-[3px] border-[#292d43]">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-7 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
-            <div>
-              <p className="mb-5 inline-block border border-[#292d43] bg-[#f8f9f5] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#292d43]">For freelancers and small teams</p>
-              <h1 className="max-w-xl text-[clamp(2.65rem,6.1vw,5.15rem)] font-black leading-[1.02] tracking-[-0.065em] text-[#24283a]">
-                Get clear on scope.
-                <span className="mt-2 block w-fit bg-[var(--accent)] px-2 pb-1">Then build it.</span>
-              </h1>
-              <p className="mt-6 max-w-lg text-lg leading-8 text-[#58546a]">
-                Turn a client’s message into a project brief. See the evidence for what’s agreed and compare what different answers would change.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-5">
-                <a href={startPath} className="inline-flex items-center gap-2 border-2 border-[#292d43] bg-[var(--accent)] px-5 py-3 text-sm font-bold shadow-brutal brutal-press">
-                  {isAuthenticated ? "Start a review" : "Try a sample review"}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a href="#try-it" className="inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
-                  Explore examples <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-            <div className="border-2 border-[#292d43] bg-[#24283a] text-white shadow-brutal-lg">
-              <p className="border-b-2 border-[#292d43] bg-[var(--accent)] px-5 py-3 text-sm font-extrabold text-[#24283a] sm:px-7">Example review · Catering studio</p>
-              <div className="p-5 sm:p-7">
-                <p className="border-l-2 border-[var(--accent)] bg-white/10 p-4 text-lg leading-7">
-                  “Build a website with <mark className="bg-[var(--accent)] px-0.5 text-[#24283a]">three pages and five pages</mark> for my catering studio.”
-                </p>
-                <div className="mt-5 flex gap-3 border-b border-white/20 pb-4">
-                  <Check className="mt-1 h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-                  <div><p className="text-xs font-bold text-[#c5c1cf]">Confirmed requirement</p><p className="font-semibold">Website for a catering studio</p></div>
-                </div>
-                <div className="flex gap-3 pt-4">
-                  <Search className="mt-1 h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-                  <div><p className="text-xs font-bold text-[#c5c1cf]">Question to ask</p><p className="font-semibold">Do you need three pages or five?</p></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. Interactive Live Demo */}
         <section
           id="try-it"
-          className="bg-brutal-grid border-b-2 border-[#292d43] py-16 lg:py-20"
+          className="bg-brutal-grid border-b-2 border-[#292d43] pb-12 pt-8 sm:pb-16 sm:pt-10"
+          aria-labelledby="sample-review-heading"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-            <div className="mb-8 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#58546a]">
-              <span>SAMPLE REVIEWS</span>
-              <span>[ 03 SAMPLE MESSAGES ]</span>
-            </div>
-
-            <div className="mx-auto max-w-3xl text-center">
-              <span className="inline-block border-2 border-[#292d43] bg-[#24283a] px-3 py-1 font-mono text-[11px] font-black uppercase tracking-[0.14em] text-[var(--accent)]">
-                SEE IT WORK · SAMPLE CLIENT MESSAGES
-              </span>
-              <h2 className="mt-4 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-                Explore a client request.
-                <br />
-                See what needs an answer.
-              </h2>
-              <p className="mt-4 text-base leading-[1.65] text-[#58546a]">
-                Three real-world client messages. Watch EvidenceLock verify
-                every phrase, preserve negative constraints, and surface open
-                decisions before you quote.
-              </p>
+          <div className="mx-auto max-w-[1560px] px-4 sm:px-7 lg:px-10">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h1 id="sample-review-heading" className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">See how BriefReady reviews a request</h1>
+                <p className="mt-1 text-sm text-[#58546a] sm:text-base">Choose a sample to compare the client’s message with the review.</p>
+              </div>
+              <a href="#how-it-works" className="inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
+                How it works <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
 
             {/* 3 Sample Tabs */}
-            <div className="mt-10 grid gap-3 md:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-3">
               {DEMO_SAMPLES.map((sample) => {
                 const isActive = sample.id === selectedSampleId;
                 return (
@@ -177,10 +126,10 @@ export default function LandingPage({
                     type="button"
                     onClick={() => setSelectedSampleId(sample.id)}
                     aria-pressed={sample.id === selectedSampleId}
-                    className={`border-2 border-[#292d43] px-4 py-3 text-left font-mono text-xs font-black uppercase tracking-[0.06em] brutal-press ${
+                    className={`border-2 border-[#292d43] min-h-12 px-3 py-3 text-left font-mono text-xs font-black uppercase tracking-[0.06em] brutal-press sm:min-h-14 sm:px-4 ${
                       isActive
                         ? "bg-[var(--accent)] text-[#24283a] shadow-brutal"
-                        : "bg-white text-[#24283a] hover:bg-[#fbf0e4]"
+                        : "bg-white text-[#24283a] hover:bg-[#edf3ff]"
                     }`}
                   >
                     {sample.tabLabel}
@@ -190,14 +139,14 @@ export default function LandingPage({
             </div>
 
             {/* Split 2-Panel Workspace Preview */}
-            <div className="mt-5 grid border-4 border-[#292d43] bg-white shadow-brutal-lg lg:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 border-4 border-[#292d43] bg-white shadow-brutal-lg lg:grid-cols-2">
               {/* Left Raw Input */}
-              <div className="flex flex-col justify-between border-b-4 border-[#292d43] bg-white p-6 lg:border-b-0 lg:border-r-4">
+              <div className="flex min-w-0 flex-col justify-between border-b-4 border-[#292d43] bg-white p-4 sm:p-7 lg:border-b-0 lg:border-r-4 xl:p-8">
                 <div>
                   <p className="font-mono text-xs font-black uppercase tracking-[0.12em]">
                     1 · CLIENT MESSAGE · RAW INPUT
                   </p>
-                  <div className="mt-4 min-h-[150px] border-2 border-[#292d43] bg-[#f8f9f5] p-4 text-base font-medium leading-7 text-[#24283a]">
+                  <div className="mt-5 min-h-[150px] break-words border-2 border-[#292d43] bg-[#f8f9f5] p-4 text-base font-medium leading-7 text-[#24283a] sm:min-h-[186px] sm:p-5 sm:text-lg sm:leading-8">
                     “{activeSample.request}”
                   </div>
                   <div className="mt-3 flex items-center justify-between font-mono text-[11px] font-bold uppercase text-[#58546a]">
@@ -208,12 +157,12 @@ export default function LandingPage({
 
                 <div className="mt-6 flex items-center justify-center gap-2 border-2 border-[#292d43] bg-[var(--accent)] px-4 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] shadow-brutal-sm">
                   <Zap className="h-4 w-4" aria-hidden="true" />
-                  <span>EVIDENCELOCK ANALYSIS COMPLETE ✓</span>
+                  <span>EvidenceLock sample analysis</span>
                 </div>
               </div>
 
               {/* Right Dark Output */}
-              <div className="relative bg-[#0a0a0a] p-6 text-white">
+              <div aria-live="polite" className="min-w-0 bg-[#0a0a0a] p-4 text-white sm:p-7 xl:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs font-black uppercase tracking-[0.12em] text-[var(--accent)]">
                     2 · BRIEFREADY OUTPUT · EVIDENCELOCK
@@ -228,19 +177,19 @@ export default function LandingPage({
                   </div>
                 </div>
 
-                <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {activeSample.slots.map((slot) => (
                     <div
                       key={slot.key}
-                      className={`border-2 p-3 ${
+                      className={`min-h-[82px] min-w-0 border-2 p-3 sm:p-4 ${
                         slot.status === "missing"
                           ? "border-[#d40924] bg-[#3a293a] missing-stripes"
                           : slot.status === "partial"
                           ? "border-[#f99c00] bg-[#392e2f]"
-                          : "border-[var(--accent)]/70 bg-[#2a2d42]"
+                          : "border-[#d4d8e3] bg-[#292d43]"
                       }`}
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
                         <span className="font-mono text-[10px] font-black uppercase tracking-[0.1em] text-[var(--accent)]">
                           {slot.key}
                         </span>
@@ -267,10 +216,9 @@ export default function LandingPage({
                   ))}
                 </div>
 
-                {/* Tilted Yellow Unlock Card */}
                 <div className="mt-5 border-2 border-[#292d43] bg-[var(--accent)] p-4 text-center text-[#24283a] shadow-brutal">
                   <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em]">
-                    SCOPEIQ + CLARITYLOOP READY
+                    ScopeIQ + ClarityLoop available
                   </p>
                   <button
                     type="button"
@@ -289,12 +237,9 @@ export default function LandingPage({
                 onClick={() => window.location.assign(startPath)}
                 className="inline-flex items-center gap-2 border-2 border-[#292d43] bg-[#24283a] px-8 py-4 text-xs font-black uppercase tracking-[0.12em] text-[var(--accent)] shadow-brutal brutal-press"
               >
-                <span>RUN THIS ON YOUR OWN CLIENT EMAIL, FREE</span>
+                <span>Review your own client message</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-              <p className="mt-3 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#58546a]">
-                NO CREDIT CARD · EPHEMERAL SESSION · FULL UNDO
-              </p>
             </div>
           </div>
         </section>
