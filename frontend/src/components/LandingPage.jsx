@@ -2,10 +2,7 @@ import React from "react";
 import {
   ArrowRight,
   Check,
-  CircleCheck,
-  Copy,
   HelpCircle,
-  LockKeyhole,
   MessageSquareText,
   RotateCcw,
   Search,
@@ -13,10 +10,10 @@ import {
 import BrandLogo from "./BrandLogo.jsx";
 
 const PREVIEW_ROWS = [
-  { label: "Bakery website", status: "Confirmed", confirmed: true },
-  { label: "Online ordering", status: "Confirmed", confirmed: true },
-  { label: "Payment method", status: "Needs an answer", confirmed: false },
-  { label: "Delivery deadline", status: "Needs an answer", confirmed: false },
+  { label: "Yoga studio website", status: "Confirmed", confirmed: true },
+  { label: "Trial class bookings", status: "Confirmed", confirmed: true },
+  { label: "Booking confirmation", status: "Needs an answer", confirmed: false },
+  { label: "Launch date", status: "Needs an answer", confirmed: false },
 ];
 
 export default function LandingPage({
@@ -24,137 +21,93 @@ export default function LandingPage({
   isAuthenticated = false,
 }) {
   return (
-    <div className="min-h-screen overflow-hidden bg-grid text-[var(--ink)] page-enter">
+    <div className="min-h-screen overflow-hidden bg-[#fbfaf4] text-[var(--ink)]">
       {/* Header */}
-      <header className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-5 sm:px-6 lg:px-10">
-        <BrandLogo
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        />
+      <header className="border-b-2 border-[#223f32] bg-[#fbfaf4]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-5 sm:px-6 lg:px-10">
+          <BrandLogo
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          />
 
-        <nav aria-label="Account" className="flex flex-wrap items-center gap-3 sm:gap-4">
-          {isAuthenticated ? (
-            <a href="/dashboard" className="rounded-full bg-[var(--forest)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--forest-dark)]">
-              Open workspace
-            </a>
-          ) : (
-            <>
-              <a href="/auth" className="rounded-full px-3 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--sage)]">
-                Sign in
+          <nav aria-label="Account" className="flex flex-wrap items-center gap-3 sm:gap-4">
+            {isAuthenticated ? (
+              <a href="/dashboard" className="rounded-md border border-[#18372b] bg-[#214d3b] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#173829]">
+                Open workspace
               </a>
-              <a href="/auth?mode=signup" className="rounded-full bg-[var(--forest)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--forest-dark)]">
-                Sign up
-              </a>
-              <a href="/demo" className="rounded-full border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--forest)] hover:border-[var(--forest)]">
-                Try demo
-              </a>
-            </>
-          )}
-        </nav>
+            ) : (
+              <>
+                <a href="/auth" className="rounded-md px-3 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--sage)]">
+                  Sign in
+                </a>
+                <a href="/auth?mode=signup" className="rounded-md border border-[#18372b] bg-[#214d3b] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#173829]">
+                  Sign up
+                </a>
+                <a href="/demo" className="rounded-md border border-[#355748] bg-white px-4 py-2.5 text-sm font-semibold text-[#214d3b] hover:bg-[#e6eee4]">
+                  Try demo
+                </a>
+              </>
+            )}
+          </nav>
+        </div>
       </header>
 
       {/* Hero Section */}
       <main>
-        <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-12 lg:grid-cols-[1.02fr_.98fr] lg:px-10 lg:pb-28 lg:pt-20">
-          {/* Left Column */}
-          <div>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#cfe3d0] bg-white/80 px-3 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--forest)]">
-              <span className="h-2 w-2 rounded-full bg-[var(--amber)]" />
-              <span>Scope clarity for people who build</span>
-            </div>
+        <section className="landing-hero-grid border-b-2 border-[#223f32]">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 sm:py-20 lg:grid-cols-[1.04fr_.96fr] lg:gap-16 lg:px-10 lg:py-24">
+            <div>
+              <p className="mb-5 text-sm font-bold tracking-wide text-[#245940]">For freelancers and small teams</p>
+              <h1 className="max-w-[15ch] font-serif text-[clamp(2.8rem,6vw,5.25rem)] font-bold leading-[1.02] tracking-[-0.045em] text-[#142e23]">
+                From client message
+                <span className="block italic text-[#2d6548]">to a clear brief.</span>
+              </h1>
 
-            <h1 className="max-w-3xl text-5xl font-semibold leading-[1.02] tracking-[-0.065em] text-[var(--ink)] sm:text-6xl lg:text-[76px]">
-              Turn a vague ask into a brief you can trust.
-            </h1>
+              <p className="mt-6 max-w-lg text-lg leading-8 text-[#40544a]">
+                Paste a client’s message to see what they asked for, what’s missing, and what each answer could change. Then edit a brief you can share.
+              </p>
 
-            <p className="mt-7 max-w-xl text-lg leading-8 text-[var(--muted)]">
-              BriefReady helps freelancers and small teams see what a client actually said,
-              what is still open, and what each answer could change.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href={isAuthenticated ? "/request" : "/demo"}
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--forest)] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#25624a]/15 transition hover:-translate-y-0.5 hover:bg-[var(--forest-dark)]"
-              >
-                <span>{isAuthenticated ? "Review a project" : "Try the sample review"}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <button
-                type="button"
-                onClick={onScrollToHowItWorks}
-                className="inline-flex items-center rounded-xl border border-[var(--line)] bg-white/70 px-5 py-3.5 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--forest)]"
-              >
-                See how it works
-              </button>
-            </div>
-
-            <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-sm text-[var(--muted)]">
-              <div className="inline-flex items-center gap-2">
-                <CircleCheck className="h-4 w-4 text-[var(--forest)]" aria-hidden="true" />
-                <span>Evidence-led</span>
-              </div>
-              <div className="inline-flex items-center gap-2">
-                <LockKeyhole className="h-4 w-4 text-[var(--forest)]" aria-hidden="true" />
-                <span>Private by default</span>
-              </div>
-              <div className="inline-flex items-center gap-2">
-                <Copy className="h-4 w-4 text-[var(--forest)]" aria-hidden="true" />
-                <span>Easy to share</span>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href={isAuthenticated ? "/request" : "/demo"}
+                  className="inline-flex items-center gap-2 rounded-md border-2 border-[#18372b] bg-[#dbe9ad] px-5 py-3 text-sm font-bold text-[#193729] shadow-[0_3px_0_#18372b] transition hover:bg-[#e8f1c9]"
+                >
+                  <span>{isAuthenticated ? "Review a project" : "Try the sample review"}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={onScrollToHowItWorks}
+                  className="inline-flex items-center rounded-md px-3 py-3 text-sm font-semibold text-[#214d3b] underline underline-offset-4 hover:bg-[#edf2e4]"
+                >
+                  See how it works
+                </button>
               </div>
             </div>
-          </div>
 
-          {/* Right Column: Tablet Bezel */}
-          <div className="relative">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#d9ebd7] blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-[#f5dca7] blur-3xl" />
-
-            <div className="relative rounded-[28px] border border-white/70 bg-[#1d332a] p-3 soft-shadow">
-              <div className="rounded-[21px] border border-white/10 bg-[#f8faf6] p-4 sm:p-5">
-                {/* Top dots + badge */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#e7a33e]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#8bb991]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#9cb8cb]" />
-                  </div>
-                  <span className="rounded-full bg-[#eaf3ea] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--forest)]">
-                    Live review
-                  </span>
-                </div>
-
-                {/* Card header + progress */}
-                <div className="mt-5 mb-5 flex items-end justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Bakery website
-                    </p>
-                    <h2 className="mt-1 text-2xl font-semibold tracking-[-0.04em] text-[var(--ink)]">
-                      Scope review
-                    </h2>
-                  </div>
-                  <span className="text-xs font-semibold text-[var(--muted)]">
-                    76% ready
-                  </span>
-                </div>
-
-                <div className="h-2 overflow-hidden rounded-full bg-[#e3eae1]">
-                  <div className="h-full w-[76%] rounded-full bg-[var(--forest)]" />
+            <div className="overflow-hidden rounded-xl border-2 border-[#244537] bg-[#fbfcf8] shadow-[0_18px_45px_#24453720]">
+              <div className="flex items-center justify-between gap-4 border-b-2 border-[#244537] bg-[#e1ebd8] px-4 py-3 sm:px-6">
+                <span className="text-sm font-bold text-[#203c30]">Review preview</span>
+                <span className="text-xs font-semibold text-[#355748]">Example project</span>
+              </div>
+              <div className="p-4 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d0dacd] pb-4">
+                  <h2 className="text-2xl font-bold tracking-tight text-[#193729]">Yoga studio website</h2>
+                  <span className="rounded-md bg-[#e8efd9] px-2.5 py-1 text-xs font-semibold text-[#355748]">2 open questions</span>
                 </div>
 
                 {/* Checklist rows */}
-                <div className="mt-5 space-y-2.5">
+                <div className="mt-2">
                   {PREVIEW_ROWS.map((row) => (
                     <div
                       key={row.label}
-                      className="flex items-center justify-between rounded-xl border border-[#e3e9e1] bg-white px-3.5 py-3"
+                      className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e9de] py-3"
                     >
                       <div className="flex items-center gap-3">
                         <span
-                          className={`flex h-7 w-7 items-center justify-center rounded-lg ${
+                          className={`flex h-7 w-7 items-center justify-center rounded-md ${
                             row.confirmed
                               ? "bg-[#e4f1e5] text-[var(--forest)]"
-                              : "bg-[#fff3d9] text-[#a56d13]"
+                              : "bg-[#fff3d9] text-[#815a23]"
                           }`}
                         >
                           {row.confirmed ? (
@@ -169,7 +122,7 @@ export default function LandingPage({
                       </div>
                       <span
                         className={`text-[11px] font-bold ${
-                          row.confirmed ? "text-[var(--forest)]" : "text-[#a56d13]"
+                          row.confirmed ? "text-[var(--forest)]" : "text-[#815a23]"
                         }`}
                       >
                         {row.status}
@@ -179,17 +132,17 @@ export default function LandingPage({
                 </div>
 
                 {/* Next Question Callout */}
-                <div className="mt-6 rounded-2xl border border-[#dce8dc] bg-[#f0f7ee] p-4">
+                <div className="mt-5 rounded-md border-l-4 border-[#527e59] bg-[#e6efe0] p-4">
                   <div className="flex items-start gap-3">
                     <div className="rounded-lg bg-white p-2 text-[var(--forest)]">
                       <MessageSquareText className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.13em] text-[var(--forest)]">
-                        Next question · high impact
+                        Next question
                       </p>
                       <p className="mt-1 text-sm font-medium leading-5 text-[var(--ink)]">
-                        Should customers pay online or only submit orders?
+                        How should the studio confirm trial bookings?
                       </p>
                     </div>
                   </div>
@@ -202,14 +155,14 @@ export default function LandingPage({
         {/* How It Works */}
         <section
           id="how-it-works"
-          className="border-y border-[var(--line)] bg-white/65 py-20"
+          className="border-b border-[#c9d6c8] bg-[#fbfaf4] py-16 sm:py-20"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--forest)]">
               How it works
             </p>
             <h2 className="mt-2 text-4xl font-semibold tracking-[-0.05em] text-[var(--ink)] sm:text-5xl">
-              From client message to project brief
+              What happens after you paste a request
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
               BriefReady keeps facts, questions, and possibilities separate so you can move
@@ -218,10 +171,9 @@ export default function LandingPage({
 
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {/* 01 EvidenceLock */}
-              <div className="group rounded-2xl border border-[var(--line)] bg-white p-6 transition hover:-translate-y-1 hover:border-[#afcbb1] hover:shadow-lg">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[var(--muted)]">01</span>
-                  <span className="rounded-xl bg-[var(--sage)] p-2.5 text-[var(--forest)] transition group-hover:bg-[var(--forest)] group-hover:text-white">
+              <div className="group rounded-lg border border-[#789383] border-t-4 border-t-[#2d6548] bg-white p-6">
+                <div className="flex items-center">
+                  <span className="rounded-lg bg-[var(--sage)] p-2.5 text-[var(--forest)] transition group-hover:bg-[var(--forest)] group-hover:text-white">
                     <Search className="h-6 w-6" aria-hidden="true" />
                   </span>
                 </div>
@@ -234,9 +186,8 @@ export default function LandingPage({
               </div>
 
               {/* 02 ScopeIQ */}
-              <div className="group rounded-2xl border border-[var(--line)] bg-white p-6 transition hover:-translate-y-1 hover:border-[#afcbb1] hover:shadow-lg">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[var(--muted)]">02</span>
+              <div className="group rounded-lg border border-[#789383] border-t-4 border-t-[#2d6548] bg-white p-6">
+                <div className="flex items-center">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--sage)] text-xl font-bold leading-none text-[var(--forest)] transition group-hover:bg-[var(--forest)] group-hover:text-white">
                     ↔
                   </span>
@@ -250,10 +201,9 @@ export default function LandingPage({
               </div>
 
               {/* 03 ClarityLoop */}
-              <div className="group rounded-2xl border border-[var(--line)] bg-white p-6 transition hover:-translate-y-1 hover:border-[#afcbb1] hover:shadow-lg">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[var(--muted)]">03</span>
-                  <span className="rounded-xl bg-[var(--sage)] p-2.5 text-[var(--forest)] transition group-hover:bg-[var(--forest)] group-hover:text-white">
+              <div className="group rounded-lg border border-[#789383] border-t-4 border-t-[#2d6548] bg-white p-6">
+                <div className="flex items-center">
+                  <span className="rounded-lg bg-[var(--sage)] p-2.5 text-[var(--forest)] transition group-hover:bg-[var(--forest)] group-hover:text-white">
                     <RotateCcw className="h-6 w-6" aria-hidden="true" />
                   </span>
                 </div>
@@ -270,7 +220,7 @@ export default function LandingPage({
 
         {/* Bottom Dark CTA Banner */}
         <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-          <div className="grid gap-10 rounded-[30px] bg-[var(--forest-dark)] px-7 py-10 text-white md:grid-cols-[1fr_auto] md:items-end md:px-12 md:py-12">
+          <div className="grid gap-10 rounded-xl border-2 border-[#18372b] bg-[#214d3b] px-7 py-10 text-white md:grid-cols-[1fr_auto] md:items-end md:px-12 md:py-12">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#b8dfbd]">
                 For freelancers, studios and student teams
@@ -283,7 +233,7 @@ export default function LandingPage({
             <div>
               <a
                 href={isAuthenticated ? "/request" : "/demo"}
-                className="rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-[var(--forest-dark)] transition hover:bg-[#e8f1e7]"
+                className="inline-flex items-center rounded-md bg-[#dbe9ad] px-5 py-3.5 text-sm font-semibold text-[#193729] hover:bg-[#e8f1c9]"
               >
                 <span>Create your first review</span>
                 <ArrowRight className="ml-2 inline h-4 w-4" aria-hidden="true" />
