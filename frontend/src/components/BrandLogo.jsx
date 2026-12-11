@@ -7,7 +7,7 @@ export default function BrandLogo({ onClick, compact = false, dark = false }) {
       type="button"
       aria-label="BriefReady home"
       onClick={onClick}
-      className="group inline-flex items-center gap-2 text-left"
+      className={`relative inline-flex shrink-0 items-center gap-2 px-3 py-1 text-left before:pointer-events-none before:absolute before:inset-y-0 before:inset-x-1 before:-skew-x-12 before:border-2 before:content-[''] sm:px-4 ${dark ? "before:border-[#8194ff]" : "before:border-[#0b132b]"}`}
     >
       <img
         src={brandMark}
