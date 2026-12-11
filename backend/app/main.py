@@ -228,6 +228,7 @@ if (frontend_dist / "index.html").is_file():
     @app.get("/dashboard", include_in_schema=False)
     @app.get("/request", include_in_schema=False)
     @app.get("/review", include_in_schema=False)
+    @app.get("/clarity", include_in_schema=False)
     @app.get("/workspace", include_in_schema=False)
     @app.get("/brief", include_in_schema=False)
     def frontend():

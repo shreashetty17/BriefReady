@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { FileText, LayoutGrid, LogOut, Menu, Sparkles } from "lucide-react";
+import { FileText, LayoutGrid, LogOut, Menu, MessageSquare, Sparkles } from "lucide-react";
 import BrandLogo from "./BrandLogo.jsx";
 
 const NAV_ITEMS = [
   { id: "dashboard", label: "Overview", icon: LayoutGrid },
   { id: "request", label: "Client request", icon: Sparkles },
-  { id: "review", label: "Review", icon: FileText },
+  { id: "review", label: "Review", icon: FileText, needsReview: true },
+  { id: "clarity", label: "ClarityLoop", icon: MessageSquare, needsReview: true },
   { id: "brief", label: "Brief", icon: FileText },
 ];
 
@@ -52,7 +53,7 @@ export default function SidebarLayout({
             Workspace
           </p>
           <nav aria-label="Workspace navigation" className="space-y-1">
-            {NAV_ITEMS.filter((item) => item.id !== "review" || hasReview).map((item) => {
+            {NAV_ITEMS.filter((item) => !item.needsReview || hasReview).map((item) => {
               const Icon = item.icon;
               const isActive = activeRoute === item.id;
               return (

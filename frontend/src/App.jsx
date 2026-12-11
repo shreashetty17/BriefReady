@@ -7,6 +7,7 @@ import SidebarLayout from "./components/SidebarLayout.jsx";
 import DashboardPage from "./components/DashboardPage.jsx";
 import RequestPage from "./components/RequestPage.jsx";
 import ReviewPage from "./components/ReviewPage.jsx";
+import ClarityPage from "./components/ClarityPage.jsx";
 import BriefPage from "./components/BriefPage.jsx";
 
 const DEMO_REQUEST = "I need a modern website for my bakery with online ordering. Please launch it ASAP, but no online payments.";
@@ -19,6 +20,7 @@ const ROUTE_PATHS = {
   dashboard: "/dashboard",
   request: "/request",
   review: "/review",
+  clarity: "/clarity",
   brief: "/brief",
 };
 
@@ -28,6 +30,7 @@ function getRouteFromPath() {
   if (path === "/dashboard") return "dashboard";
   if (path === "/demo" || path === "/request" || path === "/workspace") return "request";
   if (path === "/review") return "review";
+  if (path === "/clarity") return "clarity";
   if (path === "/brief") return "brief";
   return "landing";
 }
@@ -398,7 +401,7 @@ function Workspace({ account }) {
 
   return (
     <SidebarLayout
-      activeRoute={route === "review" && !session ? "request" : route}
+      activeRoute={!session && (route === "review" || route === "clarity") ? "request" : route}
       hasReview={Boolean(session)}
       onNavigate={navigate}
       onGoHome={() => navigate("landing")}
@@ -426,7 +429,7 @@ function Workspace({ account }) {
         />
       )}
 
-      {(route === "request" || (route === "review" && !session)) && (
+      {(route === "request" || (!session && (route === "review" || route === "clarity"))) && (
         <RequestPage
           requestText={requestText}
           setRequestText={setRequestText}
@@ -444,6 +447,20 @@ function Workspace({ account }) {
         <ReviewPage
           key={session.session_id}
           session={session}
+          busyAction={busyAction || savingSnapshot}
+          actionError={actionError}
+          onSaveToDashboard={saveSnapshot}
+          persistent={Boolean(accountId)}
+          onOpenBrief={() => navigate("brief")}
+          onEditRequest={() => navigate("request")}
+          onOpenClarity={() => navigate("clarity")}
+        />
+      )}
+
+      {route === "clarity" && session && (
+        <ClarityPage
+          key={session.session_id}
+          session={session}
           preview={preview}
           busyAction={busyAction || savingSnapshot}
           actionError={actionError}
@@ -451,10 +468,10 @@ function Workspace({ account }) {
           onClosePreview={() => setPreview(null)}
           onClarify={handleClarify}
           onUndo={handleUndo}
-          onSaveToDashboard={saveSnapshot}
-          persistent={Boolean(accountId)}
-          onOpenBrief={() => navigate("brief")}
-          onEditRequest={() => navigate("request")}
+          onBackToReview={() => navigate("review")}
+          onSaveAndOpen={async () => {
+            if (await saveSnapshot(session)) navigate("brief");
+          }}
         />
       )}
 
