@@ -112,10 +112,18 @@ button:focus-visible {
 
 /* Neo-Brutalist architectural square grids */
 .bg-brutal-grid,
-.bg-brand-grid {
+.bg-brand-grid,
+.upload-hero {
   background-color: #f8f9f5;
   background-image: radial-gradient(#57526824 1px, transparent 1px);
   background-size: 22px 22px;
+}
+.upload-hero {
+  background-color: #eef3fe;
+  background-image:
+    linear-gradient(#344e8716 1px, transparent 1px),
+    linear-gradient(90deg, #344e8716 1px, transparent 1px);
+  background-size: 42px 42px;
 }
 /* Hazard & missing diagonal stripe fills */
 .hazard-stripes {
