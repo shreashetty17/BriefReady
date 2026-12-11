@@ -11,6 +11,7 @@ app.mount("/assets", StaticFiles(directory=FRONTEND / "assets"), name="assets")
 
 
 @app.get("/", include_in_schema=False)
+@app.get("/how-it-works", include_in_schema=False)
 @app.get("/auth", include_in_schema=False)
 @app.get("/dashboard", include_in_schema=False)
 @app.get("/review", include_in_schema=False)

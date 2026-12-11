@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api } from "./api.js";
+import HowItWorksPage from "./components/HowItWorksPage.jsx";
 import LandingPage from "./components/LandingPage.jsx";
 import AuthPage from "./components/AuthPage.jsx";
 import SidebarLayout from "./components/SidebarLayout.jsx";
@@ -20,6 +21,7 @@ const ROUTE_PATHS = {
 
 function getRouteFromPath() {
   const path = window.location.pathname;
+  if (path === "/how-it-works") return "how-it-works";
   if (path === "/auth") return "auth";
   if (path === "/dashboard") return "dashboard";
   if (path === "/review" || path === "/workspace") return "review";
@@ -231,6 +233,8 @@ export default function App() {
     navigate("landing");
   };
 
+  if (route === "how-it-works") return <HowItWorksPage />;
+
   if (route === "landing") {
     return (
       <LandingPage
@@ -242,10 +246,6 @@ export default function App() {
             setAuthMode(mode);
             navigate("auth");
           }
-        }}
-        onScrollToHowItWorks={() => {
-          const el = document.getElementById("how-it-works");
-          if (el) el.scrollIntoView({ behavior: "smooth" });
         }}
       />
     );
