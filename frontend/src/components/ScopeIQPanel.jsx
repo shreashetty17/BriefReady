@@ -171,7 +171,7 @@ export default function ScopeIQPanel({
       {questionOptions && questionOptions.length > 2 && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--line)] bg-white px-3.5 py-2.5 text-xs">
           <span className="font-semibold text-[var(--muted)]">Compare options:</span>
-          <label className="flex items-center gap-1.5">
+          <label className="flex min-w-0 max-w-full items-center gap-1.5">
             <span className="text-[var(--muted)]">Left:</span>
             <select
               value={selectedOptA || preview.option_a.option_id}
@@ -182,7 +182,7 @@ export default function ScopeIQPanel({
                   selectedOptB || preview.option_b.option_id
                 )
               }
-              className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-2.5 py-1 text-xs font-medium"
+              className="min-w-0 rounded-lg border border-[var(--line)] bg-[var(--cream)] px-2.5 py-1 text-xs font-medium"
             >
               {questionOptions.map((o) => (
                 <option key={o.id} value={o.id}>
@@ -191,7 +191,7 @@ export default function ScopeIQPanel({
               ))}
             </select>
           </label>
-          <label className="flex items-center gap-1.5">
+          <label className="flex min-w-0 max-w-full items-center gap-1.5">
             <span className="text-[var(--muted)]">Right:</span>
             <select
               value={selectedOptB || preview.option_b.option_id}
@@ -202,7 +202,7 @@ export default function ScopeIQPanel({
                   e.target.value
                 )
               }
-              className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-2.5 py-1 text-xs font-medium"
+              className="min-w-0 rounded-lg border border-[var(--line)] bg-[var(--cream)] px-2.5 py-1 text-xs font-medium"
             >
               {questionOptions.map((o) => (
                 <option key={o.id} value={o.id}>

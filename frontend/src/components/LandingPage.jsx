@@ -72,7 +72,7 @@ export default function LandingPage({
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
-                href={isAuthenticated ? "/review" : "/demo"}
+                href={isAuthenticated ? "/request" : "/demo"}
                 className="inline-flex items-center gap-2 rounded-xl bg-[var(--forest)] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#25624a]/15 transition hover:-translate-y-0.5 hover:bg-[var(--forest-dark)]"
               >
                 <span>{isAuthenticated ? "Review a project" : "Try the sample review"}</span>
@@ -283,7 +283,7 @@ export default function LandingPage({
 
             <div>
               <a
-                href={isAuthenticated ? "/review" : "/demo"}
+                href={isAuthenticated ? "/request" : "/demo"}
                 className="rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-[var(--forest-dark)] transition hover:bg-[#e8f1e7]"
               >
                 <span>Create your first review</span>

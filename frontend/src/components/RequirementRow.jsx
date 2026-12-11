@@ -56,7 +56,7 @@ export default function RequirementRow({ req, expanded, onToggle }) {
           >
             <Icon className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="truncate text-sm font-semibold text-[var(--ink)]">
+          <span className="break-words text-sm font-semibold text-[var(--ink)]">
             {req.statement}
           </span>
         </div>

@@ -8,7 +8,7 @@ Submitted by **Neural Ninjas** (Shrea Shetty, Yugandhara Pawar, Shubham Surve, G
 
 [Open the public demo](https://briefready-jb7v.onrender.com/demo). It starts with a sample bakery request. No account is needed. [Download the Round 2 project PDF](BriefReady-Round-2.pdf).
 
-1. Tick the privacy acknowledgment and select **Review request**.
+1. On **01 · EvidenceLock**, tick the privacy acknowledgment and select **Review request** to open **02 · Review**.
 2. Review the evidence and compare the ScopeIQ options. A comparison leaves the current brief intact.
 3. Choose a priority question, use the example reply or enter your own, and select **Apply clarification**.
 4. Select **Save & open** to edit the brief and checklist. Use **Copy draft** to take the brief with you, or **Undo** to reverse the last clarification.

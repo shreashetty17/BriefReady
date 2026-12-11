@@ -4,12 +4,14 @@ import BrandLogo from "./BrandLogo.jsx";
 
 const NAV_ITEMS = [
   { id: "dashboard", label: "Overview", icon: LayoutGrid },
-  { id: "review", label: "New review", icon: Sparkles, badge: "New" },
+  { id: "request", label: "Client request", icon: Sparkles },
+  { id: "review", label: "Review", icon: FileText },
   { id: "brief", label: "Brief", icon: FileText },
 ];
 
 export default function SidebarLayout({
   activeRoute,
+  hasReview,
   onNavigate,
   onGoHome,
   user,
@@ -50,7 +52,7 @@ export default function SidebarLayout({
             Workspace
           </p>
           <nav aria-label="Workspace navigation" className="space-y-1">
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.filter((item) => item.id !== "review" || hasReview).map((item) => {
               const Icon = item.icon;
               const isActive = activeRoute === item.id;
               return (
@@ -66,11 +68,6 @@ export default function SidebarLayout({
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{item.label}</span>
-                  {item.badge && (
-                    <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] text-[var(--forest)]">
-                      {item.badge}
-                    </span>
-                  )}
                 </button>
               );
             })}

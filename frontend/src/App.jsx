@@ -5,6 +5,7 @@ import LandingPage from "./components/LandingPage.jsx";
 import AuthPage from "./components/AuthPage.jsx";
 import SidebarLayout from "./components/SidebarLayout.jsx";
 import DashboardPage from "./components/DashboardPage.jsx";
+import RequestPage from "./components/RequestPage.jsx";
 import ReviewPage from "./components/ReviewPage.jsx";
 import BriefPage from "./components/BriefPage.jsx";
 
@@ -16,6 +17,7 @@ const ROUTE_PATHS = {
   landing: "/",
   auth: "/auth",
   dashboard: "/dashboard",
+  request: "/request",
   review: "/review",
   brief: "/brief",
 };
@@ -24,7 +26,8 @@ function getRouteFromPath() {
   const path = window.location.pathname;
   if (path === "/auth") return "auth";
   if (path === "/dashboard") return "dashboard";
-  if (path === "/demo" || path === "/review" || path === "/workspace") return "review";
+  if (path === "/demo" || path === "/request" || path === "/workspace") return "request";
+  if (path === "/review") return "review";
   if (path === "/brief") return "brief";
   return "landing";
 }
@@ -202,6 +205,7 @@ function Workspace({ account }) {
       upsertDemoBrief(data);
       setPreview(null);
       setActionError("");
+      navigate("review");
     } catch (err) {
       setAnalyzeError(err.message || "Failed to analyze client request.");
     } finally {
@@ -290,7 +294,8 @@ function Workspace({ account }) {
     setRequestText("");
     setAnalyzeError("");
     setActionError("");
-    navigate("review");
+    setPrivacyAck(false);
+    navigate("request");
   };
 
   const handleOpenSavedBrief = async (brief) => {
@@ -393,7 +398,8 @@ function Workspace({ account }) {
 
   return (
     <SidebarLayout
-      activeRoute={route}
+      activeRoute={route === "review" && !session ? "request" : route}
+      hasReview={Boolean(session)}
       onNavigate={navigate}
       onGoHome={() => navigate("landing")}
       user={user}
@@ -420,20 +426,27 @@ function Workspace({ account }) {
         />
       )}
 
-      {route === "review" && (
-        <ReviewPage
+      {(route === "request" || (route === "review" && !session)) && (
+        <RequestPage
           requestText={requestText}
           setRequestText={setRequestText}
           privacyAck={privacyAck}
           setPrivacyAck={setPrivacyAck}
-          session={session}
-          preview={preview}
           loadingAnalyze={loadingAnalyze}
           analyzeError={analyzeError}
-          busyAction={busyAction || savingSnapshot}
           healthInfo={healthInfo}
+          onAnalyze={handleAnalyze}
+          onBackToDashboard={() => navigate("dashboard")}
+        />
+      )}
+
+      {route === "review" && session && (
+        <ReviewPage
+          key={session.session_id}
+          session={session}
+          preview={preview}
+          busyAction={busyAction || savingSnapshot}
           actionError={actionError}
-          onAnalyze={() => handleAnalyze()}
           onRunPreview={handleRunPreview}
           onClosePreview={() => setPreview(null)}
           onClarify={handleClarify}
@@ -441,7 +454,7 @@ function Workspace({ account }) {
           onSaveToDashboard={saveSnapshot}
           persistent={Boolean(accountId)}
           onOpenBrief={() => navigate("brief")}
-          onBackToDashboard={() => navigate("dashboard")}
+          onEditRequest={() => navigate("request")}
         />
       )}
 
