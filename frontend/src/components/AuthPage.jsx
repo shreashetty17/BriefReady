@@ -75,7 +75,7 @@ export default function AuthPage({
 
       {/* Centered Crisp White Neo-Brutalist Card */}
       <main className="mx-auto my-10 w-full max-w-md border-4 border-[#292d43] bg-white p-7 shadow-brutal-lg sm:p-9">
-        <span className="inline-block border-2 border-[#292d43] bg-[#f6af8d] px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.12em]">
+        <span className="inline-block border-2 border-[#292d43] bg-[var(--accent)] px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.12em]">
           {isSignUp ? "CREATE ACCOUNT" : "Sign in"}
         </span>
 
@@ -89,7 +89,7 @@ export default function AuthPage({
         </p>
 
         {/* Mode Switcher */}
-        <div className="mt-6 grid grid-cols-2 border-2 border-[#292d43] bg-[#f5f1eb] p-1">
+        <div className="mt-6 grid grid-cols-2 border-2 border-[#292d43] bg-[#f8f9f5] p-1">
           <button
             type="button"
             onClick={() => {
@@ -98,7 +98,7 @@ export default function AuthPage({
             }}
             className={`py-2 font-mono text-xs font-black uppercase tracking-[0.08em] transition ${
               !isSignUp
-                ? "border-2 border-[#292d43] bg-[#f6af8d] text-[#24283a] shadow-brutal-sm"
+                ? "border-2 border-[#292d43] bg-[var(--accent)] text-[#24283a] shadow-brutal-sm"
                 : "border-2 border-transparent text-[#58546a] hover:text-[#24283a]"
             }`}
           >
@@ -112,7 +112,7 @@ export default function AuthPage({
             }}
             className={`py-2 font-mono text-xs font-black uppercase tracking-[0.08em] transition ${
               isSignUp
-                ? "border-2 border-[#292d43] bg-[#f6af8d] text-[#24283a] shadow-brutal-sm"
+                ? "border-2 border-[#292d43] bg-[var(--accent)] text-[#24283a] shadow-brutal-sm"
                 : "border-2 border-transparent text-[#58546a] hover:text-[#24283a]"
             }`}
           >
@@ -183,7 +183,7 @@ export default function AuthPage({
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 border-2 border-[#292d43] bg-[#24283a] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-[#f6af8d] shadow-brutal brutal-press disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 border-2 border-[#292d43] bg-[#24283a] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-[var(--accent)] shadow-brutal brutal-press disabled:opacity-60"
           >
             <span>
               {submitting
@@ -207,7 +207,7 @@ export default function AuthPage({
               setMode(isSignUp ? "signin" : "signup");
               setError("");
             }}
-            className="border-2 border-[#292d43] bg-[#f6af8d] px-2.5 py-1 font-mono text-[11px] font-black uppercase text-[#24283a] shadow-brutal-sm"
+            className="border-2 border-[#292d43] bg-[var(--accent)] px-2.5 py-1 font-mono text-[11px] font-black uppercase text-[#24283a] shadow-brutal-sm"
           >
             {isSignUp ? "Sign in" : "SIGN UP"}
           </button>

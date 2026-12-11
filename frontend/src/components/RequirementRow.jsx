@@ -5,8 +5,8 @@ const STATUS_META = {
   confirmed: {
     label: "CONFIRMED",
     icon: Check,
-    badgeClass: "bg-[#f6af8d] text-[#24283a] border-[#292d43]",
-    iconBoxClass: "bg-[#f6af8d] text-[#24283a] border-[#292d43]",
+    badgeClass: "bg-[var(--accent)] text-[#24283a] border-[#292d43]",
+    iconBoxClass: "bg-[var(--accent)] text-[#24283a] border-[#292d43]",
     rowAccent: "",
   },
   unclear: {
@@ -78,7 +78,7 @@ export default function RequirementRow({ req, expanded, onToggle }) {
       </button>
 
       {expanded && (
-        <div className="space-y-2 border-t-2 border-[#292d43] bg-[#f5f1eb] px-3.5 py-3 text-xs">
+        <div className="space-y-2 border-t-2 border-[#292d43] bg-[#f8f9f5] px-3.5 py-3 text-xs">
           <div className="border-2 border-[#292d43] bg-white px-3 py-2 text-[#24283a]">
             <span className="font-mono font-black uppercase">
               {req.source === "client_clarification"
@@ -97,7 +97,7 @@ export default function RequirementRow({ req, expanded, onToggle }) {
           {(req.flags?.length > 0 || req.source === "client_clarification") && (
             <div className="flex flex-wrap items-center gap-1.5">
               {req.source === "client_clarification" && (
-                <span className="border-2 border-[#292d43] bg-[#f6af8d] px-2 py-0.5 font-mono text-[10px] font-black uppercase text-[#24283a]">
+                <span className="border-2 border-[#292d43] bg-[var(--accent)] px-2 py-0.5 font-mono text-[10px] font-black uppercase text-[#24283a]">
                   Client clarification
                 </span>
               )}

@@ -101,7 +101,7 @@ export default function ClarityPage({
       )}
       <div className="mt-8 space-y-8">
         {/* Step 3 of 4 */}
-        <div className="space-y-5 rounded-2xl border border-[#d6cce0] bg-[#f3eef7] p-5 sm:p-7">
+        <div className="space-y-5 rounded-2xl border border-[#cbd7eb] bg-[#f1f5ff] p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-semibold">Client reply</h2>
 
@@ -222,7 +222,7 @@ export default function ClarityPage({
             }}
           />
         )}
-        <details className="rounded-xl border-2 border-[#c8bed1] bg-white p-4 card-shadow">
+        <details className="rounded-xl border-2 border-[#b9c6df] bg-white p-4 card-shadow">
           <summary className="cursor-pointer font-semibold">See all questions to send</summary>
           <div className="mt-4">
             <button

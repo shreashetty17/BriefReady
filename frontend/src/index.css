@@ -3,13 +3,14 @@
 @tailwind utilities;
 
 :root {
+  --accent: #ddec57;
   --ink: #17211d;
   --muted: #68736d;
   --line: #dfe5dc;
   --paper: #ffffff;
-  --cream: #f5f1eb;
-  --sage: #ebe7f0;
-  --sage-strong: #d9d0e3;
+  --cream: #f8f9f5;
+  --sage: #e9f0ff;
+  --sage-strong: #c5d5ed;
   --forest: #3e4e68;
   --forest-dark: #292d43;
   --amber: #e7a33e;
@@ -113,11 +114,17 @@ button:focus-visible {
 .bg-brutal-grid,
 .bg-brand-grid,
 .upload-hero {
-  background-color: #f5f1eb;
+  background-color: #f8f9f5;
   background-image: radial-gradient(#57526824 1px, transparent 1px);
   background-size: 22px 22px;
 }
-.upload-hero { background-color: #efe9f3; }
+.upload-hero {
+  background-color: #eef3fe;
+  background-image:
+    linear-gradient(#344e8716 1px, transparent 1px),
+    linear-gradient(90deg, #344e8716 1px, transparent 1px);
+  background-size: 42px 42px;
+}
 /* Hazard & missing diagonal stripe fills */
 .hazard-stripes {
   background-image: repeating-linear-gradient(
@@ -153,11 +160,11 @@ button:focus-visible {
 }
 
 .shadow-brutal-brand {
-  box-shadow: 4px 4px 0px #f6af8d;
+  box-shadow: 4px 4px 0px var(--accent);
 }
 
 .shadow-brutal-brand-lg {
-  box-shadow: 8px 8px 0px #f6af8d;
+  box-shadow: 8px 8px 0px var(--accent);
 }
 
 /* Interactive press physics */

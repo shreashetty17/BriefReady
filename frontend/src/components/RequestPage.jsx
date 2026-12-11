@@ -51,7 +51,7 @@ export default function RequestPage({
           event.preventDefault();
           onAnalyze();
         }}
-        className="space-y-6 rounded-xl border-2 border-[#c8bed1] bg-white p-5 card-shadow sm:p-8"
+        className="space-y-6 rounded-xl border-2 border-[#b9c6df] bg-white p-5 card-shadow sm:p-8"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label
@@ -81,11 +81,11 @@ export default function RequestPage({
           value={requestText}
           onChange={(e) => setRequestText(e.target.value)}
           placeholder="Paste one project request here…"
-          className="min-h-[280px] w-full rounded-xl border border-[var(--line)] bg-[#faf8fb] p-4 text-base leading-7 text-[var(--ink)] placeholder:text-[#96a19a]"
+          className="min-h-[280px] w-full rounded-xl border border-[var(--line)] bg-[#f8faff] p-4 text-base leading-7 text-[var(--ink)] placeholder:text-[#96a19a]"
         />
 
         {/* Privacy Notice */}
-        <div className="rounded-xl border border-[#d6cce0] bg-[#f1edf4] p-3.5">
+        <div className="rounded-xl border border-[#cbd7eb] bg-[#edf2ff] p-3.5">
           <label className="flex items-start gap-2.5 text-sm leading-6 text-[#38463e]">
             <input
               type="checkbox"

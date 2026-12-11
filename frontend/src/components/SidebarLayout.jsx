@@ -32,7 +32,7 @@ export default function SidebarLayout({
   };
 
   return (
-    <div className="flex min-h-screen bg-[#f5f1eb] text-[var(--ink)]">
+    <div className="flex min-h-screen bg-[#f8f9f5] text-[var(--ink)]">
       {mobileOpen && (
         <div
           className="fixed inset-0 z-20 bg-[#10251c]/30 lg:hidden"
@@ -69,7 +69,7 @@ export default function SidebarLayout({
                   aria-current={isActive ? "page" : undefined}
                   className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-semibold transition ${
                     isActive
-                      ? "bg-[#f6af8d] text-[#172b21]"
+                      ? "bg-[var(--accent)] text-[#172b21]"
                       : "text-[#d2e0ce] hover:bg-[#3c4057] hover:text-white"
                   }`}
                 >

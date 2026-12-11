@@ -55,7 +55,7 @@ export default function DashboardPage({
       {/* Top Header */}
       <div className="flex flex-col justify-between gap-5 border-b-4 border-[#292d43] pb-7 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-block border-2 border-[#292d43] bg-[#f6af8d] px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.14em]">
+          <span className="inline-block border-2 border-[#292d43] bg-[var(--accent)] px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.14em]">
             {formatDateLabel()}
           </span>
           <h1 className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] sm:text-5xl">
@@ -69,7 +69,7 @@ export default function DashboardPage({
         <button
           type="button"
           onClick={onNewReview}
-          className="inline-flex items-center gap-2 self-start border-2 border-[#292d43] bg-[#f6af8d] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#24283a] shadow-brutal brutal-press sm:self-auto"
+          className="inline-flex items-center gap-2 self-start border-2 border-[#292d43] bg-[var(--accent)] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#24283a] shadow-brutal brutal-press sm:self-auto"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>New review</span>
@@ -83,7 +83,7 @@ export default function DashboardPage({
             <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#58546a]">
               Total briefs
             </span>
-            <span className="border-2 border-[#292d43] bg-[#f6af8d] p-2 text-[#24283a]">
+            <span className="border-2 border-[#292d43] bg-[var(--accent)] p-2 text-[#24283a]">
               <FileText className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
@@ -173,7 +173,7 @@ export default function DashboardPage({
             <button
               type="button"
               onClick={onNewReview}
-              className="mt-6 inline-flex items-center gap-2 border-2 border-[#292d43] bg-[#f6af8d] px-5 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#24283a] shadow-brutal-sm brutal-press"
+              className="mt-6 inline-flex items-center gap-2 border-2 border-[#292d43] bg-[var(--accent)] px-5 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#24283a] shadow-brutal-sm brutal-press"
             >
               <span>Create a review</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
