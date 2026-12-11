@@ -189,7 +189,7 @@ export default function ReviewPage({
                   <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                   Privacy &amp; AI notice:
                 </span>{" "}
-                Ephemeral in-memory review with no permanent database logs.
+                This request and its review are saved to your account. You can delete the brief from your dashboard.
                 {healthInfo?.gemini_configured
                   ? " Uses server-side Gemini API for structured extraction."
                   : " Running with the local Python rule engine."}

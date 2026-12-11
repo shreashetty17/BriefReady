@@ -1,9 +1,12 @@
-const API_BASE = import.meta.env.VITE_API_BASE || "";
+import { API_BASE, getAuthClient } from "./supabase.js";
 
 async function request(path, options = {}) {
+  const token = path === "/api/health" ? null :
+    (await (await getAuthClient()).auth.getSession()).data.session?.access_token;
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    cache: "no-store",
     ...options,
+    headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }), ...options.headers },
   });
 
   let payload = null;
@@ -24,6 +27,11 @@ async function request(path, options = {}) {
 
 export const api = {
   health: () => request("/api/health"),
+  listBriefs: () => request("/api/sessions"),
+  setFavorite: (id, favorite) => request(`/api/sessions/${id}/favorite`, {
+    method: "PATCH",
+    body: JSON.stringify({ favorite }),
+  }),
   getSession: (sessionId) => request(`/api/sessions/${sessionId}`),
   analyze: (requestText, privacyAcknowledged) =>
     request("/api/analyze", {

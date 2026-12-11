@@ -83,8 +83,8 @@ const FAQS = [
     a: "ClarityLoop records the client's real answer, updates affected checklist items with client_clarification provenance, skips irrelevant follow-up questions, and saves a full undo snapshot so any step can be reversed.",
   },
   {
-    q: "IS CLIENT DATA STORED PERMANENTLY?",
-    a: "No. BriefReady uses ephemeral in-memory session state with no permanent database or raw-message logs by default, and treats embedded instructions inside client messages strictly as data.",
+    q: "WHERE ARE MY BRIEFS SAVED?",
+    a: "BriefReady saves analyzed requests and briefs to your account. You can delete a saved brief from your dashboard.",
   },
 ];
 
@@ -637,8 +637,8 @@ export default function LandingPage({
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             />
             <p className="mt-4 max-w-sm text-xs leading-6 text-[#94a3b8]">
-              Evidence-led project clarity for freelancers and small teams. No
-              permanent database or raw-message logs by default.
+              Evidence-led project clarity for freelancers and small teams.
+              Sign in to save and revisit your briefs.
             </p>
           </div>
 

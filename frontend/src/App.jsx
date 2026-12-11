@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api } from "./api.js";
+import { getAuthClient } from "./supabase.js";
 import HowItWorksPage from "./components/HowItWorksPage.jsx";
 import LandingPage from "./components/LandingPage.jsx";
 import AuthPage from "./components/AuthPage.jsx";
@@ -7,10 +8,6 @@ import SidebarLayout from "./components/SidebarLayout.jsx";
 import DashboardPage from "./components/DashboardPage.jsx";
 import ReviewPage from "./components/ReviewPage.jsx";
 import BriefPage from "./components/BriefPage.jsx";
-
-const USER_STORAGE_KEY = "briefready_user";
-const BRIEFS_STORAGE_KEY = "briefready_briefs";
-const ACTIVE_BRIEF_KEY = "briefready_active_brief";
 
 const ROUTE_PATHS = {
   landing: "/",
@@ -38,27 +35,43 @@ function getRouteFromPath() {
   return "landing";
 }
 
-function loadStoredJson(key, fallback) {
-  try {
-    const raw = window.sessionStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
+export default function App() {
+  const [auth, setAuth] = useState(null);
+  const [account, setAccount] = useState(null);
+  const [authError, setAuthError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    let subscription;
+    getAuthClient().then((client) => {
+      if (!active) return;
+      const result = client.auth.onAuthStateChange((_event, current) => {
+        setAccount(current?.user || null);
+        setAuth(client);
+      });
+      subscription = result.data.subscription;
+    }).catch(() => {
+      if (active) setAuthError("Sign-in is temporarily unavailable. Please refresh to try again.");
+    });
+    return () => {
+      active = false;
+      subscription?.unsubscribe();
+    };
+  }, []);
+
+  return <Workspace key={account?.id || "signed-out"} account={account} auth={auth} authError={authError} />;
 }
 
-export default function App() {
+function Workspace({ account, auth, authError }) {
   const [route, setRoute] = useState(getRouteFromPath);
   const [authMode, setAuthMode] = useState("signin");
-  const [user, setUser] = useState(() => loadStoredJson(USER_STORAGE_KEY, null));
-  const [briefs, setBriefs] = useState(() => loadStoredJson(BRIEFS_STORAGE_KEY, []));
-
-  const [session, setSession] = useState(() => {
-    const activeId = loadStoredJson(ACTIVE_BRIEF_KEY, null);
-    return briefs.find((brief) => brief.session_id === activeId) || null;
-  });
-  const [requestText, setRequestText] = useState(session?.original_request || "");
-  const [privacyAck, setPrivacyAck] = useState(true);
+  const user = account && { email: account.email, name: account.user_metadata?.name || account.email };
+  const [briefs, setBriefs] = useState([]);
+  const [session, setSession] = useState(null);
+  const [requestText, setRequestText] = useState("");
+  const [loadingBriefs, setLoadingBriefs] = useState(Boolean(account));
+  const activeKey = account && `briefready_active_${account.id}`;
+  const [privacyAck, setPrivacyAck] = useState(false);
   const [preview, setPreview] = useState(null);
   const [healthInfo, setHealthInfo] = useState(null);
 
@@ -81,25 +94,30 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    try {
-      if (user) {
-        window.sessionStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
-      } else {
-        window.sessionStorage.removeItem(USER_STORAGE_KEY);
+    if (!activeKey) return;
+    let active = true;
+    api.listBriefs().then((saved) => {
+      if (!active) return;
+      setBriefs(saved);
+      const id = window.sessionStorage.getItem(activeKey);
+      const brief = saved.find((item) => item.session_id === id);
+      if (brief) {
+        setSession(brief);
+        setRequestText(brief.original_request);
       }
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
-  }, [user]);
+    }).catch((error) => {
+      if (active) setActionError(error.message);
+    }).finally(() => {
+      if (active) setLoadingBriefs(false);
+    });
+    return () => { active = false; };
+  }, [activeKey]);
 
   useEffect(() => {
-    try {
-      window.sessionStorage.setItem(BRIEFS_STORAGE_KEY, JSON.stringify(briefs));
-      window.sessionStorage.setItem(ACTIVE_BRIEF_KEY, JSON.stringify(session?.session_id || null));
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
-  }, [briefs, session?.session_id]);
+    if (!activeKey || loadingBriefs) return;
+    if (session) window.sessionStorage.setItem(activeKey, session.session_id);
+    else window.sessionStorage.removeItem(activeKey);
+  }, [activeKey, loadingBriefs, session?.session_id]);
 
   const navigate = (nextRoute) => {
     const targetPath = ROUTE_PATHS[nextRoute] || "/";
@@ -109,6 +127,10 @@ export default function App() {
     setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: "auto" });
   };
+
+  useEffect(() => {
+    if (account && route === "auth") navigate("dashboard");
+  }, [account, route]);
 
   const upsertBrief = (nextSession) => {
     if (!nextSession?.session_id) return;
@@ -215,6 +237,8 @@ export default function App() {
   };
 
   const handleStartNewReview = () => {
+    if (busyAction || loadingAnalyze) return;
+    setPrivacyAck(false);
     setSession(null);
     setPreview(null);
     setRequestText("");
@@ -223,10 +247,22 @@ export default function App() {
     navigate("request");
   };
 
-  const handleToggleFavorite = (sessionId) => {
-    setBriefs((current) => current.map((brief) =>
-      brief.session_id === sessionId ? { ...brief, favorite: !brief.favorite } : brief
-    ));
+  const handleToggleFavorite = async (sessionId) => {
+    if (busyAction) return;
+    const brief = briefs.find((item) => item.session_id === sessionId);
+    if (!brief) return;
+    setActionError("");
+    setBusyAction(true);
+    try {
+      const { favorite } = await api.setFavorite(sessionId, !brief.favorite);
+      setBriefs((current) => current.map((item) =>
+        item.session_id === sessionId ? { ...item, favorite } : item
+      ));
+    } catch (error) {
+      setActionError(error.message);
+    } finally {
+      setBusyAction(false);
+    }
   };
 
   const handleDeleteBrief = async (brief) => {
@@ -257,24 +293,22 @@ export default function App() {
       const fresh = await api.getSession(brief.session_id);
       setSession(fresh);
       setRequestText(fresh.original_request);
-    } catch {
-      // Fall back to stored session snapshot if backend memory was restarted
-      setSession(brief);
-      setRequestText(brief.original_request || "");
+      navigate("brief");
+    } catch (error) {
+      setActionError(error.message);
     } finally {
       setBusyAction(false);
     }
-    navigate("brief");
   };
 
-  const handleSignOut = () => {
-    setUser(null);
-    setRequestText("");
-    setSession(null);
-    setPreview(null);
-    setBriefs([]);
-    window.sessionStorage.removeItem(BRIEFS_STORAGE_KEY);
-    navigate("landing");
+  const handleSignOut = async () => {
+    const { error } = await auth.auth.signOut({ scope: "local" });
+    if (error) {
+      setActionError(error.message);
+      return;
+    }
+    window.sessionStorage.removeItem(activeKey);
+    window.location.assign("/");
   };
 
   if (route === "how-it-works") return <HowItWorksPage />;
@@ -301,15 +335,13 @@ export default function App() {
       <AuthPage
         initialMode={authMode}
         onBackHome={() => navigate("landing")}
-        onAuthenticated={(userInfo) => {
-          setUser(userInfo);
-          if (route === "auth") {
-            navigate("dashboard");
-          }
-        }}
+        auth={auth}
+        authError={authError}
       />
     );
   }
+
+  if (loadingBriefs) return <p role="status" className="p-6 font-bold">Loading your briefs…</p>;
 
   return (
     <SidebarLayout

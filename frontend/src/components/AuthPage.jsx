@@ -5,20 +5,23 @@ import BrandLogo from "./BrandLogo.jsx";
 export default function AuthPage({
   initialMode = "signin",
   onBackHome,
-  onAuthenticated,
+  auth,
+  authError,
 }) {
   const [mode, setMode] = useState(initialMode); // "signin" | "signup"
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const isSignUp = mode === "signup";
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setNotice("");
 
     if (isSignUp && !name.trim()) {
       setError("Please enter your name.");
@@ -34,10 +37,23 @@ export default function AuthPage({
     }
 
     setSubmitting(true);
-    onAuthenticated({
-      name: name.trim() || email.split("@")[0],
-      email: email.trim(),
-    });
+    try {
+      const credentials = { email: email.trim(), password };
+      const { data, error: authFailure } = isSignUp
+        ? await auth.auth.signUp({
+          ...credentials,
+          options: { data: { name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth` },
+        })
+        : await auth.auth.signInWithPassword(credentials);
+      if (authFailure) throw authFailure;
+      if (isSignUp && !data.session) {
+        setNotice("Check your email for a confirmation link, then return to BriefReady to log in.");
+      }
+    } catch (failure) {
+      setError(failure.message || "Could not complete sign-in. Try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -102,6 +118,8 @@ export default function AuthPage({
           </button>
         </div>
 
+        {notice && <p role="status" className="mt-4 font-bold text-[#2448e8]">{notice}</p>}
+
         <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
           {isSignUp && (
             <label className="block">
@@ -151,18 +169,18 @@ export default function AuthPage({
             />
           </label>
 
-          {error && (
+          {(error || authError) && (
             <div
               role="alert"
               className="border-2 border-[#0b132b] bg-[#fff1f3] px-3.5 py-2.5 text-xs font-bold text-[#ff3b5c]"
             >
-              {error}
+              {error || authError}
             </div>
           )}
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !auth}
             className="inline-flex w-full items-center justify-center gap-2 border-2 border-[#0b132b] bg-[#0b132b] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-[#2ee59d] shadow-brutal brutal-press disabled:opacity-60"
           >
             <span>
@@ -195,7 +213,7 @@ export default function AuthPage({
 
       {/* Bottom Legal / Privacy Tag */}
       <footer className="text-center font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-white">
-        © 2026 BRIEFREADY · EPHEMERAL SESSION WORKSPACE
+        © 2026 BRIEFREADY · PRIVATE WORKSPACE
       </footer>
     </div>
   );

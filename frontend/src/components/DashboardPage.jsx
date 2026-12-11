@@ -96,7 +96,7 @@ export default function DashboardPage({
               {briefs.length}
             </p>
             <p className="mt-1 font-mono text-[11px] uppercase text-[#475569]">
-              Saved in session
+              Saved to your account
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export default function DashboardPage({
               Your briefs
             </h2>
             <p className="mt-1 text-sm text-[#475569]">
-              Every reviewed request in this ephemeral session.
+              Reviewed requests saved to your account.
             </p>
           </div>
 

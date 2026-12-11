@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import os
 import uuid
+from typing import Annotated
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
+from pydantic import BaseModel
+from starlette.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 
 from .ai_service import AIServiceError, extract_requirements
@@ -24,7 +27,10 @@ from .rule_engine import (
     generate_scope_preview,
     verify_and_assemble_session,
 )
-from .session_store import session_store
+from .persistent_store import SupabaseSessionStore, get_store, supabase_config
+from .session_store import InMemorySessionStore
+
+Store = Annotated[SupabaseSessionStore | InMemorySessionStore, Depends(get_store)]
 
 load_dotenv()
 
@@ -54,12 +60,13 @@ def health_check() -> dict[str, object]:
     return {
         "status": "ok",
         "gemini_configured": bool(os.getenv("GEMINI_API_KEY", "").strip()),
-        "storage_mode": "ephemeral_in_memory",
+        "storage_mode": "private_account" if supabase_config() else "ephemeral_in_memory",
+        "auth": supabase_config(),
     }
 
 
 @app.post("/api/analyze", response_model=ReviewSession)
-async def analyze_request(payload: AnalyzeRequest) -> ReviewSession:
+async def analyze_request(payload: AnalyzeRequest, store: Store) -> ReviewSession:
     cleaned_text = payload.request_text.strip()
     if not cleaned_text:
         raise HTTPException(status_code=400, detail="Client request text cannot be empty.")
@@ -76,7 +83,7 @@ async def analyze_request(payload: AnalyzeRequest) -> ReviewSession:
     except AIServiceError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
 
-    session_id = uuid.uuid4().hex[:12]
+    session_id = str(uuid.uuid4())
     session = verify_and_assemble_session(
         session_id=session_id,
         original_request=cleaned_text,
@@ -84,26 +91,43 @@ async def analyze_request(payload: AnalyzeRequest) -> ReviewSession:
         ai_provider_used=provider,
         privacy_acknowledged=payload.privacy_acknowledged,
     )
-    return session_store.save(session)
+    return await run_in_threadpool(store.save, session)
+
+
+class FavoriteRequest(BaseModel):
+    favorite: bool
+
+
+@app.get("/api/sessions")
+def list_sessions(store: Store) -> list[dict]:
+    return store.list() if isinstance(store, SupabaseSessionStore) else []
+
+
+@app.patch("/api/sessions/{session_id}/favorite")
+def favorite_session(session_id: str, payload: FavoriteRequest, store: Store) -> dict:
+    if not isinstance(store, SupabaseSessionStore):
+        raise HTTPException(503, "Account storage is not configured.")
+    store.favorite(session_id, payload.favorite)
+    return {"favorite": payload.favorite}
 
 
 @app.get("/api/sessions/{session_id}", response_model=ReviewSession)
-def get_session(session_id: str) -> ReviewSession:
-    session = session_store.get(session_id)
+def get_session(session_id: str, store: Store) -> ReviewSession:
+    session = store.get(session_id)
     if not session:
         raise HTTPException(status_code=404, detail="Session not found or cleared.")
     return session
 
 
 @app.delete("/api/sessions/{session_id}")
-def delete_session(session_id: str) -> dict[str, str]:
-    session_store.delete(session_id)
+def delete_session(session_id: str, store: Store) -> dict[str, str]:
+    store.delete(session_id)
     return {"status": "cleared"}
 
 
 @app.post("/api/preview", response_model=ScopePreviewResponse)
-def preview_scope(payload: ScopePreviewRequest) -> ScopePreviewResponse:
-    session = session_store.get(payload.session_id)
+def preview_scope(payload: ScopePreviewRequest, store: Store) -> ScopePreviewResponse:
+    session = store.get(payload.session_id)
     if not session:
         raise HTTPException(status_code=404, detail="Session not found.")
     try:
@@ -118,8 +142,8 @@ def preview_scope(payload: ScopePreviewRequest) -> ScopePreviewResponse:
 
 
 @app.post("/api/clarify", response_model=ReviewSession)
-def clarify_requirement(payload: ClarifyRequest) -> ReviewSession:
-    session = session_store.get(payload.session_id)
+def clarify_requirement(payload: ClarifyRequest, store: Store) -> ReviewSession:
+    session = store.get(payload.session_id)
     if not session:
         raise HTTPException(status_code=404, detail="Session not found.")
     try:
@@ -132,13 +156,13 @@ def clarify_requirement(payload: ClarifyRequest) -> ReviewSession:
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    return session_store.commit_with_undo(payload.session_id, updated)
+    return store.commit_with_undo(payload.session_id, updated)
 
 
 @app.post("/api/undo", response_model=ReviewSession)
-def undo_clarification(payload: UndoRequest) -> ReviewSession:
+def undo_clarification(payload: UndoRequest, store: Store) -> ReviewSession:
     try:
-        return session_store.undo(payload.session_id)
+        return store.undo(payload.session_id)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
@@ -146,8 +170,8 @@ def undo_clarification(payload: UndoRequest) -> ReviewSession:
 
 
 @app.patch("/api/brief", response_model=ReviewSession)
-def update_brief(payload: BriefUpdateRequest) -> ReviewSession:
-    session = session_store.get(payload.session_id)
+def update_brief(payload: BriefUpdateRequest, store: Store) -> ReviewSession:
+    session = store.get(payload.session_id)
     if not session:
         raise HTTPException(status_code=404, detail="Session not found.")
 
@@ -165,4 +189,4 @@ def update_brief(payload: BriefUpdateRequest) -> ReviewSession:
             summary="Updated editable brief checklist or title.",
         )
     )
-    return session_store.commit_with_undo(payload.session_id, session)
+    return store.commit_with_undo(payload.session_id, session)
