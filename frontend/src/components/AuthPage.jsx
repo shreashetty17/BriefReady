@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { supabase } from "../supabase.js";
 import {
   ArrowRight,
   ChevronRight,
@@ -18,12 +19,19 @@ export default function AuthPage({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const isSignUp = mode === "signup";
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setError("");
+    setNotice("");
+    if (!supabase) {
+      setError("Account access is unavailable until Supabase is configured.");
+      return;
+    }
     if (isSignUp && !name.trim()) {
       setError("Please enter your name.");
       return;
@@ -32,15 +40,34 @@ export default function AuthPage({
       setError("Please enter a valid email address.");
       return;
     }
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
+    if (isSignUp && password.length < 8) {
+      setError("Password must be at least 8 characters.");
       return;
     }
 
-    onAuthenticated({
-      name: name.trim() || email.split("@")[0],
-      email: email.trim(),
-    });
+    const credentials = { email: email.trim(), password };
+    setBusy(true);
+    try {
+      const { data, error: authError } = isSignUp
+        ? await supabase.auth.signUp({
+            ...credentials,
+            options: {
+              data: { full_name: name.trim() },
+              emailRedirectTo: new URL("/workspace", window.location.origin).href,
+            },
+          })
+        : await supabase.auth.signInWithPassword(credentials);
+      if (authError) throw authError;
+      if (data.session) {
+        onAuthenticated();
+      } else {
+        setNotice("Check your email to confirm your account.");
+      }
+    } catch (failure) {
+      setError(failure.message || "Account access failed. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -121,6 +148,7 @@ export default function AuthPage({
               onClick={() => {
                 setMode("signin");
                 setError("");
+                setNotice("");
               }}
               className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
                 !isSignUp
@@ -135,6 +163,7 @@ export default function AuthPage({
               onClick={() => {
                 setMode("signup");
                 setError("");
+                setNotice("");
               }}
               className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
                 isSignUp
@@ -213,7 +242,7 @@ export default function AuthPage({
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="At least 6 characters"
+                  placeholder={isSignUp ? "At least 8 characters" : "Your password"}
                   className="w-full rounded-xl border border-[var(--line)] bg-white py-3 pl-10 pr-4 text-sm text-[var(--ink)] placeholder:text-[#96a19a]"
                 />
               </div>
@@ -228,12 +257,15 @@ export default function AuthPage({
               </div>
             )}
 
+            {notice && <p role="status" className="text-sm text-[var(--forest)]">{notice}</p>}
+
             <button
               type="submit"
+              disabled={busy}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--forest)] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#25624a]/15 transition hover:bg-[var(--forest-dark)]"
             >
               <span>
-                {isSignUp ? "Create my workspace" : "Sign in to BriefReady"}
+                {busy ? "Please wait…" : isSignUp ? "Create my workspace" : "Sign in to BriefReady"}
               </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>

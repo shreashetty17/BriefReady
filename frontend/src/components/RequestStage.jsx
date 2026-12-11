@@ -118,10 +118,10 @@ export default function RequestStage({
                 <ShieldAlert className="h-3.5 w-3.5 text-[var(--forest)]" aria-hidden="true" />
                 Privacy &amp; AI processing notice:
               </span>
-              Sessions are stored ephemerally in memory with no permanent database or raw-message logs by default.
+              The original request stays in the temporary review session. You can explicitly save a generated brief to your account.
               {healthInfo?.gemini_configured
                 ? " Client text is sent via a server-side API key to the Gemini API for structured extraction — avoid pasting secrets."
-                : " Running locally with the deterministic Python rule engine (no external AI key configured)."}
+                : " If Gemini is configured, client text is sent to Gemini for extraction. Avoid pasting confidential details."}
             </label>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default function RequestStage({
           </p>
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || !privacyAck}
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--forest)] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#25624a]/15 transition hover:-translate-y-0.5 hover:bg-[var(--forest-dark)] disabled:opacity-60"
           >
             <span>{loading ? "Analyzing & Checking Quotes..." : "Review Requirements"}</span>

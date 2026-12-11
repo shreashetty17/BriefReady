@@ -2,10 +2,15 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import re
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
+from time import monotonic
 from typing import Any
+
+import httpx
 
 from .models import (
     ChangeLogEntry,
@@ -103,7 +108,35 @@ WEBSITE_HINTS = [
 ]
 
 
+class DecisionGraphUnavailable(Exception):
+    pass
+
+
+@lru_cache(maxsize=1)
+def _fetch_decision_graph(url: str, key: str, cache_window: int) -> dict[str, Any]:
+    try:
+        response = httpx.post(
+            f"{url.rstrip('/')}/rest/v1/rpc/briefready_decision_graph",
+            headers={"apikey": key},
+            json={},
+            timeout=5.0,
+        )
+        response.raise_for_status()
+        graph = response.json()
+        if not isinstance(graph, dict) or not graph.get("fields") or not graph.get("decisions"):
+            raise ValueError("Incomplete decision graph")
+        return graph
+    except (httpx.HTTPError, ValueError):
+        raise DecisionGraphUnavailable from None
+
+
 def load_decision_graph() -> dict[str, Any]:
+    url = os.getenv("SUPABASE_URL", "").strip()
+    key = os.getenv("SUPABASE_SECRET_KEY", "").strip()
+    if url or key:
+        if not url or not key:
+            raise DecisionGraphUnavailable
+        return _fetch_decision_graph(url, key, int(monotonic() // 300))
     with GRAPH_PATH.open("r", encoding="utf-8") as f:
         return json.load(f)
 

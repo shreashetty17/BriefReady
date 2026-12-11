@@ -2,9 +2,13 @@ from __future__ import annotations
 
 import os
 import uuid
+from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 
 from .ai_service import AIServiceError, extract_requirements
@@ -19,6 +23,7 @@ from .models import (
     UndoRequest,
 )
 from .rule_engine import (
+    DecisionGraphUnavailable,
     _now_iso,
     apply_client_clarification,
     generate_scope_preview,
@@ -49,6 +54,11 @@ app.add_middleware(
 )
 
 
+@app.exception_handler(DecisionGraphUnavailable)
+async def decision_graph_unavailable(_request: Request, _error: DecisionGraphUnavailable):
+    return JSONResponse(status_code=503, content={"detail": "Decision rules are temporarily unavailable."})
+
+
 @app.get("/api/health")
 def health_check() -> dict[str, object]:
     return {
@@ -76,8 +86,9 @@ async def analyze_request(payload: AnalyzeRequest) -> ReviewSession:
     except AIServiceError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
 
-    session_id = uuid.uuid4().hex[:12]
-    session = verify_and_assemble_session(
+    session_id = str(uuid.uuid4())
+    session = await run_in_threadpool(
+        verify_and_assemble_session,
         session_id=session_id,
         original_request=cleaned_text,
         raw_extraction=raw_extraction,
@@ -166,3 +177,15 @@ def update_brief(payload: BriefUpdateRequest) -> ReviewSession:
         )
     )
     return session_store.commit_with_undo(payload.session_id, session)
+
+
+frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if (frontend_dist / "index.html").is_file():
+    app.mount("/assets", StaticFiles(directory=frontend_dist / "assets"), name="assets")
+
+    @app.get("/", include_in_schema=False)
+    @app.get("/auth", include_in_schema=False)
+    @app.get("/workspace", include_in_schema=False)
+    @app.get("/saved", include_in_schema=False)
+    def frontend():
+        return FileResponse(frontend_dist / "index.html", headers={"Cache-Control": "no-cache"})

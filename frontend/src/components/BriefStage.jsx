@@ -11,6 +11,7 @@ import {
   History,
   Minus,
 } from "lucide-react";
+import { supabase } from "../supabase.js";
 import { formatDraftBrief } from "../utils/briefFormat.js";
 
 export default function BriefStage({
@@ -19,6 +20,7 @@ export default function BriefStage({
   onUndo,
   onBackToReview,
   busyAction,
+  user,
 }) {
   const [title, setTitle] = useState(session.project_title);
   const [items, setItems] = useState(session.checklist);
@@ -26,6 +28,8 @@ export default function BriefStage({
   const [newIsAcceptance, setNewIsAcceptance] = useState(false);
   const [copied, setCopied] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
+  const [savingCopy, setSavingCopy] = useState(false);
 
   React.useEffect(() => {
     setTitle(session.project_title);
@@ -96,11 +100,45 @@ export default function BriefStage({
     }
   };
 
+  const saveCopy = async () => {
+    const cleanTitle = title.trim();
+    if (!cleanTitle) {
+      setCopyStatus("Enter a project title before saving.");
+      return;
+    }
+    setSavingCopy(true);
+    setCopyStatus("");
+    try {
+      const { error } = await supabase.from("saved_briefs").upsert({
+        id: session.session_id,
+        user_id: user.id,
+        title: cleanTitle,
+        brief_text: formatDraftBrief({ ...session, project_title: cleanTitle, checklist: items }),
+        updated_at: new Date().toISOString(),
+      });
+      if (error) throw error;
+      setCopyStatus("Saved to your account.");
+    } catch (failure) {
+      setCopyStatus(failure.message || "Could not save this copy.");
+    } finally {
+      setSavingCopy(false);
+    }
+  };
+
   const deliverables = items.filter((i) => !i.is_acceptance_criterion);
   const acceptanceCriteria = items.filter((i) => i.is_acceptance_criterion);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-10 space-y-6 page-enter">
+      {user && (
+        <div className="rounded-xl border border-[var(--line)] bg-white p-4 text-sm">
+          <button onClick={saveCopy} disabled={savingCopy} className="font-semibold text-[var(--forest)] underline">
+            {savingCopy ? "Saving…" : "Save a copy to my account"}
+          </button>
+          <p className="mt-1 text-[var(--muted)]">Stores the generated brief and checklist. Review them for confidential details before saving.</p>
+          {copyStatus && <p role="status" className="mt-1">{copyStatus}</p>}
+        </div>
+      )}
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1">
