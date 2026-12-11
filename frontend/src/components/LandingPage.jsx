@@ -137,7 +137,7 @@ export default function LandingPage({
     <div className="min-h-screen bg-[#f3f6fc] text-[#0b132b] page-enter">
       {/* Fixed Top Navbar */}
       <header className="sticky top-0 z-40 h-20 border-b-4 border-[#0b132b] bg-[#f3f6fc] shadow-brutal-sm">
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-2 min-[360px]:px-4 sm:px-6 lg:px-10">
           <BrandLogo
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           />
@@ -185,7 +185,7 @@ export default function LandingPage({
             <button
               type="button"
               onClick={() => onNavigateAuth("signin")}
-              className="inline-flex items-center gap-1.5 border-2 border-[#0b132b] bg-[#2ee59d] px-4 py-2.5 text-xs font-black uppercase tracking-[0.08em] text-[#0b132b] shadow-brutal-sm brutal-press hover:bg-[#22d38d]"
+              className="inline-flex items-center gap-1.5 border-2 border-[#0b132b] bg-[#2ee59d] px-2 py-2.5 text-xs font-black uppercase tracking-[0.08em] min-[360px]:px-4 text-[#0b132b] shadow-brutal-sm brutal-press hover:bg-[#22d38d]"
             >
               <span>{isAuthenticated ? "Open App" : "Start here"}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
