@@ -16,13 +16,14 @@ export default function SidebarLayout({
   onNavigate,
   onGoHome,
   user,
+  isDemo,
   onSignOut,
   children,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const displayName = user?.name || "Workspace member";
-  const displayEmail = user?.email || "you@studio.com";
+  const displayEmail = user?.email;
   const initial = displayName.trim().charAt(0).toUpperCase() || "B";
 
   const handleNav = (route) => {
@@ -85,9 +86,7 @@ export default function SidebarLayout({
               <p className="truncate text-sm font-semibold text-[var(--ink)]">
                 {displayName}
               </p>
-              <p className="truncate text-xs text-[var(--muted)]">
-                {displayEmail}
-              </p>
+              {displayEmail && <p className="truncate text-xs text-[var(--muted)]">{displayEmail}</p>}
             </div>
           </div>
 
@@ -97,7 +96,7 @@ export default function SidebarLayout({
             className="mt-4 flex items-center gap-2 text-xs font-semibold text-[var(--muted)] transition hover:text-[var(--rose)]"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Sign out</span>
+            <span>{isDemo ? "Exit demo" : "Sign out"}</span>
           </button>
         </div>
       </aside>

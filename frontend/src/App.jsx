@@ -61,7 +61,6 @@ export default function App() {
 
 function Workspace({ account }) {
   const [route, setRoute] = useState(getRouteFromPath);
-  const [authMode, setAuthMode] = useState("signin");
   const [demoUser, setDemoUser] = useState(() => window.location.pathname === "/demo"
     ? { name: "Demo visitor" }
     : loadStoredJson(USER_STORAGE_KEY, null));
@@ -367,14 +366,6 @@ function Workspace({ account }) {
     return (
       <LandingPage
         isAuthenticated={Boolean(account)}
-        onNavigateAuth={(mode = "signin") => {
-          if (account) {
-            navigate("dashboard");
-          } else {
-            setAuthMode(mode);
-            navigate("auth");
-          }
-        }}
         onScrollToHowItWorks={() => {
           const el = document.getElementById("how-it-works");
           if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -387,7 +378,7 @@ function Workspace({ account }) {
   if (route === "auth" || !user) {
     return (
       <AuthPage
-        initialMode={authMode}
+        initialMode={new URLSearchParams(window.location.search).get("mode") === "signup" ? "signup" : "signin"}
         onBackHome={() => navigate("landing")}
         onAuthenticated={(userInfo) => {
           if (!supabase) setDemoUser(userInfo);
@@ -406,15 +397,22 @@ function Workspace({ account }) {
       onNavigate={navigate}
       onGoHome={() => navigate("landing")}
       user={user}
+      isDemo={!account}
       onSignOut={handleSignOut}
     >
       {route === "brief" && actionError && (
         <p role="alert" className="mx-auto max-w-6xl px-5 pt-4 text-sm text-red-700">{actionError}</p>
       )}
       {!account && (
-        <p className="mx-auto max-w-6xl px-5 pt-4 text-sm text-[var(--muted)]">
-          Demo mode · Briefs are kept in this browser tab.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-5 pt-4 text-sm">
+          <p className="text-[var(--muted)]">Demo mode · Briefs are kept in this browser tab.</p>
+          {supabase && (
+            <nav aria-label="Account" className="flex gap-4 font-semibold text-[var(--forest)]">
+              <a className="underline" href="/auth">Sign in</a>
+              <a className="underline" href="/auth?mode=signup">Sign up</a>
+            </nav>
+          )}
+        </div>
       )}
       {route === "dashboard" && libraryError && (
         <p role="alert" className="mx-auto max-w-6xl px-5 pt-4 text-sm text-red-700">{libraryError}</p>

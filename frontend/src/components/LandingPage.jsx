@@ -1,7 +1,6 @@
 import React from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   CircleCheck,
   Copy,
@@ -21,34 +20,36 @@ const PREVIEW_ROWS = [
 ];
 
 export default function LandingPage({
-  onNavigateAuth,
   onScrollToHowItWorks,
   isAuthenticated = false,
 }) {
   return (
     <div className="min-h-screen overflow-hidden bg-grid text-[var(--ink)] page-enter">
       {/* Header */}
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
+      <header className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-5 sm:px-6 lg:px-10">
         <BrandLogo
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         />
 
-        <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={() => onNavigateAuth("signin")}
-            className="hidden text-sm font-semibold text-[var(--muted)] transition hover:text-[var(--ink)] sm:block"
-          >
-            {isAuthenticated ? "Workspace" : "Sign in"}
-          </button>
-          <a
-            href={isAuthenticated ? "/dashboard" : "/demo"}
-            className="rounded-full bg-[var(--forest)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[var(--forest-dark)]"
-          >
-            <span>{isAuthenticated ? "Open workspace" : "Try demo"}</span>
-            <ArrowUpRight className="ml-1 inline h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
+        <nav aria-label="Account" className="flex flex-wrap items-center gap-3 sm:gap-4">
+          {isAuthenticated ? (
+            <a href="/dashboard" className="rounded-full bg-[var(--forest)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--forest-dark)]">
+              Open workspace
+            </a>
+          ) : (
+            <>
+              <a href="/auth" className="rounded-full px-3 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--sage)]">
+                Sign in
+              </a>
+              <a href="/auth?mode=signup" className="rounded-full bg-[var(--forest)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--forest-dark)]">
+                Sign up
+              </a>
+              <a href="/demo" className="rounded-full border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--forest)] hover:border-[var(--forest)]">
+                Try demo
+              </a>
+            </>
+          )}
+        </nav>
       </header>
 
       {/* Hero Section */}
