@@ -218,29 +218,6 @@ export default function ReviewPage({
             </div>
           </div>
         </div>
-
-        <div className="rounded-2xl border border-[var(--line)] bg-white p-4 card-shadow">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--forest)]">
-            Deliverables
-          </p>
-          <h4 className="mt-1 text-base font-semibold">
-            Draft checklist
-          </h4>
-          {session.checklist.length === 0 ? (
-            <p className="mt-3 text-xs text-[var(--muted)]">
-              No deliverables confirmed yet.
-            </p>
-          ) : (
-            <ul className="mt-3 space-y-1.5 text-xs text-[var(--ink)]">
-              {session.checklist.map((item) => (
-                <li key={item.id} className="flex items-start gap-2">
-                  <span>{item.checked ? "☑" : "☐"}</span>
-                  <span>{item.text}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
       </div>
     </div>
   );

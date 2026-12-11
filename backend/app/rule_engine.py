@@ -240,7 +240,7 @@ def analyze_with_rules(request_text: str) -> dict[str, Any]:
         if bakery_m:
             q = bakery_m.group(0)
         statement = "Bakery website" if "bakery" in lower else (
-            "Website build" if project_type == "website" else "Project deliverable"
+            "Website" if project_type == "website" else "Project deliverable"
         )
         items.append(
             {

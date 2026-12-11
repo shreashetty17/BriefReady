@@ -35,6 +35,8 @@ def test_1_vague_terms_flagged_no_invented_targets() -> None:
     assert deadline_req["quote"].lower() == "asap"
     # Ensure no invented concrete date or speed number in checklist
     checklist_texts = " ".join(c["text"].lower() for c in data["checklist"])
+    assert any(c["text"] == "Build a website" for c in data["checklist"])
+    assert "website build" not in checklist_texts
     assert "days" not in checklist_texts
     assert "ms" not in checklist_texts
 
