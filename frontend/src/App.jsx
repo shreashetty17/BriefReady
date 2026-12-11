@@ -9,6 +9,7 @@ import RequestPage from "./components/RequestPage.jsx";
 import ReviewPage from "./components/ReviewPage.jsx";
 import ClarityPage from "./components/ClarityPage.jsx";
 import BriefPage from "./components/BriefPage.jsx";
+import { REVIEW_EXAMPLES } from "./reviewExamples.js";
 
 const DEMO_REQUEST = "I need a modern website for my bakery with online ordering. Please launch it ASAP, but no online payments.";
 const USER_STORAGE_KEY = "briefready_user";
@@ -73,7 +74,13 @@ function Workspace({ account }) {
   const [savingSnapshot, setSavingSnapshot] = useState(false);
   const [loadingBriefId, setLoadingBriefId] = useState(null);
 
-  const [requestText, setRequestText] = useState(() => window.location.pathname === "/demo" ? DEMO_REQUEST : "");
+  const [requestText, setRequestText] = useState(() => {
+    const { pathname, search } = window.location;
+    if (pathname !== "/demo" && pathname !== "/request") return "";
+    const exampleId = new URLSearchParams(search).get("example");
+    const example = REVIEW_EXAMPLES.find((entry) => entry.id === exampleId);
+    return example?.request ?? (pathname === "/demo" ? DEMO_REQUEST : "");
+  });
   const [privacyAck, setPrivacyAck] = useState(false);
   const [session, setSession] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -363,15 +370,7 @@ function Workspace({ account }) {
   };
 
   if (route === "landing") {
-    return (
-      <LandingPage
-        isAuthenticated={Boolean(account)}
-        onScrollToHowItWorks={() => {
-          const el = document.getElementById("how-it-works");
-          if (el) el.scrollIntoView({ behavior: "smooth" });
-        }}
-      />
-    );
+    return <LandingPage isAuthenticated={Boolean(account)} />;
   }
 
   // Unauthenticated access to /auth or gated routes renders AuthPage directly

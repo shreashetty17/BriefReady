@@ -32,7 +32,7 @@ export default function SidebarLayout({
   };
 
   return (
-    <div className="flex min-h-screen bg-[var(--cream)] text-[var(--ink)]">
+    <div className="flex min-h-screen bg-[#f7f6ed] text-[var(--ink)]">
       {mobileOpen && (
         <div
           className="fixed inset-0 z-20 bg-[#10251c]/30 lg:hidden"
@@ -43,14 +43,18 @@ export default function SidebarLayout({
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 flex w-[258px] shrink-0 flex-col border-r border-[var(--line)] bg-white p-5 transition-transform lg:static lg:translate-x-0 ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        id="workspace-sidebar"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setMobileOpen(false);
+        }}
+        className={`fixed inset-y-0 left-0 z-30 flex w-[236px] shrink-0 flex-col overflow-y-auto bg-[#0d211b] p-4 text-[#edf4e7] transition-transform lg:sticky lg:top-0 lg:h-screen lg:visible lg:translate-x-0 ${
+          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
-        <BrandLogo onClick={onGoHome} />
+        <BrandLogo dark onClick={onGoHome} />
 
         <div className="mt-12">
-          <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]">
+          <p className="mb-3 px-3 text-xs font-semibold text-[#a7bca7]">
             Workspace
           </p>
           <nav aria-label="Workspace navigation" className="space-y-1">
@@ -62,10 +66,11 @@ export default function SidebarLayout({
                   key={item.id}
                   type="button"
                   onClick={() => handleNav(item.id)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-semibold transition ${
                     isActive
-                      ? "bg-[var(--sage)] text-[var(--forest-dark)]"
-                      : "text-[var(--muted)] hover:bg-[#f4f6f2] hover:text-[var(--ink)]"
+                      ? "bg-[#d4f383] text-[#172b21]"
+                      : "text-[#d2e0ce] hover:bg-[#243a30] hover:text-white"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -77,23 +82,23 @@ export default function SidebarLayout({
         </div>
 
         {/* Bottom User Card */}
-        <div className="mt-auto rounded-2xl bg-[#f3f7f1] p-4">
+        <div className="mt-auto rounded-xl border border-[#3c5245] bg-[#172e24] p-3">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--forest)] text-sm font-bold text-white">
               {initial}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[var(--ink)]">
+              <p className="truncate text-sm font-semibold text-[#edf4e7]">
                 {displayName}
               </p>
-              {displayEmail && <p className="truncate text-xs text-[var(--muted)]">{displayEmail}</p>}
+              {displayEmail && <p className="truncate text-xs text-[#a7bca7]">{displayEmail}</p>}
             </div>
           </div>
 
           <button
             type="button"
             onClick={onSignOut}
-            className="mt-4 flex items-center gap-2 text-xs font-semibold text-[var(--muted)] transition hover:text-[var(--rose)]"
+            className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#c3d6c0] transition hover:text-white"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{isDemo ? "Exit demo" : "Sign out"}</span>
@@ -104,16 +109,18 @@ export default function SidebarLayout({
       {/* Main Content */}
       <main className="min-w-0 flex-1">
         {/* Mobile Header */}
-        <div className="flex items-center justify-between border-b border-[var(--line)] bg-white/80 px-5 py-4 backdrop-blur lg:hidden">
+        <div className="flex items-center justify-between border-b border-[var(--line)] bg-[#0d211b] px-5 py-4 text-[#edf4e7] lg:hidden">
           <button
             type="button"
-            aria-label="Open workspace navigation"
-            onClick={() => setMobileOpen(true)}
-            className="rounded-lg p-2 text-[var(--ink)] hover:bg-[var(--sage)]"
+            aria-label={mobileOpen ? "Close workspace navigation" : "Open workspace navigation"}
+            aria-controls="workspace-sidebar"
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="rounded-lg p-2 text-[#edf4e7] hover:bg-[#243a30]"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
-          <BrandLogo compact onClick={onGoHome} />
+          <BrandLogo dark compact onClick={onGoHome} />
           <div className="w-9" />
         </div>
 
