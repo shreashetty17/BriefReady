@@ -1,0 +1,252 @@
+import React, { useEffect, useState } from "react";
+import { api } from "./api.js";
+import LandingPage from "./components/LandingPage.jsx";
+import AuthPage from "./components/AuthPage.jsx";
+import HeaderNav from "./components/HeaderNav.jsx";
+import RequestStage from "./components/RequestStage.jsx";
+import EvidenceReviewStage from "./components/EvidenceReviewStage.jsx";
+import BriefStage from "./components/BriefStage.jsx";
+
+const BAKERY_DEMO_TEXT =
+  "Build a modern website for my bakery with online ordering. I need it ASAP.";
+
+function getRouteFromPath() {
+  const path = window.location.pathname;
+  if (path === "/auth") return "auth";
+  if (path === "/workspace") return "workspace";
+  return "landing";
+}
+
+export default function App() {
+  const [route, setRoute] = useState(getRouteFromPath);
+  const [authMode, setAuthMode] = useState("signin");
+  const [user, setUser] = useState(null);
+
+  const [activeStep, setActiveStep] = useState("request");
+  const [requestText, setRequestText] = useState(BAKERY_DEMO_TEXT);
+  const [privacyAck, setPrivacyAck] = useState(true);
+  const [session, setSession] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [healthInfo, setHealthInfo] = useState(null);
+
+  const [loadingAnalyze, setLoadingAnalyze] = useState(false);
+  const [analyzeError, setAnalyzeError] = useState("");
+  const [busyAction, setBusyAction] = useState(false);
+  const [actionError, setActionError] = useState("");
+
+  useEffect(() => {
+    const onPopState = () => setRoute(getRouteFromPath());
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    api
+      .health()
+      .then((data) => setHealthInfo(data))
+      .catch(() => setHealthInfo(null));
+  }, []);
+
+  const navigate = (nextRoute) => {
+    const targetPath =
+      nextRoute === "auth"
+        ? "/auth"
+        : nextRoute === "workspace"
+        ? "/workspace"
+        : "/";
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, "", targetPath);
+    }
+    setRoute(nextRoute);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  };
+
+  const handleAnalyze = async (overrideText = null) => {
+    const textToUse = overrideText !== null ? overrideText : requestText;
+    setAnalyzeError("");
+    setLoadingAnalyze(true);
+    try {
+      const data = await api.analyze(textToUse, privacyAck);
+      setSession(data);
+      setPreview(null);
+      setActionError("");
+      navigate("workspace");
+      setActiveStep("review");
+    } catch (err) {
+      setAnalyzeError(err.message || "Failed to analyze client request.");
+    } finally {
+      setLoadingAnalyze(false);
+    }
+  };
+
+  const handleRunPreview = async (questionId, optA = null, optB = null) => {
+    if (!session) return;
+    setActionError("");
+    setBusyAction(true);
+    try {
+      const res = await api.preview(session.session_id, questionId, optA, optB);
+      setPreview(res);
+    } catch (err) {
+      setActionError(err.message || "Could not generate scope preview.");
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleClarify = async (questionId, clientAnswer, selectedOptionId = null) => {
+    if (!session) return false;
+    setActionError("");
+    setBusyAction(true);
+    try {
+      const updated = await api.clarify(
+        session.session_id,
+        questionId,
+        clientAnswer,
+        selectedOptionId
+      );
+      setSession(updated);
+      setPreview(null);
+      return true;
+    } catch (err) {
+      setActionError(err.message || "Could not record client clarification.");
+      return false;
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleUndo = async () => {
+    if (!session) return;
+    setActionError("");
+    setBusyAction(true);
+    try {
+      const reverted = await api.undo(session.session_id);
+      setSession(reverted);
+      setPreview(null);
+    } catch (err) {
+      setActionError(err.message || "Could not undo last change.");
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleSaveBrief = async (projectTitle, checklist) => {
+    if (!session) return false;
+    setActionError("");
+    setBusyAction(true);
+    try {
+      const updated = await api.updateBrief(
+        session.session_id,
+        projectTitle,
+        checklist
+      );
+      setSession(updated);
+      return true;
+    } catch (err) {
+      setActionError(err.message || "Could not save brief edits.");
+      return false;
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleResetSession = async () => {
+    if (session?.session_id) {
+      api.clearSession(session.session_id).catch(() => {});
+    }
+    setSession(null);
+    setPreview(null);
+    setActionError("");
+    setAnalyzeError("");
+    setActiveStep("request");
+  };
+
+  if (route === "landing") {
+    return (
+      <LandingPage
+        onNavigateAuth={(mode = "signin") => {
+          if (user) {
+            navigate("workspace");
+          } else {
+            setAuthMode(mode);
+            navigate("auth");
+          }
+        }}
+        onScrollToHowItWorks={() => {
+          const el = document.getElementById("how-it-works");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }}
+      />
+    );
+  }
+
+  if (route === "auth") {
+    return (
+      <AuthPage
+        initialMode={authMode}
+        onBackHome={() => navigate("landing")}
+        onAuthenticated={(userInfo) => {
+          setUser(userInfo);
+          navigate("workspace");
+          setActiveStep(session ? activeStep : "request");
+        }}
+      />
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-grid text-[var(--ink)]">
+      <HeaderNav
+        activeStep={activeStep}
+        onSelectStep={setActiveStep}
+        session={session}
+        onResetSession={handleResetSession}
+        onGoHome={() => navigate("landing")}
+      />
+
+      <main className="flex-1 pb-12">
+        {activeStep === "request" && (
+          <RequestStage
+            requestText={requestText}
+            setRequestText={setRequestText}
+            privacyAck={privacyAck}
+            setPrivacyAck={setPrivacyAck}
+            loading={loadingAnalyze}
+            error={analyzeError}
+            onAnalyze={() => handleAnalyze()}
+            healthInfo={healthInfo}
+          />
+        )}
+
+        {activeStep === "review" && session && (
+          <EvidenceReviewStage
+            session={session}
+            preview={preview}
+            onRunPreview={handleRunPreview}
+            onClosePreview={() => setPreview(null)}
+            onClarify={handleClarify}
+            onUndo={handleUndo}
+            onGoToBrief={() => setActiveStep("brief")}
+            busyAction={busyAction}
+            actionError={actionError}
+          />
+        )}
+
+        {activeStep === "brief" && session && (
+          <BriefStage
+            session={session}
+            onSaveBrief={handleSaveBrief}
+            onUndo={handleUndo}
+            onBackToReview={() => setActiveStep("review")}
+            busyAction={busyAction}
+          />
+        )}
+      </main>
+
+      <footer className="border-t border-[var(--line)] bg-white/80 py-5 px-6 text-center text-xs text-[var(--muted)]">
+        BriefReady · Evidence-led project clarity for small teams · No permanent storage or
+        raw-message logs by default.
+      </footer>
+    </div>
+  );
+}
