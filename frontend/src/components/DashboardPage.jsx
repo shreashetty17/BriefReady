@@ -28,6 +28,8 @@ export default function DashboardPage({
   briefs = [],
   onNewReview,
   onOpenBrief,
+  loadingBriefId,
+  onDeleteBrief,
 }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchInput, setShowSearchInput] = useState(false);
@@ -195,39 +197,52 @@ export default function DashboardPage({
               const openCount =
                 brief.questions?.filter((q) => q.status === "open").length || 0;
               return (
-                <button
-                  key={brief.session_id}
-                  type="button"
-                  onClick={() => onOpenBrief(brief)}
-                  className="flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-white p-5 text-left transition hover:-translate-y-1 hover:border-[#a6c7aa] hover:shadow-lg card-shadow"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-xl bg-[var(--sage)] p-2 text-[var(--forest)]">
-                        <FileText className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <span className="text-xs font-medium text-[var(--muted)]">
-                        {formatUpdatedAt(brief.updatedAt)}
-                      </span>
+                <article key={brief.savedId || brief.session_id} className="rounded-2xl border border-[var(--line)] bg-white card-shadow">
+                  <button
+                    disabled={loadingBriefId !== null}
+                    type="button"
+                    onClick={() => onOpenBrief(brief)}
+                    aria-busy={loadingBriefId === brief.savedId}
+                    className="flex w-full flex-col justify-between rounded-2xl p-5 text-left"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="rounded-xl bg-[var(--sage)] p-2 text-[var(--forest)]">
+                          <FileText className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span className="text-xs font-medium text-[var(--muted)]">
+                          {formatUpdatedAt(brief.updatedAt)}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                        {brief.project_title}
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--muted)]">
+                        {brief.original_request}
+                      </p>
                     </div>
 
-                    <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">
-                      {brief.project_title}
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--muted)]">
-                      {brief.original_request}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-[var(--sage)] px-2.5 py-1 text-xs font-semibold text-[var(--forest-dark)]">
-                      {confirmedCount} confirmed
-                    </span>
-                    <span className="rounded-full bg-[var(--amber-soft)] px-2.5 py-1 text-xs font-semibold text-[#925f0d]">
-                      {openCount} open
-                    </span>
-                  </div>
-                </button>
+                    <div className="mt-5 flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-[var(--sage)] px-2.5 py-1 text-xs font-semibold text-[var(--forest-dark)]">
+                        {confirmedCount} confirmed
+                      </span>
+                      <span className="rounded-full bg-[var(--amber-soft)] px-2.5 py-1 text-xs font-semibold text-[#925f0d]">
+                        {openCount} open
+                      </span>
+                    </div>
+                  </button>
+                  {brief.savedId && (
+                    <button
+                      type="button"
+                      disabled={loadingBriefId !== null}
+                      onClick={() => onDeleteBrief(brief)}
+                      className="mx-5 mb-4 text-xs font-semibold underline"
+                    >
+                      Delete saved brief
+                    </button>
+                  )}
+                </article>
               );
             })}
           </div>

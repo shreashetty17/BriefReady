@@ -15,6 +15,7 @@ export default function BriefPage({
   session,
   busyAction,
   onSaveBrief,
+  persistent,
   onUndo,
   onNewReview,
   onBackToDashboard,
@@ -106,7 +107,7 @@ export default function BriefPage({
   };
 
   const handleSaveChanges = async () => {
-    const ok = await onSaveBrief(title, items);
+    const ok = await onSaveBrief(title, items, true);
     if (ok) {
       setSavedNotice(true);
       setTimeout(() => setSavedNotice(false), 2000);
@@ -170,12 +171,17 @@ export default function BriefPage({
             type="button"
             disabled={busyAction}
             onClick={handleSaveChanges}
+            title={persistent ? "Save the original request and brief to your private account" : undefined}
             className="rounded-xl bg-[var(--forest)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--forest-dark)] disabled:opacity-60"
           >
             {busyAction ? "Saving…" : savedNotice ? "Saved!" : "Save changes"}
           </button>
         </div>
       </div>
+
+      {persistent && (
+        <p className="mt-4 text-sm text-[var(--muted)]">Save changes stores this brief and the original client request in your private account.</p>
+      )}
 
       {/* 2-Column Workspace */}
       <div className="mt-8 grid gap-6 xl:grid-cols-[.9fr_1.1fr]">
@@ -262,7 +268,6 @@ export default function BriefPage({
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  onBlur={handleSaveChanges}
                   className="mt-2 w-full rounded-xl border border-transparent bg-transparent px-2 py-1 text-3xl font-semibold tracking-[-0.06em] text-[var(--ink)] hover:border-[var(--line)] focus:border-[#7eb18b] focus:bg-[#fbfcfa]"
                 />
               </div>
@@ -340,7 +345,6 @@ export default function BriefPage({
                         type="text"
                         value={item.text}
                         onChange={(e) => handleEditText(item.id, e.target.value)}
-                        onBlur={handleSaveChanges}
                         className={`flex-1 bg-transparent text-sm focus:shadow-none ${
                           item.checked
                             ? "line-through text-[var(--muted)]"

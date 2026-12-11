@@ -50,3 +50,11 @@ Open `http://localhost:5173`.
 Create a Render Blueprint from this GitHub repository and select the `main` branch. The Docker service builds the frontend and serves it alongside the FastAPI endpoints. Share the HTTPS URL Render assigns to the service.
 
 The default configuration runs the rule engine without an API key. Set `GEMINI_API_KEY` in the Render service only if you want Gemini extraction. This version uses demo sign-in and temporary review sessions.
+
+## Enable Supabase accounts on Render
+
+1. Create a fresh Supabase project and run `supabase/migrations/20261211000200_review_snapshots.sql` in its SQL Editor. Each account can access only its own saved reviews.
+2. In Supabase Authentication, enable email/password sign-up, set the Render address as the Site URL, and allow its exact `/dashboard` URL for confirmation redirects. Configure email delivery and open confirmation links in the same browser used for registration.
+3. In the Render service's **Environment** page, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the project's URL and publishable key. Save and rebuild the service so Vite receives both at build time.
+
+Saving a review explicitly to the account includes the original request, evidence, and brief. Reopening restores the saved work as a new active session. The former demo uses per-tab storage and does not carry over to an account.

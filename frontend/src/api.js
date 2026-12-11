@@ -24,6 +24,10 @@ async function request(path, options = {}) {
 
 export const api = {
   health: () => request("/api/health"),
+  restoreBrief: (briefId, accessToken) => request(`/api/saved-briefs/${briefId}/restore`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${accessToken}` },
+  }),
   getSession: (sessionId) => request(`/api/sessions/${sessionId}`),
   analyze: (requestText, privacyAcknowledged) =>
     request("/api/analyze", {

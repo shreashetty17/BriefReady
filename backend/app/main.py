@@ -3,9 +3,14 @@ from __future__ import annotations
 import os
 import uuid
 from pathlib import Path
+from typing import Annotated
+from uuid import UUID
+
+import httpx
+from pydantic import ValidationError
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -79,7 +84,7 @@ async def analyze_request(payload: AnalyzeRequest) -> ReviewSession:
     except AIServiceError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
 
-    session_id = uuid.uuid4().hex[:12]
+    session_id = str(uuid.uuid4())
     session = verify_and_assemble_session(
         session_id=session_id,
         original_request=cleaned_text,
@@ -169,6 +174,48 @@ def update_brief(payload: BriefUpdateRequest) -> ReviewSession:
         )
     )
     return session_store.commit_with_undo(payload.session_id, session)
+
+
+@app.post("/api/saved-briefs/{brief_id}/restore", response_model=ReviewSession)
+async def restore_saved_brief(
+    brief_id: UUID,
+    authorization: Annotated[str | None, Header()] = None,
+) -> ReviewSession:
+    url = os.getenv("VITE_SUPABASE_URL", "").rstrip("/")
+    key = os.getenv("VITE_SUPABASE_PUBLISHABLE_KEY", "")
+    if not url or not key:
+        raise HTTPException(503, "Account storage is unavailable.")
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(401, "Sign in to open a saved brief.")
+
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            response = await client.get(
+                f"{url}/rest/v1/review_snapshots",
+                headers={"apikey": key, "Authorization": authorization},
+                params={"id": f"eq.{brief_id}", "select": "snapshot", "limit": "1"},
+            )
+    except httpx.RequestError:
+        raise HTTPException(503, "Account storage is temporarily unavailable.") from None
+    if response.status_code in (401, 403):
+        raise HTTPException(401, "Sign in to open a saved brief.")
+    if not response.is_success:
+        raise HTTPException(503, "Account storage is temporarily unavailable.")
+
+    try:
+        rows = response.json()
+    except ValueError:
+        raise HTTPException(503, "Account storage is temporarily unavailable.") from None
+    if not rows:
+        raise HTTPException(404, "Saved brief not found.")
+    try:
+        restored = ReviewSession.model_validate(rows[0]["snapshot"])
+    except (KeyError, ValidationError):
+        raise HTTPException(409, "This saved brief could not be restored.") from None
+    restored.session_id = str(uuid.uuid4())
+    restored.can_undo = False
+    restored.undo_count = 0
+    return session_store.save(restored)
 
 
 frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"

@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
+import { supabase } from "../supabase.js";
 import BrandLogo from "./BrandLogo.jsx";
 
 export default function AuthPage({
@@ -24,7 +25,7 @@ export default function AuthPage({
 
   const isSignUp = mode === "signup";
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setNotice("");
@@ -37,16 +38,31 @@ export default function AuthPage({
       setError("Please enter a valid email address.");
       return;
     }
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
+    if (isSignUp && password.length < 8) {
+      setError("Password must be at least 8 characters.");
       return;
     }
 
     setSubmitting(true);
-    onAuthenticated({
-      name: name.trim() || email.split("@")[0],
-      email: email.trim(),
-    });
+    try {
+      const credentials = { email: email.trim(), password };
+      const { data, error: failure } = isSignUp
+        ? await supabase.auth.signUp({
+            ...credentials,
+            options: {
+              data: { full_name: name.trim() },
+              emailRedirectTo: new URL("/dashboard", window.location.origin).href,
+            },
+          })
+        : await supabase.auth.signInWithPassword(credentials);
+      if (failure) throw failure;
+      if (data.session) onAuthenticated();
+      else setNotice("Check your email to confirm your account.");
+    } catch (failure) {
+      setError(failure.message || "Account access failed.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -150,7 +166,15 @@ export default function AuthPage({
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            {!supabase && (
+              <div className="space-y-3 text-sm">
+                <p>Demo mode. Briefs are kept in this browser tab.</p>
+                <button type="button" className="font-semibold underline" onClick={() => onAuthenticated({ name: "Demo visitor" })}>
+                  Continue to demo
+                </button>
+              </div>
+            )}
+            {supabase && <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               {isSignUp && (
                 <label className="block">
                   <span className="mb-2 block text-sm font-semibold">
@@ -211,7 +235,7 @@ export default function AuthPage({
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="At least 6 characters"
+                    placeholder="At least 8 characters"
                     className="w-full rounded-xl border border-[var(--line)] bg-white px-10 py-3 text-sm text-[var(--ink)] placeholder:text-[#96a19a]"
                   />
                 </div>
@@ -249,7 +273,7 @@ export default function AuthPage({
                 </span>
                 <ArrowRight className="ml-2 inline h-4 w-4" aria-hidden="true" />
               </button>
-            </form>
+            </form>}
 
             <button
               type="button"

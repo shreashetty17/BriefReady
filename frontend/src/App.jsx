@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api } from "./api.js";
+import { supabase } from "./supabase.js";
 import LandingPage from "./components/LandingPage.jsx";
 import AuthPage from "./components/AuthPage.jsx";
 import SidebarLayout from "./components/SidebarLayout.jsx";
@@ -37,13 +38,35 @@ function loadStoredJson(key, fallback) {
 }
 
 export default function App() {
+  const [account, setAccount] = useState(supabase ? undefined : null);
+
+  useEffect(() => {
+    if (!supabase) return;
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, current) => {
+      setAccount(current?.user ?? null);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  if (account === undefined) return <p role="status" className="p-6">Loading your workspace…</p>;
+  return <Workspace key={account?.id ?? "guest"} account={account} />;
+}
+
+function Workspace({ account }) {
   const [route, setRoute] = useState(getRouteFromPath);
   const [authMode, setAuthMode] = useState("signin");
-  const [user, setUser] = useState(() => loadStoredJson(USER_STORAGE_KEY, null));
-  const [briefs, setBriefs] = useState(() => loadStoredJson(BRIEFS_STORAGE_KEY, []));
+  const [demoUser, setDemoUser] = useState(() => supabase ? null : loadStoredJson(USER_STORAGE_KEY, null));
+  const user = account
+    ? { name: account.user_metadata?.full_name || account.email, email: account.email }
+    : demoUser;
+  const [briefs, setBriefs] = useState(() => supabase ? [] : loadStoredJson(BRIEFS_STORAGE_KEY, []));
+  const [savedId, setSavedId] = useState(null);
+  const [libraryError, setLibraryError] = useState("");
+  const [savingSnapshot, setSavingSnapshot] = useState(false);
+  const [loadingBriefId, setLoadingBriefId] = useState(null);
 
   const [requestText, setRequestText] = useState("");
-  const [privacyAck, setPrivacyAck] = useState(true);
+  const [privacyAck, setPrivacyAck] = useState(false);
   const [session, setSession] = useState(null);
   const [preview, setPreview] = useState(null);
   const [healthInfo, setHealthInfo] = useState(null);
@@ -67,24 +90,54 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (supabase) return;
     try {
-      if (user) {
-        window.sessionStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+      if (demoUser) {
+        window.sessionStorage.setItem(USER_STORAGE_KEY, JSON.stringify(demoUser));
       } else {
         window.sessionStorage.removeItem(USER_STORAGE_KEY);
       }
     } catch {
       // Ignore storage errors in restricted environments
     }
-  }, [user]);
+  }, [demoUser]);
 
   useEffect(() => {
+    if (supabase) return;
     try {
       window.sessionStorage.setItem(BRIEFS_STORAGE_KEY, JSON.stringify(briefs));
     } catch {
       // Ignore storage errors in restricted environments
     }
   }, [briefs]);
+
+  const accountId = account?.id;
+  useEffect(() => {
+    if (!accountId) return;
+    const controller = new AbortController();
+    async function loadBriefs() {
+      const { data, error } = await supabase.from("review_snapshots")
+        .select("id,snapshot,updated_at").eq("user_id", accountId)
+        .order("updated_at", { ascending: false }).abortSignal(controller.signal);
+      if (controller.signal.aborted) return;
+      if (error) setLibraryError(error.message);
+      else setBriefs((current) => {
+        const alreadyLoaded = new Set(current.map((brief) => brief.savedId));
+        return [...current, ...data.filter((row) => !alreadyLoaded.has(row.id)).map((row) => ({
+          ...row.snapshot, savedId: row.id, updatedAt: row.updated_at,
+        }))];
+      });
+    }
+    void loadBriefs();
+    return () => controller.abort();
+  }, [accountId]);
+
+  useEffect(() => {
+    if (accountId && route === "auth") {
+      window.history.replaceState({}, "", "/dashboard");
+      setRoute("dashboard");
+    }
+  }, [accountId, route]);
 
   const navigate = (nextRoute) => {
     const targetPath = ROUTE_PATHS[nextRoute] || "/";
@@ -95,8 +148,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "auto" });
   };
 
-  const upsertBrief = (nextSession) => {
-    if (!nextSession?.session_id) return;
+  const upsertDemoBrief = (nextSession) => {
+    if (supabase || !nextSession?.session_id) return;
     const stamped = { ...nextSession, updatedAt: new Date().toISOString() };
     setBriefs((prev) => {
       const idx = prev.findIndex((b) => b.session_id === stamped.session_id);
@@ -107,6 +160,34 @@ export default function App() {
     });
   };
 
+  const saveSnapshot = async (snapshot) => {
+    if (!accountId) {
+      upsertDemoBrief(snapshot);
+      return true;
+    }
+    const id = savedId || snapshot.session_id;
+    const updatedAt = new Date().toISOString();
+    setSavingSnapshot(true);
+    setActionError("");
+    try {
+      const { error } = await supabase.from("review_snapshots").upsert({
+        id, user_id: accountId, snapshot, updated_at: updatedAt,
+      }, { onConflict: "user_id,id" });
+      if (error) throw error;
+      setSavedId(id);
+      setBriefs((current) => [
+        { ...snapshot, savedId: id, updatedAt },
+        ...current.filter((brief) => brief.savedId !== id),
+      ]);
+      return true;
+    } catch (error) {
+      setActionError(error.message || "Could not save this brief.");
+      return false;
+    } finally {
+      setSavingSnapshot(false);
+    }
+  };
+
   const handleAnalyze = async (overrideText = null) => {
     const textToUse = overrideText !== null ? overrideText : requestText;
     setAnalyzeError("");
@@ -114,7 +195,8 @@ export default function App() {
     try {
       const data = await api.analyze(textToUse, privacyAck);
       setSession(data);
-      upsertBrief(data);
+      setSavedId(null);
+      upsertDemoBrief(data);
       setPreview(null);
       setActionError("");
     } catch (err) {
@@ -150,7 +232,7 @@ export default function App() {
         selectedOptionId
       );
       setSession(updated);
-      upsertBrief(updated);
+      upsertDemoBrief(updated);
       setPreview(null);
       return true;
     } catch (err) {
@@ -168,7 +250,7 @@ export default function App() {
     try {
       const reverted = await api.undo(session.session_id);
       setSession(reverted);
-      upsertBrief(reverted);
+      upsertDemoBrief(reverted);
       setPreview(null);
     } catch (err) {
       setActionError(err.message || "Could not undo last change.");
@@ -177,7 +259,7 @@ export default function App() {
     }
   };
 
-  const handleSaveBrief = async (projectTitle, checklist) => {
+  const handleSaveBrief = async (projectTitle, checklist, persist = false) => {
     if (!session) return false;
     setActionError("");
     setBusyAction(true);
@@ -188,8 +270,8 @@ export default function App() {
         checklist
       );
       setSession(updated);
-      upsertBrief(updated);
-      return true;
+      upsertDemoBrief(updated);
+      return persist ? await saveSnapshot(updated) : true;
     } catch (err) {
       setActionError(err.message || "Could not save brief edits.");
       return false;
@@ -200,6 +282,7 @@ export default function App() {
 
   const handleStartNewReview = () => {
     setSession(null);
+    setSavedId(null);
     setPreview(null);
     setRequestText("");
     setAnalyzeError("");
@@ -209,25 +292,63 @@ export default function App() {
 
   const handleOpenSavedBrief = async (brief) => {
     setActionError("");
+    setLibraryError("");
     setPreview(null);
-    try {
-      const fresh = await api.getSession(brief.session_id);
-      setSession(fresh);
-      setRequestText(fresh.original_request);
-    } catch {
-      // Fall back to stored session snapshot if backend memory was restarted
-      setSession(brief);
-      setRequestText(brief.original_request || "");
+    if (accountId) {
+      setLoadingBriefId(brief.savedId);
+      try {
+        const { data, error } = await supabase.auth.getSession();
+        if (error || !data.session) throw new Error("Please sign in again.");
+        const restored = await api.restoreBrief(brief.savedId, data.session.access_token);
+        setSession(restored);
+        setSavedId(brief.savedId);
+        setRequestText(restored.original_request);
+        navigate("brief");
+      } catch (failure) {
+        setLibraryError(failure.message || "Could not reopen this brief.");
+      } finally {
+        setLoadingBriefId(null);
+      }
+      return;
     }
+    const fresh = await api.getSession(brief.session_id).catch(() => brief);
+    setSession(fresh);
+    setRequestText(fresh.original_request || "");
     navigate("brief");
   };
 
-  const handleSignOut = () => {
-    setUser(null);
-    setSession(null);
-    setPreview(null);
-    setBriefs([]);
-    window.sessionStorage.removeItem(BRIEFS_STORAGE_KEY);
+  const handleDeleteSavedBrief = async (brief) => {
+    if (!window.confirm("Delete this saved brief from your account?")) return;
+    setLibraryError("");
+    setLoadingBriefId(brief.savedId);
+    try {
+      const { error } = await supabase.from("review_snapshots").delete()
+        .eq("user_id", accountId).eq("id", brief.savedId);
+      if (error) throw error;
+      setBriefs((current) => current.filter((item) => item.savedId !== brief.savedId));
+      setSavedId((current) => current === brief.savedId ? null : current);
+    } catch (error) {
+      setLibraryError(error.message || "Could not delete this brief.");
+    } finally {
+      setLoadingBriefId(null);
+    }
+  };
+
+  const handleSignOut = async () => {
+    if (supabase) {
+      const { error } = await supabase.auth.signOut({ scope: "local" });
+      if (error) {
+        setActionError(error.message);
+        return;
+      }
+    } else {
+      setDemoUser(null);
+      setSession(null);
+      setPreview(null);
+      setBriefs([]);
+      setRequestText("");
+      setPrivacyAck(false);
+    }
     navigate("landing");
   };
 
@@ -258,7 +379,7 @@ export default function App() {
         initialMode={authMode}
         onBackHome={() => navigate("landing")}
         onAuthenticated={(userInfo) => {
-          setUser(userInfo);
+          if (!supabase) setDemoUser(userInfo);
           if (route === "auth") {
             navigate("dashboard");
           }
@@ -275,11 +396,19 @@ export default function App() {
       user={user}
       onSignOut={handleSignOut}
     >
+      {route === "brief" && actionError && (
+        <p role="alert" className="mx-auto max-w-6xl px-5 pt-4 text-sm text-red-700">{actionError}</p>
+      )}
+      {route === "dashboard" && libraryError && (
+        <p role="alert" className="mx-auto max-w-6xl px-5 pt-4 text-sm text-red-700">{libraryError}</p>
+      )}
       {route === "dashboard" && (
         <DashboardPage
           briefs={briefs}
           onNewReview={handleStartNewReview}
           onOpenBrief={handleOpenSavedBrief}
+          loadingBriefId={loadingBriefId}
+          onDeleteBrief={handleDeleteSavedBrief}
         />
       )}
 
@@ -293,15 +422,16 @@ export default function App() {
           preview={preview}
           loadingAnalyze={loadingAnalyze}
           analyzeError={analyzeError}
-          busyAction={busyAction}
-          actionError={actionError}
+          busyAction={busyAction || savingSnapshot}
           healthInfo={healthInfo}
+          actionError={actionError}
           onAnalyze={() => handleAnalyze()}
           onRunPreview={handleRunPreview}
           onClosePreview={() => setPreview(null)}
           onClarify={handleClarify}
           onUndo={handleUndo}
-          onSaveToDashboard={upsertBrief}
+          onSaveToDashboard={saveSnapshot}
+          persistent={Boolean(accountId)}
           onOpenBrief={() => navigate("brief")}
           onBackToDashboard={() => navigate("dashboard")}
         />
@@ -310,8 +440,9 @@ export default function App() {
       {route === "brief" && (
         <BriefPage
           session={session}
-          busyAction={busyAction}
+          busyAction={busyAction || savingSnapshot}
           onSaveBrief={handleSaveBrief}
+          persistent={Boolean(accountId)}
           onUndo={handleUndo}
           onNewReview={handleStartNewReview}
           onBackToDashboard={() => navigate("dashboard")}
