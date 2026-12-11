@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import {
   ArrowLeft,
   Copy,
-  History,
   Minus,
   Plus,
   Trash2,
@@ -234,31 +233,6 @@ export default function BriefPage({
               ))}
             </div>
           </div>
-
-          {/* ClarityLoop History */}
-          {session.history_log?.length > 0 && (
-            <div className="space-y-2.5 border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
-              <div className="flex items-center gap-2 border-b-2 border-[#0b132b] pb-2">
-                <History className="h-4 w-4 text-[#2448e8]" aria-hidden="true" />
-                <h2 className="font-mono text-xs font-black uppercase">
-                  ClarityLoop history
-                </h2>
-              </div>
-              <ul className="max-h-44 space-y-2 overflow-y-auto pr-1">
-                {session.history_log.map((entry, idx) => (
-                  <li
-                    key={idx}
-                    className="border-l-4 border-[#2448e8] pl-3 text-xs text-[#475569]"
-                  >
-                    <span className="mr-1.5 font-mono text-[10px] font-bold text-[#0b132b]">
-                      {entry.timestamp}
-                    </span>
-                    <span>{entry.summary}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
 
         {/* Right Column */}
