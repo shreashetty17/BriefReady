@@ -136,7 +136,7 @@ export default function LandingPage({
   return (
     <div className="min-h-screen bg-[#f3f6fc] text-[#0b132b] page-enter">
       {/* Fixed Top Navbar */}
-      <header className="sticky top-0 z-40 h-20 border-b-4 border-[#0b132b] bg-[#f3f6fc] shadow-brutal-sm">
+      <header className="sticky top-0 z-40 h-20 border-b-4 border-[#0b132b] bg-white shadow-brutal-sm">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
           <BrandLogo
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
