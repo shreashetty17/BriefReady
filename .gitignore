@@ -4,3 +4,9 @@ node_modules/
 
 .briefready.sqlite3*
 __pycache__/
+
+dist/
+.env.*
+!.env.example
+.venv/
+.pytest_cache/
