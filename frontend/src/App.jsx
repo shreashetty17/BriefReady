@@ -16,6 +16,7 @@ const ROUTE_PATHS = {
   landing: "/",
   auth: "/auth",
   dashboard: "/dashboard",
+  favorites: "/favorites",
   request: "/request",
   review: "/review",
   clarity: "/clarity",
@@ -28,6 +29,7 @@ function getRouteFromPath() {
   if (path === "/how-it-works") return "how-it-works";
   if (path === "/auth") return "auth";
   if (path === "/dashboard") return "dashboard";
+  if (path === "/favorites") return "favorites";
   if (path === "/request" || path === "/workspace") return "request";
   if (path === "/review") return "review";
   if (path === "/clarity") return "clarity";
@@ -317,8 +319,10 @@ export default function App() {
       user={user}
       onSignOut={handleSignOut}
     >
-      {route === "dashboard" && (
+      {(route === "dashboard" || route === "favorites") && (
         <DashboardPage
+          key={route}
+          favoritesOnly={route === "favorites"}
           briefs={briefs}
           onNewReview={handleStartNewReview}
           onOpenBrief={handleOpenSavedBrief}

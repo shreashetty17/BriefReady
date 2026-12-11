@@ -29,6 +29,7 @@ function formatUpdatedAt(isoString) {
 
 export default function DashboardPage({
   briefs = [],
+  favoritesOnly = false,
   onNewReview,
   onOpenBrief,
   onToggleFavorite,
@@ -37,7 +38,6 @@ export default function DashboardPage({
   actionError,
 }) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
 
   const readyCount = briefs.filter((b) => b.readiness?.is_ready).length;
   const openQuestionsCount = briefs.reduce(
@@ -63,10 +63,10 @@ export default function DashboardPage({
             {formatDateLabel()}
           </span>
           <h1 className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] sm:text-5xl">
-            Good work starts here.
+            {favoritesOnly ? "Favourites" : "Good work starts here."}
           </h1>
           <p className="mt-3 text-sm font-medium text-[#475569] sm:text-base">
-            Review the unknowns before they become rework.
+            {favoritesOnly ? "Quick access to your starred briefs." : "Review the unknowns before they become rework."}
           </p>
         </div>
 
@@ -81,59 +81,60 @@ export default function DashboardPage({
         </button>
       </div>
 
-      {/* 3 KPI Cards */}
-      <section className="mt-8 grid gap-5 sm:grid-cols-3">
-        <div className="border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#475569]">
-              Total briefs
-            </span>
-            <span className="border-2 border-[#0b132b] bg-[#2448e8] p-2 text-white">
-              <FileText className="h-4 w-4" aria-hidden="true" />
-            </span>
+      {!favoritesOnly && (
+        <section className="mt-8 grid gap-5 sm:grid-cols-3">
+          <div className="border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#475569]">
+                Total briefs
+              </span>
+              <span className="border-2 border-[#0b132b] bg-[#2448e8] p-2 text-white">
+                <FileText className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </div>
+            <p className="mt-4 text-4xl font-black tracking-[-0.04em]">
+              {briefs.length}
+            </p>
+            <p className="mt-1 font-mono text-[11px] uppercase text-[#475569]">
+              Saved in session
+            </p>
           </div>
-          <p className="mt-4 text-4xl font-black tracking-[-0.04em]">
-            {briefs.length}
-          </p>
-          <p className="mt-1 font-mono text-[11px] uppercase text-[#475569]">
-            Saved in session
-          </p>
-        </div>
 
-        <div className="border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#475569]">
-              Ready to quote
-            </span>
-            <span className="border-2 border-[#0b132b] bg-[#2ee59d] p-2 text-[#0b132b]">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-            </span>
+          <div className="border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#475569]">
+                Ready to quote
+              </span>
+              <span className="border-2 border-[#0b132b] bg-[#2ee59d] p-2 text-[#0b132b]">
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </div>
+            <p className="mt-4 text-4xl font-black tracking-[-0.04em]">
+              {readyCount}
+            </p>
+            <p className="mt-1 font-mono text-[11px] uppercase text-[#475569]">
+              All critical fields resolved
+            </p>
           </div>
-          <p className="mt-4 text-4xl font-black tracking-[-0.04em]">
-            {readyCount}
-          </p>
-          <p className="mt-1 font-mono text-[11px] uppercase text-[#475569]">
-            All critical fields resolved
-          </p>
-        </div>
 
-        <div className="border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#475569]">
-              Open questions
-            </span>
-            <span className="border-2 border-[#0b132b] bg-[#fff8e1] p-2 text-[#ffb703]">
-              <HelpCircle className="h-4 w-4" aria-hidden="true" />
-            </span>
+          <div className="border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#475569]">
+                Open questions
+              </span>
+              <span className="border-2 border-[#0b132b] bg-[#fff8e1] p-2 text-[#ffb703]">
+                <HelpCircle className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </div>
+            <p className="mt-4 text-4xl font-black tracking-[-0.04em]">
+              {openQuestionsCount}
+            </p>
+            <p className="mt-1 font-mono text-[11px] uppercase text-[#475569]">
+              Waiting on client answers
+            </p>
           </div>
-          <p className="mt-4 text-4xl font-black tracking-[-0.04em]">
-            {openQuestionsCount}
-          </p>
-          <p className="mt-1 font-mono text-[11px] uppercase text-[#475569]">
-            Waiting on client answers
-          </p>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Briefs Section */}
       <section className="mt-12">
@@ -147,15 +148,6 @@ export default function DashboardPage({
             </p>
           </div>
 
-          <button
-            type="button"
-            aria-pressed={favoritesOnly}
-            onClick={() => setFavoritesOnly(!favoritesOnly)}
-            className={`inline-flex items-center gap-2 border-2 border-[#0b132b] px-3 py-2.5 text-sm font-bold ${favoritesOnly ? "bg-[#fff8e1]" : "bg-white"}`}
-          >
-            <Star className={`h-4 w-4 ${favoritesOnly ? "fill-current" : ""}`} aria-hidden="true" />
-            Favorites only
-          </button>
           <div className="relative">
             <Search
               className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#0b132b]"
@@ -177,14 +169,16 @@ export default function DashboardPage({
         {filteredBriefs.length === 0 ? (
           <div className="mt-6 border-4 border-dashed border-[#0b132b] bg-white p-10 text-center shadow-brutal">
             <h3 className="text-xl font-black uppercase tracking-[-0.02em]">
-              {briefs.length === 0
-                ? "Your first clear brief starts with one message."
-                : favoritesOnly ? "No favorites match this view." : "No briefs match that search."}
+              {favoritesOnly
+                ? searchQuery.trim() ? "No favourites match that search." : "No favourites yet."
+                : briefs.length === 0 ? "Your first clear brief starts with one message." : "No briefs match that search."}
             </h3>
             <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#475569]">
-              {briefs.length === 0
-                ? "Paste the request exactly as your client sent it. BriefReady keeps the source visible while surfacing the questions that matter."
-                : favoritesOnly ? "Star a brief to see it here, or turn off Favorites only." : "Clear your search filter or start a fresh review."}
+              {favoritesOnly
+                ? "Star a brief from Overview to see it here."
+                : briefs.length === 0
+                  ? "Paste the request exactly as your client sent it. BriefReady keeps the source visible while surfacing the questions that matter."
+                  : "Clear your search filter or start a fresh review."}
             </p>
             <button
               type="button"

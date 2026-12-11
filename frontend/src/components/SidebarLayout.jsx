@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { FileText, LayoutGrid, LogOut, Menu, Plus } from "lucide-react";
+import { FileText, LayoutGrid, LogOut, Menu, Plus, Star } from "lucide-react";
 import BrandLogo from "./BrandLogo.jsx";
 
 const NAV_ITEMS = [
   { id: "dashboard", label: "OVERVIEW", icon: LayoutGrid },
   { id: "brief", label: "BRIEF", icon: FileText },
+  { id: "favorites", label: "FAVOURITES ONLY", icon: Star },
 ];
 
 export default function SidebarLayout({
@@ -66,6 +67,7 @@ export default function SidebarLayout({
                   key={item.id}
                   type="button"
                   onClick={() => handleNav(item.id)}
+                  aria-current={isActive ? "page" : undefined}
                   className={`flex w-full items-center gap-3 border-2 px-3 py-3 font-mono text-xs font-black uppercase tracking-[0.08em] transition ${
                     isActive
                       ? "border-[#0b132b] bg-[#2ee59d] text-[#0b132b] shadow-brutal-sm"
