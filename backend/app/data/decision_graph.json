@@ -366,12 +366,12 @@
         {
           "id": "test_order_owner",
           "label": "A. A test order reaches the owner",
-          "short_summary": "Handover passes once a live test order reaches the owner and mobile views look clean.",
+          "short_summary": "Before handover, check that a test order reaches the owner and the site looks good on a phone.",
           "keywords": ["test order", "reaches the owner", "email arrives", "mobile", "smoke test"],
           "adds": [
             {
               "id": "deliv_test_order",
-              "text": "Acceptance check: a test order reaches the owner",
+              "text": "Check that a test order reaches the owner",
               "category": "completion"
             }
           ],
