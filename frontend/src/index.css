@@ -7,11 +7,11 @@
   --muted: #68736d;
   --line: #dfe5dc;
   --paper: #ffffff;
-  --cream: #f6f7f3;
-  --sage: #e8f1e7;
-  --sage-strong: #cfe3d0;
-  --forest: #25624a;
-  --forest-dark: #174536;
+  --cream: #f5f1eb;
+  --sage: #ebe7f0;
+  --sage-strong: #d9d0e3;
+  --forest: #3e4e68;
+  --forest-dark: #292d43;
   --amber: #e7a33e;
   --amber-soft: #fff3d9;
   --blue: #3c78a8;
@@ -107,4 +107,73 @@ button:focus-visible {
     linear-gradient(#2445370d 1px, transparent 1px),
     linear-gradient(90deg, #2445370d 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Neo-Brutalist architectural square grids */
+.bg-brutal-grid,
+.bg-brand-grid,
+.upload-hero {
+  background-color: #f5f1eb;
+  background-image: radial-gradient(#57526824 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.upload-hero { background-color: #efe9f3; }
+/* Hazard & missing diagonal stripe fills */
+.hazard-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(0, 0, 0, 0.15) 10px,
+    rgba(0, 0, 0, 0.15) 20px
+  );
+}
+
+.missing-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(212, 9, 36, 0.14) 8px,
+    rgba(212, 9, 36, 0.14) 10px
+  );
+}
+
+/* Hard offset shadows (zero blur) */
+.shadow-brutal-sm {
+  box-shadow: 2px 2px 0px #292d43;
+}
+
+.shadow-brutal {
+  box-shadow: 4px 4px 0px #292d43;
+}
+
+.shadow-brutal-lg {
+  box-shadow: 8px 8px 0px #292d43;
+}
+
+.shadow-brutal-brand {
+  box-shadow: 4px 4px 0px #f6af8d;
+}
+
+.shadow-brutal-brand-lg {
+  box-shadow: 8px 8px 0px #f6af8d;
+}
+
+/* Interactive press physics */
+.brutal-press {
+  transition:
+    transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.15s ease;
+}
+
+.brutal-press:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #292d43;
+}
+
+.brutal-press:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: none;
 }

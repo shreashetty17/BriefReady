@@ -186,7 +186,7 @@ export default function BriefPage({
 
       <div className="mt-8 space-y-6">
         {/* Editable Project Brief Card */}
-        <div className="space-y-5 rounded-2xl border border-[var(--line)] bg-white p-6 card-shadow">
+        <div className="space-y-5 rounded-xl border-2 border-[#c8bed1] bg-white p-6 card-shadow">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-[220px] flex-1">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--forest)]">
@@ -196,7 +196,7 @@ export default function BriefPage({
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-transparent bg-transparent px-2 py-1 text-3xl font-semibold tracking-[-0.06em] text-[var(--ink)] hover:border-[var(--line)] focus:border-[#7eb18b] focus:bg-[#fbfcfa]"
+                className="mt-2 w-full rounded-xl border border-transparent bg-transparent px-2 py-1 text-3xl font-semibold tracking-[-0.06em] text-[var(--ink)] hover:border-[var(--line)] focus:border-[#7eb18b] focus:bg-[#faf8fb]"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -211,7 +211,7 @@ export default function BriefPage({
 
           {/* 2 Metric Boxes */}
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl bg-[#f7f9f6] p-4">
+            <div className="rounded-xl bg-[#f7f3f8] p-4">
               <p className="text-xs font-semibold text-[var(--muted)]">
                 Readiness
               </p>
@@ -261,7 +261,7 @@ export default function BriefPage({
                 {deliverables.map((item) => (
                   <li
                     key={item.id}
-                    className="flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[#fbfcfa] px-3 py-2"
+                    className="flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[#faf8fb] px-3 py-2"
                   >
                     <input
                       type="checkbox"
@@ -391,11 +391,11 @@ export default function BriefPage({
             </ol>
           )}
         </div>
-        <details className="rounded-2xl border border-[var(--line)] bg-white p-5">
+        <details className="rounded-xl border-2 border-[#c8bed1] bg-white p-5">
           <summary className="cursor-pointer font-semibold">See the original request and review history</summary>
           <div className="mt-4 space-y-4">
           {/* Source Request Card */}
-          <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-white p-5 card-shadow">
+          <div className="space-y-3 rounded-xl border-2 border-[#c8bed1] bg-white p-5 card-shadow">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-semibold">Source request</h2>
               <button
@@ -407,7 +407,7 @@ export default function BriefPage({
                 <span>{copiedSource ? "Copied" : "Copy"}</span>
               </button>
             </div>
-            <div className="rounded-xl bg-[#f7f9f6] p-4 text-sm leading-6 text-[var(--ink)]">
+            <div className="rounded-xl bg-[#f7f3f8] p-4 text-sm leading-6 text-[var(--ink)]">
               {session.original_request}
             </div>
             <p className="text-xs text-[var(--muted)]">
@@ -416,7 +416,7 @@ export default function BriefPage({
           </div>
 
           {/* EvidenceLock / Review Trail */}
-          <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-white p-5 card-shadow">
+          <div className="space-y-3 rounded-xl border-2 border-[#c8bed1] bg-white p-5 card-shadow">
             <div>
               <h2 className="mt-1 text-base font-semibold">Review trail</h2>
             </div>
@@ -437,7 +437,7 @@ export default function BriefPage({
 
           {/* ClarityLoop History */}
           {session.history_log?.length > 0 && (
-            <div className="space-y-2.5 rounded-2xl border border-[var(--line)] bg-white p-5 card-shadow">
+            <div className="space-y-2.5 rounded-xl border-2 border-[#c8bed1] bg-white p-5 card-shadow">
               <div className="flex items-center gap-2">
                 <History className="h-4 w-4 text-[var(--forest)]" aria-hidden="true" />
                 <h2 className="text-base font-semibold">Changes from client replies</h2>

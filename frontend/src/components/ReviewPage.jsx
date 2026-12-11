@@ -28,7 +28,7 @@ function HighlightedOriginalText({ text, selectedReq }) {
   return (
     <p className="whitespace-pre-wrap text-sm leading-6 text-[var(--ink)]">
       {before}
-      <mark className="rounded-md border border-[var(--sage-strong)] bg-[#cde4d4] px-1.5 py-0.5 font-semibold text-[var(--forest-dark)]">
+      <mark className="rounded-md border border-[var(--sage-strong)] bg-[#e8d8f2] px-1.5 py-0.5 font-semibold text-[var(--forest-dark)]">
         {match}
       </mark>
       {after}
@@ -153,7 +153,7 @@ export default function ReviewPage({
         )}
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-          <section aria-label="Original client message" className="self-start rounded-2xl border border-[#dce8dc] bg-[#f0f7ee] p-5 sm:p-6">
+          <section aria-label="Original client message" className="self-start rounded-2xl border border-[#d6cce0] bg-[#f0ecf4] p-5 sm:p-6">
             <h3 className="text-lg font-semibold">Original client message</h3>
             <p className="mb-4 mt-1 text-sm text-[var(--muted)]">
               Choose an item to see the words it came from.
@@ -163,7 +163,7 @@ export default function ReviewPage({
             </div>
           </section>
           {/* Requirement Review Card */}
-          <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-white p-5 card-shadow sm:p-6">
+          <div className="space-y-3 rounded-xl border-2 border-[#c8bed1] bg-white p-5 card-shadow sm:p-6">
             <h3 className="text-lg font-semibold">What the client asked for</h3>
             <div className="space-y-2">
               {session.requirements.map((req) => (

@@ -11,7 +11,7 @@ import {
 
 function OptionColumn({ option, onPrefillReply }) {
   return (
-    <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-[var(--line)] bg-white p-5">
+    <div className="flex flex-col justify-between space-y-4 rounded-xl border-2 border-[#c8bed1] bg-white p-5">
       <div className="space-y-3.5">
         <div>
           <h4 className="text-sm font-semibold tracking-[-0.02em] text-[var(--ink)]">
@@ -145,7 +145,7 @@ export default function ScopeIQPanel({
   return (
     <section
       aria-label="Scope comparison"
-      className="rounded-[24px] border border-[var(--sage-strong)] bg-[#f0f6ef] p-5 sm:p-6 space-y-4 soft-shadow page-enter"
+      className="rounded-[24px] border border-[var(--sage-strong)] bg-[#f2eef5] p-5 sm:p-6 space-y-4 soft-shadow page-enter"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">

@@ -90,7 +90,7 @@ export default function ClarityPage({
           type="button"
           disabled={busyAction}
           onClick={onSaveAndOpen}
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--forest)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--forest-dark)] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#292d43] px-4 py-3 text-sm font-semibold text-white hover:bg-[#3b405b] disabled:opacity-60"
         >
           Save and open brief
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -101,7 +101,7 @@ export default function ClarityPage({
       )}
       <div className="mt-8 space-y-8">
         {/* Step 3 of 4 */}
-        <div className="space-y-5 rounded-2xl border border-[#cfe3d0] bg-[#f1f8ef] p-5 sm:p-7">
+        <div className="space-y-5 rounded-2xl border border-[#d6cce0] bg-[#f3eef7] p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-semibold">Client reply</h2>
 
@@ -222,7 +222,7 @@ export default function ClarityPage({
             }}
           />
         )}
-        <details className="rounded-2xl border border-[var(--line)] bg-white p-4 card-shadow">
+        <details className="rounded-xl border-2 border-[#c8bed1] bg-white p-4 card-shadow">
           <summary className="cursor-pointer font-semibold">See all questions to send</summary>
           <div className="mt-4">
             <button

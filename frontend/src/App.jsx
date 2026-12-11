@@ -9,7 +9,7 @@ import RequestPage from "./components/RequestPage.jsx";
 import ReviewPage from "./components/ReviewPage.jsx";
 import ClarityPage from "./components/ClarityPage.jsx";
 import BriefPage from "./components/BriefPage.jsx";
-import { REVIEW_EXAMPLES } from "./reviewExamples.js";
+import { REVIEW_EXAMPLES, UPLOADED_EXAMPLES } from "./reviewExamples.js";
 
 const DEMO_REQUEST = "I need a modern website for my bakery with online ordering. Please launch it ASAP, but no online payments.";
 const USER_STORAGE_KEY = "briefready_user";
@@ -78,7 +78,7 @@ function Workspace({ account }) {
     const { pathname, search } = window.location;
     if (pathname !== "/demo" && pathname !== "/request") return "";
     const exampleId = new URLSearchParams(search).get("example");
-    const example = REVIEW_EXAMPLES.find((entry) => entry.id === exampleId);
+    const example = [...REVIEW_EXAMPLES, ...UPLOADED_EXAMPLES].find((entry) => entry.id === exampleId);
     return example?.request ?? (pathname === "/demo" ? DEMO_REQUEST : "");
   });
   const [privacyAck, setPrivacyAck] = useState(false);

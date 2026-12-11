@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   FileText,
   HelpCircle,
-  LayoutGrid,
   Plus,
   Search,
 } from "lucide-react";
@@ -18,10 +17,12 @@ function formatDateLabel() {
 }
 
 function formatUpdatedAt(isoString) {
-  if (!isoString) return "Just now";
+  if (!isoString) return "JUST NOW";
   const d = new Date(isoString);
-  if (Number.isNaN(d.getTime())) return "Just now";
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  if (Number.isNaN(d.getTime())) return "JUST NOW";
+  return d
+    .toLocaleDateString("en-US", { month: "short", day: "numeric" })
+    .toUpperCase();
 }
 
 export default function DashboardPage({
@@ -32,7 +33,6 @@ export default function DashboardPage({
   onDeleteBrief,
 }) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [showSearchInput, setShowSearchInput] = useState(false);
 
   const readyCount = briefs.filter((b) => b.readiness?.is_ready).length;
   const openQuestionsCount = briefs.reduce(
@@ -51,17 +51,17 @@ export default function DashboardPage({
   }, [briefs, searchQuery]);
 
   return (
-    <div className="page-enter mx-auto max-w-7xl px-5 py-7 sm:px-8 lg:px-10 lg:py-10">
+    <div className="page-enter mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
       {/* Top Header */}
-      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-5 border-b-4 border-[#292d43] pb-7 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--forest)]">
+          <span className="inline-block border-2 border-[#292d43] bg-[#f6af8d] px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.14em]">
             {formatDateLabel()}
-          </p>
-          <h1 className="mt-2 text-4xl font-semibold tracking-[-0.06em] sm:text-5xl">
+          </span>
+          <h1 className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] sm:text-5xl">
             Good work starts here.
           </h1>
-          <p className="mt-3 text-base text-[var(--muted)]">
+          <p className="mt-3 text-sm font-medium text-[#58546a] sm:text-base">
             Review the unknowns before they become rework.
           </p>
         </div>
@@ -69,7 +69,7 @@ export default function DashboardPage({
         <button
           type="button"
           onClick={onNewReview}
-          className="inline-flex items-center gap-2 self-start rounded-xl bg-[var(--forest)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[var(--forest-dark)] sm:self-auto"
+          className="inline-flex items-center gap-2 self-start border-2 border-[#292d43] bg-[#f6af8d] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#24283a] shadow-brutal brutal-press sm:self-auto"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>New review</span>
@@ -77,50 +77,54 @@ export default function DashboardPage({
       </div>
 
       {/* 3 KPI Cards */}
-      <section className="mt-9 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 card-shadow">
+      <section className="mt-8 grid gap-5 sm:grid-cols-3">
+        <div className="border-4 border-[#292d43] bg-white p-5 shadow-brutal">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-[var(--muted)]">
+            <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#58546a]">
               Total briefs
             </span>
-            <span className="rounded-xl bg-[var(--sage)] p-2 text-[var(--forest)]">
+            <span className="border-2 border-[#292d43] bg-[#f6af8d] p-2 text-[#24283a]">
               <FileText className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-4 text-3xl font-semibold tracking-[-0.04em]">
+          <p className="mt-4 text-4xl font-black tracking-[-0.04em]">
             {briefs.length}
           </p>
-          <p className="mt-1 text-xs text-[var(--muted)]">Your saved projects</p>
+          <p className="mt-1 font-mono text-[11px] uppercase text-[#58546a]">
+            Saved briefs
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 card-shadow">
+        <div className="border-4 border-[#292d43] bg-white p-5 shadow-brutal">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-[var(--muted)]">
-              Ready to discuss
+            <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#58546a]">
+              Ready to quote
             </span>
-            <span className="rounded-xl bg-[var(--amber-soft)] p-2 text-[#a56d13]">
+            <span className="border-2 border-[#292d43] bg-[#ecfdf5] p-2 text-[#00bb7f]">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-4 text-3xl font-semibold tracking-[-0.04em]">
+          <p className="mt-4 text-4xl font-black tracking-[-0.04em]">
             {readyCount}
           </p>
-          <p className="mt-1 text-xs text-[var(--muted)]">Enough clarity to quote</p>
+          <p className="mt-1 font-mono text-[11px] uppercase text-[#58546a]">
+            All critical fields resolved
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-[var(--line)] bg-white p-5 card-shadow">
+        <div className="border-4 border-[#292d43] bg-white p-5 shadow-brutal">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-[var(--muted)]">
+            <span className="font-mono text-xs font-black uppercase tracking-[0.1em] text-[#58546a]">
               Open questions
             </span>
-            <span className="rounded-xl bg-[var(--blue-soft)] p-2 text-[var(--blue)]">
+            <span className="border-2 border-[#292d43] bg-[#fffbeb] p-2 text-[#f99c00]">
               <HelpCircle className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-4 text-3xl font-semibold tracking-[-0.04em]">
+          <p className="mt-4 text-4xl font-black tracking-[-0.04em]">
             {openQuestionsCount}
           </p>
-          <p className="mt-1 text-xs text-[var(--muted)]">
+          <p className="mt-1 font-mono text-[11px] uppercase text-[#58546a]">
             Waiting on client answers
           </p>
         </div>
@@ -130,66 +134,53 @@ export default function DashboardPage({
       <section className="mt-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-semibold tracking-[-0.03em]">
+            <h2 className="text-2xl font-black uppercase tracking-[-0.03em]">
               Your briefs
             </h2>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              Every saved review, in one place.
+            <p className="mt-1 text-sm text-[#58546a]">
+              Open or search your saved briefs.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Toggle search"
-              onClick={() => setShowSearchInput((s) => !s)}
-              className="rounded-lg border border-[var(--line)] bg-white p-2.5 text-[var(--muted)] transition hover:border-[var(--forest)] hover:text-[var(--ink)]"
-            >
-              <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--muted)]"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => setShowSearchInput(true)}
-                placeholder="Search briefs"
-                aria-label="Search briefs"
-                className={`rounded-lg border border-[var(--line)] bg-white py-2 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] transition-all ${
-                  showSearchInput || searchQuery ? "w-52 sm:w-64" : "w-36 sm:w-44"
-                }`}
-              />
-            </div>
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#24283a]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search briefs..."
+              aria-label="Search briefs"
+              className="w-56 border-2 border-[#292d43] bg-white py-2.5 pl-9 pr-3 text-sm text-[#24283a] placeholder:text-[#6b7280] sm:w-64"
+            />
           </div>
         </div>
 
         {filteredBriefs.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-[var(--line)] bg-white/75 p-10 text-center">
-            <h3 className="text-lg font-semibold tracking-[-0.02em]">
+          <div className="mt-6 border-4 border-dashed border-[#292d43] bg-white p-10 text-center shadow-brutal">
+            <h3 className="text-xl font-black uppercase tracking-[-0.02em]">
               {briefs.length === 0
                 ? "Your first clear brief starts with one message."
                 : "No briefs match that search."}
             </h3>
-            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[var(--muted)]">
+            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#58546a]">
               {briefs.length === 0
-                ? "Paste the request exactly as your client sent it. BriefReady will keep the source visible while it surfaces the questions that matter."
-                : "Try clearing the search filter or start a new review."}
+                ? "Paste the request exactly as your client sent it. BriefReady keeps the source visible while surfacing the questions that matter."
+                : "Clear your search filter or start a fresh review."}
             </p>
             <button
               type="button"
               onClick={onNewReview}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--forest)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--forest-dark)]"
+              className="mt-6 inline-flex items-center gap-2 border-2 border-[#292d43] bg-[#f6af8d] px-5 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#24283a] shadow-brutal-sm brutal-press"
             >
               <span>Create a review</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         ) : (
-          <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {filteredBriefs.map((brief) => {
               const confirmedCount =
                 brief.requirements?.filter((r) => r.status === "confirmed").length ||
