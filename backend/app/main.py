@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import os
 import uuid
+from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from .ai_service import AIServiceError, extract_requirements
 from .models import (
@@ -166,3 +169,17 @@ def update_brief(payload: BriefUpdateRequest) -> ReviewSession:
         )
     )
     return session_store.commit_with_undo(payload.session_id, session)
+
+
+frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if (frontend_dist / "index.html").is_file():
+    app.mount("/assets", StaticFiles(directory=frontend_dist / "assets"), name="assets")
+
+    @app.get("/", include_in_schema=False)
+    @app.get("/auth", include_in_schema=False)
+    @app.get("/dashboard", include_in_schema=False)
+    @app.get("/review", include_in_schema=False)
+    @app.get("/workspace", include_in_schema=False)
+    @app.get("/brief", include_in_schema=False)
+    def frontend():
+        return FileResponse(frontend_dist / "index.html", headers={"Cache-Control": "no-cache"})

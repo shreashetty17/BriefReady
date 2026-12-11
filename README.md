@@ -16,7 +16,7 @@ Submitted by **Neural Ninjas** (Shrea Shetty, Yugandhara Pawar, Shubham Surve, G
 - **Backend**: Python, FastAPI, Pydantic (`backend/`)
 - **AI & Rules**: Gemini API (server-side `GEMINI_API_KEY`, optional) + Python rule engine & JSON decision graph
 - **Storage**: Ephemeral in-memory session state (no permanent database or raw-message logs by default)
-- **Deployment**: Vercel (`frontend/vercel.json`) + Render (`render.yaml`)
+- **Deployment**: Render serves the frontend and FastAPI together at one HTTPS address.
 
 ## Local Setup
 
@@ -43,3 +43,10 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
+
+
+## Public deployment
+
+Create a Render Blueprint from this GitHub repository and select the `main` branch. The Docker service builds the frontend and serves it alongside the FastAPI endpoints. Share the HTTPS URL Render assigns to the service.
+
+The default configuration runs the rule engine without an API key. Set `GEMINI_API_KEY` in the Render service only if you want Gemini extraction. This version uses demo sign-in and temporary review sessions.
