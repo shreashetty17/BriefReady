@@ -17,13 +17,14 @@ export default function BrandLogo({ onClick, compact = false }) {
         className="shrink-0"
       />
       <span
-        className={`border-2 border-[#0b132b] bg-white font-black uppercase tracking-[-0.03em] text-[#0b132b] ${
+        style={{ fontFamily: '"Barlow Condensed", "Arial Narrow", sans-serif' }}
+        className={`border-2 border-[#0b132b] bg-white font-extrabold italic leading-none tracking-tight text-[#0b132b] ${
           compact
-            ? "px-2.5 py-1 text-sm shadow-brutal-sm"
-            : "px-3 py-1.5 text-base shadow-brutal-sm"
+            ? "px-2.5 py-1 text-xl shadow-brutal-sm"
+            : "px-3 py-1.5 text-2xl shadow-brutal-sm"
         }`}
       >
-        BRIEF<span className="text-[#2448e8]">READY</span>
+        Brief<span className="text-[#2448e8]">Ready</span>
       </span>
     </button>
   );
