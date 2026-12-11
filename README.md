@@ -6,7 +6,7 @@ Submitted by **Neural Ninjas** (Shrea Shetty, Yugandhara Pawar, Shubham Surve, G
 
 ## Round 2 judge demo
 
-[Open the public demo](https://briefready-jb7v.onrender.com/demo). It starts with a sample bakery request. No account is needed. [Download the Round 2 project PDF](BriefReady-Round-2.pdf).
+[Open the public demo](https://briefready-jb7v.onrender.com/demo). Paste a client message to get started. No account is needed. [Download the Round 2 project PDF](BriefReady-Round-2.pdf).
 
 1. Add the client’s request, tick the privacy acknowledgment, and select **Review request**.
 2. Check the requirements and select **Go to questions**.

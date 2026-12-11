@@ -1,6 +1,5 @@
 import React from "react";
 import { ArrowLeft, ArrowRight, ShieldAlert } from "lucide-react";
-import { UPLOADED_EXAMPLES } from "../reviewExamples.js";
 import SampleReviewTiles from "./SampleReviewTiles.jsx";
 
 const MAX_CHARS = 5000;
@@ -22,7 +21,6 @@ export default function RequestPage({
   onAnalyze,
   onBackToDashboard,
 }) {
-  const sample = UPLOADED_EXAMPLES.find((example) => example.request === requestText);
   const words = requestText.trim() ? requestText.trim().split(/\s+/).length : 0;
 
   return (
@@ -39,25 +37,8 @@ export default function RequestPage({
         <header className="mb-7 mt-5">
           <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#58546a]">Step 1 of 4</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Add the client’s request</h1>
-          <p className="mt-2 text-base text-[#58546a]">Paste your own message or choose a sample to get started.</p>
+          <p className="mt-2 text-base text-[#58546a]">Paste the client’s message to get started.</p>
         </header>
-
-        <div role="group" aria-label="Sample requests" className="grid gap-3 sm:grid-cols-3">
-          {UPLOADED_EXAMPLES.map((example) => (
-            <button
-              key={example.id}
-              type="button"
-              onClick={() => setRequestText(example.request)}
-              aria-pressed={sample?.id === example.id}
-              disabled={loadingAnalyze}
-              className={`min-h-12 border-2 border-[#292d43] px-3 py-2.5 text-left font-mono text-xs font-black uppercase tracking-wide sm:px-4 ${sample?.id === example.id
-                ? "bg-[var(--accent)] shadow-brutal"
-                : "bg-white hover:bg-[#edf3ff]"}`}
-            >
-              {example.tabLabel}
-            </button>
-          ))}
-        </div>
 
         <form
           onSubmit={(event) => {
@@ -108,17 +89,12 @@ export default function RequestPage({
               <h2 className="font-mono text-xs font-black uppercase tracking-wider text-[var(--accent)]">
                 2 · BriefReady output
               </h2>
-              {sample && (
-                <span className="bg-[var(--accent)] px-2 py-1 font-mono text-xs font-bold text-[#24283a]">Sample preview</span>
-              )}
             </div>
-            <div className="my-4 flex-1" aria-live="polite">
-              {!sample && (
-                <p className="mb-4 text-sm text-[#e0e4ee]">
-                  {requestText.trim() ? "Run the review to see results for your message." : "Add a client message to begin, or choose a sample to preview the output."}
-                </p>
-              )}
-              <SampleReviewTiles slots={sample?.slots ?? REVIEW_FIELDS} />
+            <div className="my-4 flex-1">
+              <p className="mb-4 text-sm text-[#e0e4ee]">
+                {requestText.trim() ? "Run the review to see results for your message." : "Add a client message to begin."}
+              </p>
+              <SampleReviewTiles slots={REVIEW_FIELDS} />
             </div>
             {analyzeError && (
               <p role="alert" className="mb-4 border border-[#f0c7c3] bg-[#44232c] p-3 text-sm text-white">{analyzeError}</p>

@@ -114,7 +114,7 @@ export default function LandingPage({
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 <a href={startPath} className="inline-flex items-center gap-2 border-2 border-[#292d43] bg-[var(--accent)] px-5 py-3 text-sm font-bold shadow-brutal brutal-press">
-                  {isAuthenticated ? "Start a review" : "Try a sample review"}
+                  {isAuthenticated ? "Start a review" : "Try a review"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a href="#try-it" className="inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
