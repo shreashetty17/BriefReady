@@ -1,10 +1,9 @@
 import React, { useState } from "react";
-import { FileText, LayoutGrid, LogOut, Menu, Plus, Sparkles } from "lucide-react";
+import { FileText, LayoutGrid, LogOut, Menu, Plus } from "lucide-react";
 import BrandLogo from "./BrandLogo.jsx";
 
 const NAV_ITEMS = [
   { id: "dashboard", label: "OVERVIEW", icon: LayoutGrid },
-  { id: "review", label: "NEW REVIEW", icon: Sparkles, badge: "NEW" },
   { id: "brief", label: "BRIEF", icon: FileText },
 ];
 
@@ -47,7 +46,7 @@ export default function SidebarLayout({
 
         <button
           type="button"
-          onClick={() => handleNav("review")}
+          onClick={() => handleNav("request")}
           className="mt-6 flex w-full items-center justify-center gap-2 border-2 border-[#0b132b] bg-[#2ee59d] px-4 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b132b] shadow-brutal-sm brutal-press hover:bg-[#22d38d]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -75,11 +74,6 @@ export default function SidebarLayout({
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{item.label}</span>
-                  {item.badge && (
-                    <span className="ml-auto border border-[#0b132b] bg-[#2448e8] px-1.5 py-0.5 text-[9px] font-black text-white">
-                      {item.badge}
-                    </span>
-                  )}
                 </button>
               );
             })}

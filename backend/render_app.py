@@ -20,5 +20,6 @@ app.mount("/assets", StaticFiles(directory=FRONTEND / "assets"), name="assets")
 @app.get("/demo", include_in_schema=False)
 @app.get("/request", include_in_schema=False)
 @app.get("/clarity", include_in_schema=False)
+@app.get("/scopeiq", include_in_schema=False)
 def serve_frontend() -> FileResponse:
     return FileResponse(FRONTEND / "index.html", headers={"Cache-Control": "no-cache"})

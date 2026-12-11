@@ -10,12 +10,16 @@ import BriefPage from "./components/BriefPage.jsx";
 
 const USER_STORAGE_KEY = "briefready_user";
 const BRIEFS_STORAGE_KEY = "briefready_briefs";
+const ACTIVE_BRIEF_KEY = "briefready_active_brief";
 
 const ROUTE_PATHS = {
   landing: "/",
   auth: "/auth",
   dashboard: "/dashboard",
+  request: "/request",
   review: "/review",
+  clarity: "/clarity",
+  scopeiq: "/scopeiq",
   brief: "/brief",
 };
 
@@ -24,7 +28,10 @@ function getRouteFromPath() {
   if (path === "/how-it-works") return "how-it-works";
   if (path === "/auth") return "auth";
   if (path === "/dashboard") return "dashboard";
-  if (path === "/review" || path === "/workspace") return "review";
+  if (path === "/request" || path === "/workspace") return "request";
+  if (path === "/review") return "review";
+  if (path === "/clarity") return "clarity";
+  if (path === "/scopeiq") return "scopeiq";
   if (path === "/brief") return "brief";
   return "landing";
 }
@@ -44,9 +51,12 @@ export default function App() {
   const [user, setUser] = useState(() => loadStoredJson(USER_STORAGE_KEY, null));
   const [briefs, setBriefs] = useState(() => loadStoredJson(BRIEFS_STORAGE_KEY, []));
 
-  const [requestText, setRequestText] = useState("");
+  const [session, setSession] = useState(() => {
+    const activeId = loadStoredJson(ACTIVE_BRIEF_KEY, null);
+    return briefs.find((brief) => brief.session_id === activeId) || null;
+  });
+  const [requestText, setRequestText] = useState(session?.original_request || "");
   const [privacyAck, setPrivacyAck] = useState(true);
-  const [session, setSession] = useState(null);
   const [preview, setPreview] = useState(null);
   const [healthInfo, setHealthInfo] = useState(null);
 
@@ -83,10 +93,11 @@ export default function App() {
   useEffect(() => {
     try {
       window.sessionStorage.setItem(BRIEFS_STORAGE_KEY, JSON.stringify(briefs));
+      window.sessionStorage.setItem(ACTIVE_BRIEF_KEY, JSON.stringify(session?.session_id || null));
     } catch {
       // Ignore storage errors in restricted environments
     }
-  }, [briefs]);
+  }, [briefs, session?.session_id]);
 
   const navigate = (nextRoute) => {
     const targetPath = ROUTE_PATHS[nextRoute] || "/";
@@ -119,6 +130,7 @@ export default function App() {
       upsertBrief(data);
       setPreview(null);
       setActionError("");
+      navigate("review");
     } catch (err) {
       setAnalyzeError(err.message || "Failed to analyze client request.");
     } finally {
@@ -206,7 +218,7 @@ export default function App() {
     setRequestText("");
     setAnalyzeError("");
     setActionError("");
-    navigate("review");
+    navigate("request");
   };
 
   const handleOpenSavedBrief = async (brief) => {
@@ -226,6 +238,7 @@ export default function App() {
 
   const handleSignOut = () => {
     setUser(null);
+    setRequestText("");
     setSession(null);
     setPreview(null);
     setBriefs([]);
@@ -270,7 +283,7 @@ export default function App() {
   return (
     <SidebarLayout
       activeRoute={route}
-      onNavigate={navigate}
+      onNavigate={(next) => next === "request" ? handleStartNewReview() : navigate(next)}
       onGoHome={() => navigate("landing")}
       user={user}
       onSignOut={handleSignOut}
@@ -283,8 +296,10 @@ export default function App() {
         />
       )}
 
-      {route === "review" && (
+      {["request", "review", "clarity", "scopeiq"].includes(route) && (
         <ReviewPage
+          key={session?.session_id || "new"}
+          step={route}
           requestText={requestText}
           setRequestText={setRequestText}
           privacyAck={privacyAck}
@@ -301,9 +316,10 @@ export default function App() {
           onClosePreview={() => setPreview(null)}
           onClarify={handleClarify}
           onUndo={handleUndo}
-          onSaveToDashboard={upsertBrief}
-          onOpenBrief={() => navigate("brief")}
-          onBackToDashboard={() => navigate("dashboard")}
+          onNavigate={(next) => {
+            setActionError("");
+            navigate(next);
+          }}
         />
       )}
 
@@ -311,6 +327,7 @@ export default function App() {
         <BriefPage
           session={session}
           busyAction={busyAction}
+          onBackToScope={() => navigate("scopeiq")}
           onSaveBrief={handleSaveBrief}
           onUndo={handleUndo}
           onNewReview={handleStartNewReview}

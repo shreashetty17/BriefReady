@@ -112,14 +112,16 @@ function OptionColumn({ option, onPrefillReply }) {
           Projected: {option.readiness_after.resolved_count}/
           {option.readiness_after.total_count}
         </span>
-        <button
-          type="button"
-          onClick={() => onPrefillReply(option)}
-          className="inline-flex items-center gap-1 border-2 border-[#0b132b] bg-[#2448e8] px-2.5 py-1.5 font-mono text-[10px] font-black uppercase text-white shadow-brutal-sm brutal-press hover:bg-[#1935b8]"
-        >
-          <ArrowDownLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Use as draft reply</span>
-        </button>
+        {onPrefillReply && (
+          <button
+            type="button"
+            onClick={() => onPrefillReply(option)}
+            className="inline-flex items-center gap-1 border-2 border-[#0b132b] bg-[#2448e8] px-2.5 py-1.5 font-mono text-[10px] font-black uppercase text-white shadow-brutal-sm brutal-press hover:bg-[#1935b8]"
+          >
+            <ArrowDownLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Use as draft reply</span>
+          </button>
+        )}
       </div>
     </div>
   );

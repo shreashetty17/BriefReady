@@ -14,6 +14,7 @@ import { formatDraftBrief, formatQuestionsForClient } from "../utils/briefFormat
 export default function BriefPage({
   session,
   busyAction,
+  onBackToScope,
   onSaveBrief,
   onUndo,
   onNewReview,
@@ -136,12 +137,15 @@ export default function BriefPage({
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>All briefs</span>
           </button>
+          <button type="button" onClick={onBackToScope} className="ml-4 text-xs font-bold text-[#2448e8] underline">
+            Back to ScopeIQ
+          </button>
           <div>
             <span className="inline-block border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.14em]">
-              03 · Editable brief
+              Step 5 of 5
             </span>
             <h1 className="mt-2 text-2xl font-black uppercase tracking-[-0.03em] sm:text-3xl">
-              A working draft, not a silent assumption.
+              Overall brief
             </h1>
           </div>
         </div>
@@ -178,12 +182,12 @@ export default function BriefPage({
       </div>
 
       {/* 2-Column Workspace */}
-      <div className="mt-8 grid gap-6 xl:grid-cols-[.9fr_1.1fr]">
+      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
         {/* Left Column */}
         <div className="space-y-5">
           {/* Source Request Card */}
           <div className="space-y-3 border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
-            <div className="flex items-center justify-between border-b-2 border-[#0b132b] pb-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#0b132b] pb-2.5">
               <h2 className="font-mono text-xs font-black uppercase tracking-[0.1em]">
                 Source request
               </h2>
@@ -308,7 +312,7 @@ export default function BriefPage({
 
             {/* Confirmed Deliverables */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b-2 border-[#0b132b] pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#0b132b] pb-2">
                 <h3 className="font-mono text-xs font-black uppercase">
                   Confirmed deliverables ({deliverables.length})
                 </h3>
