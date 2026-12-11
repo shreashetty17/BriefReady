@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { supabase } from "../supabase.js";
 import BrandLogo from "./BrandLogo.jsx";
 
 export default function AuthPage({
@@ -13,15 +12,13 @@ export default function AuthPage({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const isSignUp = mode === "signup";
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setError("");
-    setNotice("");
 
     if (isSignUp && !name.trim()) {
       setError("Please enter your name.");
@@ -31,65 +28,50 @@ export default function AuthPage({
       setError("Please enter a valid email address.");
       return;
     }
-    if (isSignUp && password.length < 8) {
-      setError("Password must be at least 8 characters.");
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters.");
       return;
     }
 
     setSubmitting(true);
-    try {
-      const credentials = { email: email.trim(), password };
-      const { data, error: failure } = isSignUp
-        ? await supabase.auth.signUp({
-            ...credentials,
-            options: {
-              data: { full_name: name.trim() },
-              emailRedirectTo: new URL("/dashboard", window.location.origin).href,
-            },
-          })
-        : await supabase.auth.signInWithPassword(credentials);
-      if (failure) throw failure;
-      if (data.session) onAuthenticated();
-      else setNotice("Check your email to confirm your account.");
-    } catch (failure) {
-      setError(failure.message || "Account access failed.");
-    } finally {
-      setSubmitting(false);
-    }
+    onAuthenticated({
+      name: name.trim() || email.split("@")[0],
+      email: email.trim(),
+    });
   };
 
   return (
-    <div className="page-enter flex min-h-screen flex-col justify-between bg-brand-grid px-4 py-6 text-[#24283a] sm:px-8">
+    <div className="page-enter flex min-h-screen flex-col justify-between bg-brand-grid px-4 py-6 text-[#0b132b] sm:px-8">
       {/* Top Left Brand */}
       <div className="flex items-center justify-between">
         <BrandLogo onClick={onBackHome} />
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-1.5 border-2 border-[#292d43] bg-white px-3.5 py-2 font-mono text-xs font-black uppercase tracking-[0.08em] shadow-brutal-sm brutal-press"
+          className="inline-flex items-center gap-1.5 border-2 border-[#0b132b] bg-white px-3.5 py-2 font-mono text-xs font-black uppercase tracking-[0.08em] shadow-brutal-sm brutal-press"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back</span>
         </button>
       </div>
 
-      {/* Centered Crisp White Neo-Brutalist Card */}
-      <main className="mx-auto my-10 w-full max-w-md border-4 border-[#292d43] bg-white p-7 shadow-brutal-lg sm:p-9">
-        <span className="inline-block border-2 border-[#292d43] bg-[var(--accent)] px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.12em]">
-          {isSignUp ? "CREATE ACCOUNT" : "Sign in"}
+      {/* Centered Crisp White Card */}
+      <main className="mx-auto my-10 w-full max-w-md border-4 border-[#0b132b] bg-white p-7 shadow-brutal-lg sm:p-9">
+        <span className="inline-block border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.12em]">
+          {isSignUp ? "CREATE ACCOUNT" : "LOG IN"}
         </span>
 
-        <h1 className="mt-4 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#24283a]">
+        <h1 className="mt-4 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#0b132b]">
           {isSignUp ? "START FREE" : "WELCOME BACK"}
         </h1>
-        <p className="mt-2.5 text-sm text-[#58546a]">
+        <p className="mt-2.5 text-sm text-[#475569]">
           {isSignUp
             ? "Create a private workspace for every brief you scope."
             : "Log in to continue where you left off."}
         </p>
 
         {/* Mode Switcher */}
-        <div className="mt-6 grid grid-cols-2 border-2 border-[#292d43] bg-[#f8f9f5] p-1">
+        <div className="mt-6 grid grid-cols-2 border-2 border-[#0b132b] bg-[#f3f6fc] p-1">
           <button
             type="button"
             onClick={() => {
@@ -98,11 +80,11 @@ export default function AuthPage({
             }}
             className={`py-2 font-mono text-xs font-black uppercase tracking-[0.08em] transition ${
               !isSignUp
-                ? "border-2 border-[#292d43] bg-[var(--accent)] text-[#24283a] shadow-brutal-sm"
-                : "border-2 border-transparent text-[#58546a] hover:text-[#24283a]"
+                ? "border-2 border-[#0b132b] bg-[#2ee59d] text-[#0b132b] shadow-brutal-sm"
+                : "border-2 border-transparent text-[#475569] hover:text-[#0b132b]"
             }`}
           >
-            Sign in
+            Log in
           </button>
           <button
             type="button"
@@ -112,15 +94,15 @@ export default function AuthPage({
             }}
             className={`py-2 font-mono text-xs font-black uppercase tracking-[0.08em] transition ${
               isSignUp
-                ? "border-2 border-[#292d43] bg-[var(--accent)] text-[#24283a] shadow-brutal-sm"
-                : "border-2 border-transparent text-[#58546a] hover:text-[#24283a]"
+                ? "border-2 border-[#0b132b] bg-[#2ee59d] text-[#0b132b] shadow-brutal-sm"
+                : "border-2 border-transparent text-[#475569] hover:text-[#0b132b]"
             }`}
           >
             Sign up
           </button>
         </div>
 
-        {supabase && <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
           {isSignUp && (
             <label className="block">
               <span className="mb-1.5 block font-mono text-xs font-black uppercase tracking-[0.1em]">
@@ -133,7 +115,7 @@ export default function AuthPage({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Shrea Shetty"
-                className="w-full border-2 border-[#292d43] bg-white px-3.5 py-3 text-sm text-[#24283a] placeholder:text-[#9ca3af]"
+                className="w-full border-2 border-[#0b132b] bg-white px-3.5 py-3 text-sm text-[#0b132b] placeholder:text-[#94a3b8]"
               />
             </label>
           )}
@@ -149,7 +131,7 @@ export default function AuthPage({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@studio.com"
-              className="w-full border-2 border-[#292d43] bg-white px-3.5 py-3 text-sm text-[#24283a] placeholder:text-[#9ca3af]"
+              className="w-full border-2 border-[#0b132b] bg-white px-3.5 py-3 text-sm text-[#0b132b] placeholder:text-[#94a3b8]"
             />
           </label>
 
@@ -160,44 +142,41 @@ export default function AuthPage({
             <input
               id="auth-password"
               type="password"
-              minLength={isSignUp ? 8 : undefined}
+              minLength={6}
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              autoComplete={isSignUp ? "new-password" : "current-password"}
-              placeholder={isSignUp ? "At least 8 characters" : undefined}
-              className="w-full border-2 border-[#292d43] bg-white px-3.5 py-3 text-sm text-[#24283a] placeholder:text-[#9ca3af]"
+              placeholder="At least 6 characters"
+              className="w-full border-2 border-[#0b132b] bg-white px-3.5 py-3 text-sm text-[#0b132b] placeholder:text-[#94a3b8]"
             />
           </label>
 
           {error && (
             <div
               role="alert"
-              className="border-2 border-[#292d43] bg-[#fef2f2] px-3.5 py-2.5 text-xs font-bold text-[#d40924]"
+              className="border-2 border-[#0b132b] bg-[#fff1f3] px-3.5 py-2.5 text-xs font-bold text-[#ff3b5c]"
             >
               {error}
             </div>
           )}
 
-          {notice && <p role="status" className="text-sm font-semibold">{notice}</p>}
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 border-2 border-[#292d43] bg-[#24283a] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-[var(--accent)] shadow-brutal brutal-press disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 border-2 border-[#0b132b] bg-[#0b132b] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-[#2ee59d] shadow-brutal brutal-press disabled:opacity-60"
           >
             <span>
               {submitting
                 ? "OPENING WORKSPACE…"
                 : isSignUp
                 ? "CREATE WORKSPACE"
-                : "Sign in"}
+                : "LOG IN"}
             </span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
-        </form>}
-        <a href="/demo" className="mt-5 block text-center text-sm font-semibold underline">Try demo without an account</a>
+        </form>
 
-        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#58546a]">
+        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#475569]">
           <span>
             {isSignUp ? "Already have an account?" : "Don’t have an account?"}
           </span>
@@ -207,16 +186,16 @@ export default function AuthPage({
               setMode(isSignUp ? "signin" : "signup");
               setError("");
             }}
-            className="border-2 border-[#292d43] bg-[var(--accent)] px-2.5 py-1 font-mono text-[11px] font-black uppercase text-[#24283a] shadow-brutal-sm"
+            className="border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-1 font-mono text-[11px] font-black uppercase text-[#0b132b] shadow-brutal-sm"
           >
-            {isSignUp ? "Sign in" : "SIGN UP"}
+            {isSignUp ? "LOG IN" : "SIGN UP"}
           </button>
         </div>
       </main>
 
       {/* Bottom Legal / Privacy Tag */}
-      <footer className="text-center font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#24283a]">
-        BriefReady
+      <footer className="text-center font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-white">
+        © 2026 BRIEFREADY · EPHEMERAL SESSION WORKSPACE
       </footer>
     </div>
   );

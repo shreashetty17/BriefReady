@@ -1,7 +1,7 @@
 import React from "react";
 
 /**
- * Shared BriefReady logo button used across public and workspace headers.
+ * BriefReady geometric scope-reticle emblem + boxed wordmark.
  */
 export default function BrandLogo({
   onClick,
@@ -13,30 +13,33 @@ export default function BrandLogo({
       type="button"
       aria-label="BriefReady home"
       onClick={onClick}
-      className={`flex items-center gap-3 text-left ${
-        dark ? "text-white" : "text-[var(--ink)]"
-      }`}
+      className="group inline-flex items-center gap-2 text-left"
     >
       <span
-        className={`flex items-center justify-center rounded-xl shadow-sm ${
-          compact ? "h-9 w-9" : "h-10 w-10"
-        } ${dark ? "bg-white/15" : "bg-[var(--forest)]"}`}
+        className={`flex items-center justify-center border-2 border-[#0b132b] ${
+          compact ? "h-8 w-8" : "h-10 w-10"
+        } ${dark ? "bg-[#2ee59d] text-[#0b132b]" : "bg-[#0b132b] text-[#2ee59d]"}`}
       >
         <span
-          className={`rounded-full border-2 border-white ${
-            compact ? "h-2.5 w-2.5" : "h-3 w-3"
-          }`}
-        />
+          className={`flex items-center justify-center border-2 ${
+            compact ? "h-4 w-4" : "h-5 w-5"
+          } ${dark ? "border-[#0b132b]" : "border-[#2ee59d]"}`}
+        >
+          <span
+            className={`${compact ? "h-1.5 w-1.5" : "h-2 w-2"} ${
+              dark ? "bg-[#0b132b]" : "bg-[#2ee59d]"
+            }`}
+          />
+        </span>
       </span>
       <span
-        className={`font-semibold tracking-[-0.03em] ${
-          compact ? "text-base" : ""
+        className={`border-2 border-[#0b132b] bg-white font-black uppercase tracking-[-0.03em] text-[#0b132b] ${
+          compact
+            ? "px-2.5 py-1 text-sm shadow-brutal-sm"
+            : "px-3 py-1.5 text-base shadow-brutal-sm"
         }`}
       >
-        <span>Brief</span>
-        <span className={dark ? "text-[#b8dfbd]" : "text-[var(--forest)]"}>
-          Ready
-        </span>
+        BRIEF<span className="text-[#2448e8]">READY</span>
       </span>
     </button>
   );

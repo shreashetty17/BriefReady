@@ -15,7 +15,6 @@ export default function BriefPage({
   session,
   busyAction,
   onSaveBrief,
-  persistent,
   onUndo,
   onNewReview,
   onBackToDashboard,
@@ -37,17 +36,17 @@ export default function BriefPage({
   if (!session) {
     return (
       <div className="page-enter mx-auto max-w-4xl px-5 py-20 text-center">
-        <div className="rounded-2xl border border-dashed border-[var(--line)] bg-white p-10">
-          <h1 className="text-2xl font-semibold tracking-[-0.03em]">
+        <div className="border-4 border-dashed border-[#0b132b] bg-white p-10 shadow-brutal-lg">
+          <h1 className="text-2xl font-black uppercase tracking-tight">
             Open a saved brief to continue.
           </h1>
-          <p className="mt-2 text-sm text-[var(--muted)]">
+          <p className="mt-2 text-sm text-[#475569]">
             Review a client message first or select one of your briefs from Overview.
           </p>
           <button
             type="button"
             onClick={onBackToDashboard}
-            className="mt-6 rounded-xl bg-[var(--forest)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--forest-dark)]"
+            className="mt-6 border-2 border-[#0b132b] bg-[#2ee59d] px-5 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b132b] shadow-brutal-sm brutal-press"
           >
             Back to briefs
           </button>
@@ -107,7 +106,7 @@ export default function BriefPage({
   };
 
   const handleSaveChanges = async () => {
-    const ok = await onSaveBrief(title, items, true);
+    const ok = await onSaveBrief(title, items);
     if (ok) {
       setSavedNotice(true);
       setTimeout(() => setSavedNotice(false), 2000);
@@ -127,298 +126,95 @@ export default function BriefPage({
   return (
     <div className="page-enter mx-auto max-w-7xl px-5 py-7 sm:px-8 lg:px-10 lg:py-10">
       {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b-4 border-[#0b132b] pb-6">
         <div className="space-y-2">
           <button
             type="button"
             onClick={onBackToDashboard}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] transition hover:text-[var(--ink)]"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-black uppercase tracking-[0.08em] text-[#475569] hover:text-[#0b132b]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>All briefs</span>
           </button>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--forest)]">
-              Step 4 of 4
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-[-0.04em]">
-              Your project brief
+            <span className="inline-block border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.14em]">
+              03 · Editable brief
+            </span>
+            <h1 className="mt-2 text-2xl font-black uppercase tracking-[-0.03em] sm:text-3xl">
+              A working draft, not a silent assumption.
             </h1>
-            <p className="mt-2 text-sm text-[var(--muted)]">Edit the checklist, then save or copy the brief to share it.</p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
           {session.can_undo && (
             <button
               type="button"
               disabled={busyAction}
               onClick={onUndo}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-white px-3.5 py-2.5 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--forest)]"
+              className="inline-flex items-center gap-1.5 border-2 border-[#0b132b] bg-white px-3.5 py-2.5 font-mono text-xs font-black uppercase shadow-brutal-sm brutal-press"
             >
-              <Undo2 className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
+              <Undo2 className="h-4 w-4" aria-hidden="true" />
               <span>Undo ({session.undo_count})</span>
             </button>
           )}
           <button
             type="button"
             onClick={onNewReview}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--forest)]"
+            className="inline-flex items-center gap-1.5 border-2 border-[#0b132b] bg-white px-4 py-2.5 font-mono text-xs font-black uppercase shadow-brutal-sm brutal-press"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Start another review</span>
+            <span>New review</span>
           </button>
           <button
             type="button"
             disabled={busyAction}
             onClick={handleSaveChanges}
-            title={persistent ? "Save the original request and brief to your private account" : undefined}
-            className="rounded-xl bg-[var(--forest)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--forest-dark)] disabled:opacity-60"
+            className="border-2 border-[#0b132b] bg-[#0b132b] px-4 py-2.5 font-mono text-xs font-black uppercase text-[#2ee59d] shadow-brutal-sm brutal-press disabled:opacity-60"
           >
             {busyAction ? "Saving…" : savedNotice ? "Saved!" : "Save changes"}
           </button>
         </div>
       </div>
 
-      {persistent && (
-        <p className="mt-4 text-sm text-[var(--muted)]">Save changes stores this brief and the original client request in your private account.</p>
-      )}
-
-      <div className="mt-8 space-y-6">
-        {/* Editable Project Brief Card */}
-        <div className="space-y-5 rounded-xl border-2 border-[#b9c6df] bg-white p-6 card-shadow">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="min-w-[220px] flex-1">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--forest)]">
-                Project brief
-              </p>
-              <input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-transparent bg-transparent px-2 py-1 text-3xl font-semibold tracking-[-0.06em] text-[var(--ink)] hover:border-[var(--line)] focus:border-[#7eb18b] focus:bg-[#f8faff]"
-              />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-[var(--sage)] px-3 py-1 text-xs font-bold text-[var(--forest-dark)]">
-                {confirmedCount} confirmed
-              </span>
-              <span className="rounded-full bg-[var(--amber-soft)] px-3 py-1 text-xs font-bold text-[#925f0d]">
-                {openCount} open
-              </span>
-            </div>
-          </div>
-
-          {/* 2 Metric Boxes */}
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl bg-[#f3f6ff] p-4">
-              <p className="text-xs font-semibold text-[var(--muted)]">
-                Readiness
-              </p>
-              <p className="mt-1 text-2xl font-semibold">
-                {session.readiness.percentage}%
-              </p>
-            </div>
-            <div className="rounded-xl bg-[#fff8e9] p-4">
-              <p className="text-xs font-semibold text-[#925f0d]">
-                Next step
-              </p>
-              <p className="mt-1 text-base font-semibold text-[var(--ink)]">
-                {session.readiness.is_ready
-                  ? "Ready for quote & handover"
-                  : "Resolve open decisions"}
-              </p>
-            </div>
-          </div>
-
-          {/* Confirmed Deliverables */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold">
-                Confirmed deliverables ({deliverables.length})
-              </h3>
+      {/* 2-Column Workspace */}
+      <div className="mt-8 grid gap-6 xl:grid-cols-[.9fr_1.1fr]">
+        {/* Left Column */}
+        <div className="space-y-5">
+          {/* Source Request Card */}
+          <div className="space-y-3 border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
+            <div className="flex items-center justify-between border-b-2 border-[#0b132b] pb-2.5">
+              <h2 className="font-mono text-xs font-black uppercase tracking-[0.1em]">
+                Source request
+              </h2>
               <button
                 type="button"
                 onClick={() =>
-                  handleCopy(
-                    formatDraftBrief({ ...session, project_title: title, checklist: items }),
-                    setCopiedDraft
-                  )
+                  handleCopy(session.original_request, setCopiedSource)
                 }
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--forest)] hover:underline"
+                className="inline-flex items-center gap-1 border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-1 font-mono text-[10px] font-black uppercase"
               >
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{copiedDraft ? "Draft copied" : "Copy draft"}</span>
-              </button>
-            </div>
-
-            {deliverables.length === 0 ? (
-              <p className="text-sm text-[var(--muted)]">
-                No deliverables confirmed yet.
-              </p>
-            ) : (
-              <ul className="space-y-2">
-                {deliverables.map((item) => (
-                  <li
-                    key={item.id}
-                    className="flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[#f8faff] px-3 py-2"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={item.checked}
-                      onChange={() => handleToggleItem(item.id)}
-                      className="h-4 w-4 rounded border-[#b8c4bc] text-[var(--forest)]"
-                    />
-                    <input
-                      type="text"
-                      value={item.text}
-                      onChange={(e) => handleEditText(item.id, e.target.value)}
-                      className={`flex-1 bg-transparent text-sm focus:shadow-none ${
-                        item.checked
-                          ? "line-through text-[var(--muted)]"
-                          : "text-[var(--ink)]"
-                      }`}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveItem(item.id)}
-                      aria-label={`Remove ${item.text}`}
-                      className="p-1 text-[var(--muted)] hover:text-[var(--rose)]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <form onSubmit={handleAddDeliverable} className="flex gap-2 pt-1">
-              <input
-                type="text"
-                value={newItemText}
-                onChange={(e) => setNewItemText(e.target.value)}
-                placeholder="Add a deliverable"
-                className="flex-1 rounded-xl border border-[var(--line)] bg-white px-3.5 py-2 text-sm"
-              />
-              <button
-                type="submit"
-                disabled={!newItemText.trim()}
-                aria-label="Add deliverable"
-                className="rounded-xl bg-[var(--forest)] px-3.5 py-2 text-white transition hover:bg-[var(--forest-dark)] disabled:opacity-50"
-              >
-                <Plus className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </form>
-          </div>
-
-          {acceptanceCriteria.length > 0 && (
-            <div className="space-y-2 border-t border-[var(--line)] pt-4">
-              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--forest)]">
-                Acceptance criteria ({acceptanceCriteria.length})
-              </h3>
-              <ul className="space-y-2">
-                {acceptanceCriteria.map((item) => (
-                  <li
-                    key={item.id}
-                    className="flex items-center gap-2.5 rounded-xl border border-[var(--sage-strong)] bg-[var(--sage)]/60 px-3 py-2 text-sm font-medium text-[var(--forest-dark)]"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={item.checked}
-                      onChange={() => handleToggleItem(item.id)}
-                      className="h-4 w-4 rounded border-[var(--forest)] text-[var(--forest)]"
-                    />
-                    <span className="flex-1">{item.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {session.exclusions?.length > 0 && (
-            <div className="space-y-2 border-t border-[var(--line)] pt-4">
-              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--rose)]">
-                Explicitly excluded
-              </h3>
-              <ul className="space-y-1.5">
-                {session.exclusions.map((ex) => (
-                  <li
-                    key={ex.id}
-                    className="flex items-center gap-2 rounded-xl border border-[#f0d0cd] bg-[var(--rose-soft)] px-3 py-2 text-xs font-medium text-[#6f2c29]"
-                  >
-                    <Minus className="h-3.5 w-3.5 text-[var(--rose)]" aria-hidden="true" />
-                    <span>{ex.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-
-        {/* Still to be confirmed / Questions for the client */}
-        <div className="space-y-3 rounded-2xl border border-[#f0d89f] bg-[#fff8e9] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#925f0d]">
-                Still to be confirmed
-              </p>
-              <h3 className="mt-1 text-base font-semibold text-[var(--ink)]">
-                Questions for the client
-              </h3>
-            </div>
-
-            <button
-              type="button"
-              onClick={() =>
-                handleCopy(formatQuestionsForClient(session), setCopiedQuestions)
-              }
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7c982] bg-white px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--forest)]"
-            >
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{copiedQuestions ? "Questions copied" : "Copy questions"}</span>
-            </button>
-          </div>
-
-          {openQuestions.length === 0 && session.open_decisions.length === 0 ? (
-            <p className="text-sm text-[var(--forest-dark)]">
-              All tracked decisions are confirmed!
-            </p>
-          ) : (
-            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-[var(--ink)]">
-              {openQuestions.map((q) => (
-                <li key={q.id}>{q.question}</li>
-              ))}
-            </ol>
-          )}
-        </div>
-        <details className="rounded-xl border-2 border-[#b9c6df] bg-white p-5">
-          <summary className="cursor-pointer font-semibold">See the original request and review history</summary>
-          <div className="mt-4 space-y-4">
-          {/* Source Request Card */}
-          <div className="space-y-3 rounded-xl border-2 border-[#b9c6df] bg-white p-5 card-shadow">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold">Source request</h2>
-              <button
-                type="button"
-                onClick={() => handleCopy(session.original_request, setCopiedSource)}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)]"
-              >
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                <Copy className="h-3 w-3" aria-hidden="true" />
                 <span>{copiedSource ? "Copied" : "Copy"}</span>
               </button>
             </div>
-            <div className="rounded-xl bg-[#f3f6ff] p-4 text-sm leading-6 text-[var(--ink)]">
+            <div className="border-2 border-[#0b132b] bg-[#f3f6fc] p-4 text-sm leading-6 text-[#0b132b]">
               {session.original_request}
             </div>
-            <p className="text-xs text-[var(--muted)]">
+            <p className="font-mono text-[10px] font-bold uppercase text-[#475569]">
               Preserved exactly as submitted
             </p>
           </div>
 
           {/* EvidenceLock / Review Trail */}
-          <div className="space-y-3 rounded-xl border-2 border-[#b9c6df] bg-white p-5 card-shadow">
-            <div>
-              <h2 className="mt-1 text-base font-semibold">Review trail</h2>
+          <div className="space-y-3 border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
+            <div className="border-b-2 border-[#0b132b] pb-2.5">
+              <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-[#2448e8]">
+                EvidenceLock
+              </p>
+              <h2 className="mt-0.5 text-base font-black uppercase">
+                Review trail
+              </h2>
             </div>
 
             <div className="space-y-2">
@@ -437,18 +233,20 @@ export default function BriefPage({
 
           {/* ClarityLoop History */}
           {session.history_log?.length > 0 && (
-            <div className="space-y-2.5 rounded-xl border-2 border-[#b9c6df] bg-white p-5 card-shadow">
-              <div className="flex items-center gap-2">
-                <History className="h-4 w-4 text-[var(--forest)]" aria-hidden="true" />
-                <h2 className="text-base font-semibold">Changes from client replies</h2>
+            <div className="space-y-2.5 border-4 border-[#0b132b] bg-white p-5 shadow-brutal">
+              <div className="flex items-center gap-2 border-b-2 border-[#0b132b] pb-2">
+                <History className="h-4 w-4 text-[#2448e8]" aria-hidden="true" />
+                <h2 className="font-mono text-xs font-black uppercase">
+                  ClarityLoop history
+                </h2>
               </div>
               <ul className="max-h-44 space-y-2 overflow-y-auto pr-1">
                 {session.history_log.map((entry, idx) => (
                   <li
                     key={idx}
-                    className="border-l-2 border-[var(--sage-strong)] pl-3 text-xs text-[var(--muted)]"
+                    className="border-l-4 border-[#2448e8] pl-3 text-xs text-[#475569]"
                   >
-                    <span className="mr-1.5 font-mono text-[10px]">
+                    <span className="mr-1.5 font-mono text-[10px] font-bold text-[#0b132b]">
                       {entry.timestamp}
                     </span>
                     <span>{entry.summary}</span>
@@ -457,8 +255,225 @@ export default function BriefPage({
               </ul>
             </div>
           )}
+        </div>
+
+        {/* Right Column */}
+        <div className="space-y-5">
+          {/* Editable Project Brief Card */}
+          <div className="space-y-5 border-4 border-[#0b132b] bg-white p-6 shadow-brutal-lg">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-[220px] flex-1">
+                <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-[#2448e8]">
+                  Project brief
+                </p>
+                <input
+                  type="text"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  onBlur={handleSaveChanges}
+                  className="mt-2 w-full border-2 border-transparent bg-transparent px-2 py-1 text-3xl font-black uppercase tracking-[-0.04em] text-[#0b132b] hover:border-[#0b132b] focus:border-[#0b132b] focus:bg-[#f3f6fc]"
+                />
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="border-2 border-[#0b132b] bg-[#2ee59d] px-3 py-1 font-mono text-xs font-black uppercase">
+                  {confirmedCount} confirmed
+                </span>
+                <span className="border-2 border-[#0b132b] bg-[#fff8e1] px-3 py-1 font-mono text-xs font-black uppercase text-[#925f0d]">
+                  {openCount} open
+                </span>
+              </div>
+            </div>
+
+            {/* 2 Metric Boxes */}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="border-2 border-[#0b132b] bg-[#f3f6fc] p-4">
+                <p className="font-mono text-[10px] font-black uppercase text-[#475569]">
+                  Readiness
+                </p>
+                <p className="mt-1 text-3xl font-black">
+                  {session.readiness.percentage}%
+                </p>
+              </div>
+              <div className="border-2 border-[#0b132b] bg-[#2ee59d] p-4">
+                <p className="font-mono text-[10px] font-black uppercase text-[#0b132b]">
+                  Next step
+                </p>
+                <p className="mt-1 text-base font-black uppercase text-[#0b132b]">
+                  {session.readiness.is_ready
+                    ? "Ready for quote & handover"
+                    : "Resolve open decisions"}
+                </p>
+              </div>
+            </div>
+
+            {/* Confirmed Deliverables */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between border-b-2 border-[#0b132b] pb-2">
+                <h3 className="font-mono text-xs font-black uppercase">
+                  Confirmed deliverables ({deliverables.length})
+                </h3>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleCopy(
+                      formatDraftBrief({
+                        ...session,
+                        project_title: title,
+                        checklist: items,
+                      }),
+                      setCopiedDraft
+                    )
+                  }
+                  className="inline-flex items-center gap-1 border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-1 font-mono text-[10px] font-black uppercase"
+                >
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                  <span>{copiedDraft ? "Draft copied" : "Copy draft"}</span>
+                </button>
+              </div>
+
+              {deliverables.length === 0 ? (
+                <p className="text-sm text-[#475569]">
+                  No deliverables confirmed yet.
+                </p>
+              ) : (
+                <ul className="space-y-2">
+                  {deliverables.map((item) => (
+                    <li
+                      key={item.id}
+                      className="flex items-center gap-2.5 border-2 border-[#0b132b] bg-[#f3f6fc] px-3 py-2"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={item.checked}
+                        onChange={() => handleToggleItem(item.id)}
+                        className="h-4 w-4 accent-[#0b132b]"
+                      />
+                      <input
+                        type="text"
+                        value={item.text}
+                        onChange={(e) => handleEditText(item.id, e.target.value)}
+                        onBlur={handleSaveChanges}
+                        className={`flex-1 bg-transparent text-sm font-medium focus:shadow-none ${
+                          item.checked
+                            ? "line-through text-[#475569]"
+                            : "text-[#0b132b]"
+                        }`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveItem(item.id)}
+                        aria-label={`Remove ${item.text}`}
+                        className="p-1 text-[#475569] hover:text-[#ff3b5c]"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <form onSubmit={handleAddDeliverable} className="flex gap-2 pt-1">
+                <input
+                  type="text"
+                  value={newItemText}
+                  onChange={(e) => setNewItemText(e.target.value)}
+                  placeholder="Add a deliverable"
+                  className="flex-1 border-2 border-[#0b132b] bg-white px-3.5 py-2 text-sm text-[#0b132b]"
+                />
+                <button
+                  type="submit"
+                  disabled={!newItemText.trim()}
+                  aria-label="Add deliverable"
+                  className="border-2 border-[#0b132b] bg-[#2ee59d] px-4 py-2 text-[#0b132b] shadow-brutal-sm brutal-press disabled:opacity-50"
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </form>
+            </div>
+
+            {acceptanceCriteria.length > 0 && (
+              <div className="space-y-2 border-t-2 border-[#0b132b] pt-4">
+                <h3 className="font-mono text-xs font-black uppercase">
+                  Acceptance criteria ({acceptanceCriteria.length})
+                </h3>
+                <ul className="space-y-2">
+                  {acceptanceCriteria.map((item) => (
+                    <li
+                      key={item.id}
+                      className="flex items-center gap-2.5 border-2 border-[#0b132b] bg-[#2ee59d] px-3 py-2 text-sm font-bold text-[#0b132b]"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={item.checked}
+                        onChange={() => handleToggleItem(item.id)}
+                        className="h-4 w-4 accent-[#0b132b]"
+                      />
+                      <span className="flex-1">{item.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {session.exclusions?.length > 0 && (
+              <div className="space-y-2 border-t-2 border-[#0b132b] pt-4">
+                <h3 className="font-mono text-xs font-black uppercase text-[#ff3b5c]">
+                  Explicitly excluded
+                </h3>
+                <ul className="space-y-1.5">
+                  {session.exclusions.map((ex) => (
+                    <li
+                      key={ex.id}
+                      className="flex items-center gap-2 border-2 border-[#0b132b] bg-[#fff1f3] px-3 py-2 text-xs font-bold text-[#ff3b5c] missing-stripes"
+                    >
+                      <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{ex.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
-        </details>
+
+          {/* Still to be confirmed / Questions for the client */}
+          <div className="space-y-3 border-4 border-[#0b132b] bg-[#fff8e1] p-5 shadow-brutal">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-[#925f0d]">
+                  Still to be confirmed
+                </p>
+                <h3 className="mt-1 text-base font-black uppercase text-[#0b132b]">
+                  Questions for the client
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  handleCopy(formatQuestionsForClient(session), setCopiedQuestions)
+                }
+                className="inline-flex items-center gap-1.5 border-2 border-[#0b132b] bg-white px-3.5 py-2 font-mono text-[11px] font-black uppercase shadow-brutal-sm brutal-press"
+              >
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {copiedQuestions ? "Questions copied" : "Copy questions"}
+                </span>
+              </button>
+            </div>
+
+            {openQuestions.length === 0 && session.open_decisions.length === 0 ? (
+              <p className="font-mono text-xs font-black uppercase text-[#0b132b]">
+                All tracked decisions are confirmed!
+              </p>
+            ) : (
+              <ol className="list-decimal space-y-1.5 pl-5 text-sm font-medium text-[#0b132b]">
+                {openQuestions.map((q) => (
+                  <li key={q.id}>{q.question}</li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -4,17 +4,6 @@
 
 Submitted by **Neural Ninjas** (Shrea Shetty, Yugandhara Pawar, Shubham Surve, Gagan Panwar — Fr. Conceicao Rodrigues Institute of Technology, Vashi).
 
-## Round 2 judge demo
-
-[Open the public demo](https://briefready-jb7v.onrender.com/demo). Paste a client message to get started. No account is needed. [Download the Round 2 project PDF](BriefReady-Round-2.pdf).
-
-1. Add the client’s request, tick the privacy acknowledgment, and select **Review request**.
-2. Check the requirements and select **Go to questions**.
-3. Choose a question, enter a client reply, and select **Add reply**. **Compare options** is optional.
-4. Select **Save and open brief** to edit the brief and checklist. Use **Copy draft** to take the brief with you, or **Undo** to reverse the last clarification.
-
-The live demo uses the Python rule engine and bundled decision rules. It retains draft work temporarily. Supabase is connected for account-based storage, and public confirmation email still requires a sender. The free Render service may take a moment to start after inactivity.
-
 ## Core Capabilities
 
 1. **EvidenceLock**: Extracts deliverables, constraints, and timelines from a pasted client request and checks every quote against the original text. Flags vague terms (`"modern"`, `"fast"`, `"ASAP"`), preserves negative constraints (`"no online payments"`), flags contradictions (`"three pages and five pages"`), and downgrades unsupported AI quotes for human review.
@@ -27,7 +16,7 @@ The live demo uses the Python rule engine and bundled decision rules. It retains
 - **Backend**: Python, FastAPI, Pydantic (`backend/`)
 - **AI & Rules**: Gemini API (server-side `GEMINI_API_KEY`, optional) + Python rule engine & JSON decision graph
 - **Storage**: Ephemeral in-memory session state (no permanent database or raw-message logs by default)
-- **Deployment**: Render serves the frontend and FastAPI together at one HTTPS address.
+- **Deployment**: Vercel (`frontend/vercel.json`) + Render (`render.yaml`)
 
 ## Local Setup
 
@@ -54,18 +43,3 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
-
-
-## Public deployment
-
-Create a Render Blueprint from this GitHub repository and select the `main` branch. The Docker service builds the frontend and serves it alongside the FastAPI endpoints. Share the HTTPS URL Render assigns to the service.
-
-The default configuration runs the rule engine without an API key. Set `GEMINI_API_KEY` in the Render service only if you want Gemini extraction. The public demo opens directly at `/demo` and uses temporary review sessions.
-
-## Enable Supabase accounts on Render
-
-1. Create a fresh Supabase project and run `supabase/migrations/20261211000200_review_snapshots.sql` in its SQL Editor. Each account can access only its own saved reviews.
-2. In Supabase Authentication, enable email/password sign-up, set the Render address as the Site URL, and allow its exact `/dashboard` URL for confirmation redirects. Configure email delivery and open confirmation links in the same browser used for registration.
-3. In the Render service's **Environment** page, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the project's URL and publishable key. Save and rebuild the service so Vite receives both at build time.
-
-Saving a review explicitly to the account includes the original request, evidence, and brief. Reopening restores the saved work as a new active session. The public demo uses per-tab storage and does not carry over to an account.

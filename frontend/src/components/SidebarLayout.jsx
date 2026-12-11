@@ -1,29 +1,25 @@
 import React, { useState } from "react";
-import { FileText, LayoutGrid, LogOut, Menu, MessageSquare, Sparkles } from "lucide-react";
+import { FileText, LayoutGrid, LogOut, Menu, Plus, Sparkles } from "lucide-react";
 import BrandLogo from "./BrandLogo.jsx";
 
 const NAV_ITEMS = [
-  { id: "dashboard", label: "My briefs", icon: LayoutGrid },
-  { id: "request", label: "1. Add request", icon: Sparkles },
-  { id: "review", label: "2. Check requirements", icon: FileText, needsReview: true },
-  { id: "clarity", label: "3. Answer questions", icon: MessageSquare, needsReview: true },
-  { id: "brief", label: "4. Your brief", icon: FileText },
+  { id: "dashboard", label: "OVERVIEW", icon: LayoutGrid },
+  { id: "review", label: "NEW REVIEW", icon: Sparkles, badge: "NEW" },
+  { id: "brief", label: "BRIEF", icon: FileText },
 ];
 
 export default function SidebarLayout({
   activeRoute,
-  hasReview,
   onNavigate,
   onGoHome,
   user,
-  isDemo,
   onSignOut,
   children,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const displayName = user?.name || "Workspace member";
-  const displayEmail = user?.email;
+  const displayEmail = user?.email || "you@studio.com";
   const initial = displayName.trim().charAt(0).toUpperCase() || "B";
 
   const handleNav = (route) => {
@@ -32,10 +28,10 @@ export default function SidebarLayout({
   };
 
   return (
-    <div className="flex min-h-screen bg-[#f8f9f5] text-[var(--ink)]">
+    <div className="flex min-h-screen bg-[#f3f6fc] text-[#0b132b]">
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-20 bg-[#10251c]/30 lg:hidden"
+          className="fixed inset-0 z-20 bg-[#0b132b]/50 lg:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
@@ -43,22 +39,27 @@ export default function SidebarLayout({
 
       {/* Left Sidebar */}
       <aside
-        id="workspace-sidebar"
-        onKeyDown={(event) => {
-          if (event.key === "Escape") setMobileOpen(false);
-        }}
-        className={`fixed inset-y-0 left-0 z-30 flex w-[236px] shrink-0 flex-col overflow-y-auto bg-[#24283a] p-4 text-[#edf4e7] transition-transform lg:sticky lg:top-0 lg:h-screen lg:visible lg:translate-x-0 ${
-          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"
+        className={`fixed inset-y-0 left-0 z-30 flex w-[264px] shrink-0 flex-col border-r-4 border-[#0b132b] bg-white p-5 transition-transform lg:static lg:translate-x-0 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <BrandLogo dark onClick={onGoHome} />
+        <BrandLogo onClick={onGoHome} />
 
-        <div className="mt-12">
-          <p className="mb-3 px-3 text-xs font-semibold text-[#a7bca7]">
-            Workspace
+        <button
+          type="button"
+          onClick={() => handleNav("review")}
+          className="mt-6 flex w-full items-center justify-center gap-2 border-2 border-[#0b132b] bg-[#2ee59d] px-4 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b132b] shadow-brutal-sm brutal-press hover:bg-[#22d38d]"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          <span>NEW REVIEW</span>
+        </button>
+
+        <div className="mt-8">
+          <p className="mb-3 px-2 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-[#475569]">
+            WORKSPACE
           </p>
-          <nav aria-label="Workspace navigation" className="space-y-1">
-            {NAV_ITEMS.filter((item) => !item.needsReview || hasReview).map((item) => {
+          <nav aria-label="Workspace navigation" className="space-y-2">
+            {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeRoute === item.id;
               return (
@@ -66,15 +67,19 @@ export default function SidebarLayout({
                   key={item.id}
                   type="button"
                   onClick={() => handleNav(item.id)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-semibold transition ${
+                  className={`flex w-full items-center gap-3 border-2 px-3 py-3 font-mono text-xs font-black uppercase tracking-[0.08em] transition ${
                     isActive
-                      ? "bg-[var(--accent)] text-[#172b21]"
-                      : "text-[#d2e0ce] hover:bg-[#3c4057] hover:text-white"
+                      ? "border-[#0b132b] bg-[#2ee59d] text-[#0b132b] shadow-brutal-sm"
+                      : "border-transparent text-[#475569] hover:border-[#0b132b] hover:bg-[#f3f6fc] hover:text-[#0b132b]"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{item.label}</span>
+                  {item.badge && (
+                    <span className="ml-auto border border-[#0b132b] bg-[#2448e8] px-1.5 py-0.5 text-[9px] font-black text-white">
+                      {item.badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -82,45 +87,45 @@ export default function SidebarLayout({
         </div>
 
         {/* Bottom User Card */}
-        <div className="mt-auto rounded-xl border border-[#3c5245] bg-[#303449] p-3">
+        <div className="mt-auto border-2 border-[#0b132b] bg-[#f3f6fc] p-4 shadow-brutal-sm">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--forest)] text-sm font-bold text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[#0b132b] bg-[#0b132b] font-mono text-sm font-black text-[#2ee59d]">
               {initial}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#edf4e7]">
+              <p className="truncate text-sm font-bold text-[#0b132b]">
                 {displayName}
               </p>
-              {displayEmail && <p className="truncate text-xs text-[#a7bca7]">{displayEmail}</p>}
+              <p className="truncate font-mono text-[11px] text-[#475569]">
+                {displayEmail}
+              </p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onSignOut}
-            className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#c3d6c0] transition hover:text-white"
+            className="mt-4 flex items-center gap-2 font-mono text-[11px] font-black uppercase tracking-[0.08em] text-[#475569] transition hover:text-[#ff3b5c]"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{isDemo ? "Exit demo" : "Sign out"}</span>
+            <span>SIGN OUT</span>
           </button>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="min-w-0 flex-1">
+      <main className="min-w-0 flex-1 bg-brutal-grid">
         {/* Mobile Header */}
-        <div className="flex items-center justify-between border-b border-[var(--line)] bg-[#24283a] px-5 py-4 text-[#edf4e7] lg:hidden">
+        <div className="flex items-center justify-between border-b-4 border-[#0b132b] bg-[#f3f6fc] px-4 py-3 lg:hidden">
           <button
             type="button"
-            aria-label={mobileOpen ? "Close workspace navigation" : "Open workspace navigation"}
-            aria-controls="workspace-sidebar"
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="rounded-lg p-2 text-[#edf4e7] hover:bg-[#3c4057]"
+            aria-label="Open workspace navigation"
+            onClick={() => setMobileOpen(true)}
+            className="border-2 border-[#0b132b] bg-white p-2 text-[#0b132b] shadow-brutal-sm"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
-          <BrandLogo dark compact onClick={onGoHome} />
+          <BrandLogo compact onClick={onGoHome} />
           <div className="w-9" />
         </div>
 

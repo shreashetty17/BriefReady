@@ -1,34 +1,34 @@
 import React from "react";
 import {
+  ArrowDownLeft,
   GitCompare,
-  Plus,
-  Minus,
   HelpCircle,
+  Minus,
+  Plus,
   ShieldCheck,
   X,
-  ArrowDownLeft,
 } from "lucide-react";
 
 function OptionColumn({ option, onPrefillReply }) {
   return (
-    <div className="flex flex-col justify-between space-y-4 rounded-xl border-2 border-[#b9c6df] bg-white p-5">
+    <div className="flex flex-col justify-between space-y-4 border-2 border-[#0b132b] bg-white p-4 text-[#0b132b] shadow-brutal-brand">
       <div className="space-y-3.5">
-        <div>
-          <h4 className="text-sm font-semibold tracking-[-0.02em] text-[var(--ink)]">
+        <div className="border-b-2 border-[#0b132b] pb-3">
+          <h4 className="font-mono text-sm font-black uppercase tracking-tight text-[#0b132b]">
             {option.label}
           </h4>
-          <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+          <p className="mt-1 text-xs leading-5 text-[#475569]">
             {option.short_summary}
           </p>
         </div>
 
-        {/* Added deliverables (+) */}
+        {/* Added deliverables */}
         <div className="space-y-1.5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forest)]">
-            Deliverables added
+          <p className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-[#0b132b]">
+            + DELIVERABLES ADDED
           </p>
           {option.added.length === 0 ? (
-            <p className="text-xs italic text-[var(--muted)]">
+            <p className="text-xs italic text-[#475569]">
               No new deliverables added.
             </p>
           ) : (
@@ -36,12 +36,9 @@ function OptionColumn({ option, onPrefillReply }) {
               {option.added.map((item, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-2 rounded-xl border border-[var(--sage-strong)] bg-[var(--sage)]/60 px-3 py-2 text-xs font-medium text-[var(--ink)]"
+                  className="flex items-start gap-2 border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-2 text-xs font-bold text-[#0b132b]"
                 >
-                  <Plus
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--forest)]"
-                    aria-hidden="true"
-                  />
+                  <Plus className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -49,13 +46,13 @@ function OptionColumn({ option, onPrefillReply }) {
           )}
         </div>
 
-        {/* Excluded items (-) */}
+        {/* Excluded items */}
         <div className="space-y-1.5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--rose)]">
-            Excluded from scope
+          <p className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-[#ff3b5c]">
+            - EXCLUDED FROM SCOPE
           </p>
           {option.excluded.length === 0 ? (
-            <p className="text-xs italic text-[var(--muted)]">
+            <p className="text-xs italic text-[#475569]">
               None explicitly excluded.
             </p>
           ) : (
@@ -63,12 +60,9 @@ function OptionColumn({ option, onPrefillReply }) {
               {option.excluded.map((item, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-2 rounded-xl border border-[#f0d0cd] bg-[var(--rose-soft)] px-3 py-2 text-xs font-medium text-[#6f2c29]"
+                  className="flex items-start gap-2 border-2 border-[#0b132b] bg-[#fff1f3] px-2.5 py-2 text-xs font-bold text-[#ff3b5c]"
                 >
-                  <Minus
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--rose)]"
-                    aria-hidden="true"
-                  />
+                  <Minus className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -76,13 +70,13 @@ function OptionColumn({ option, onPrefillReply }) {
           )}
         </div>
 
-        {/* Unlocked follow-ups (?) */}
+        {/* Unlocked follow-ups */}
         <div className="space-y-1.5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#a56d13]">
-            Follow-up questions unlocked
+          <p className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-[#925f0d]">
+            ? FOLLOW-UP QUESTIONS UNLOCKED
           </p>
           {option.followups_unlocked.length === 0 ? (
-            <p className="text-xs italic text-[var(--muted)]">
+            <p className="text-xs italic text-[#475569]">
               No new follow-up questions.
             </p>
           ) : (
@@ -90,10 +84,10 @@ function OptionColumn({ option, onPrefillReply }) {
               {option.followups_unlocked.map((q, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-2 rounded-xl border border-[#f2dcae] bg-[var(--amber-soft)] px-3 py-2 text-xs font-medium text-[#7b500b]"
+                  className="flex items-start gap-2 border-2 border-[#0b132b] bg-[#fff8e1] px-2.5 py-2 text-xs font-semibold text-[#925f0d]"
                 >
                   <HelpCircle
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#a56d13]"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0"
                     aria-hidden="true"
                   />
                   <span>{q}</span>
@@ -104,8 +98,8 @@ function OptionColumn({ option, onPrefillReply }) {
         </div>
 
         {option.followups_removed.length > 0 && (
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--cream)] px-3 py-2 text-[11px] text-[var(--muted)]">
-            <span className="font-semibold text-[var(--ink)]">
+          <div className="border-2 border-dashed border-[#0b132b] bg-[#f3f6fc] px-2.5 py-2 text-[11px] text-[#475569]">
+            <span className="font-mono font-black uppercase text-[#0b132b]">
               Skipped automatically:{" "}
             </span>
             {option.followups_removed.join("; ")}
@@ -113,18 +107,18 @@ function OptionColumn({ option, onPrefillReply }) {
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-[var(--line)] pt-3">
-        <span className="text-[11px] font-semibold text-[var(--muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#0b132b] pt-3">
+        <span className="font-mono text-[11px] font-black uppercase text-[#475569]">
           Projected: {option.readiness_after.resolved_count}/
-          {option.readiness_after.total_count} resolved
+          {option.readiness_after.total_count}
         </span>
         <button
           type="button"
           onClick={() => onPrefillReply(option)}
-          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-[var(--forest)] transition hover:bg-[var(--sage)]"
+          className="inline-flex items-center gap-1 border-2 border-[#0b132b] bg-[#2448e8] px-2.5 py-1.5 font-mono text-[10px] font-black uppercase text-white shadow-brutal-sm brutal-press hover:bg-[#1935b8]"
         >
           <ArrowDownLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Use this reply</span>
+          <span>Use as draft reply</span>
         </button>
       </div>
     </div>
@@ -144,16 +138,16 @@ export default function ScopeIQPanel({
 
   return (
     <section
-      aria-label="Scope comparison"
-      className="rounded-[24px] border border-[var(--sage-strong)] bg-[#edf3ff] p-5 sm:p-6 space-y-4 soft-shadow page-enter"
+      aria-label="ScopeIQ what-if decision preview"
+      className="space-y-4 border-4 border-[#0b132b] bg-[#0b132b] p-5 text-white shadow-brutal-brand-lg page-enter"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[var(--forest)]">
+          <div className="inline-flex items-center gap-2 font-mono text-xs font-black uppercase tracking-[0.14em] text-[#2ee59d]">
             <GitCompare className="h-4 w-4" aria-hidden="true" />
-            <span>Compare possible answers</span>
+            <span>ScopeIQ · explore, don’t commit</span>
           </div>
-          <h3 className="text-xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
+          <h3 className="text-lg font-black uppercase tracking-tight text-white">
             {preview.question_text}
           </h3>
         </div>
@@ -161,18 +155,20 @@ export default function ScopeIQPanel({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-white px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--forest)]"
+          className="inline-flex items-center gap-1.5 border-2 border-white bg-[#111b36] px-3 py-1.5 font-mono text-[11px] font-black uppercase text-white hover:bg-[#2ee59d] hover:text-[#0b132b]"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Close comparison</span>
+          <span>Close preview</span>
         </button>
       </div>
 
       {questionOptions && questionOptions.length > 2 && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--line)] bg-white px-3.5 py-2.5 text-xs">
-          <span className="font-semibold text-[var(--muted)]">Compare options:</span>
-          <label className="flex min-w-0 max-w-full items-center gap-1.5">
-            <span className="text-[var(--muted)]">Left:</span>
+        <div className="flex flex-wrap items-center gap-3 border-2 border-[#2ee59d] bg-[#111b36] px-3.5 py-2.5 text-xs">
+          <span className="font-mono font-black uppercase text-[#2ee59d]">
+            Compare:
+          </span>
+          <label className="flex items-center gap-1.5">
+            <span className="font-mono text-[#94a3b8]">Left:</span>
             <select
               value={selectedOptA || preview.option_a.option_id}
               onChange={(e) =>
@@ -182,7 +178,7 @@ export default function ScopeIQPanel({
                   selectedOptB || preview.option_b.option_id
                 )
               }
-              className="min-w-0 rounded-lg border border-[var(--line)] bg-[var(--cream)] px-2.5 py-1 text-xs font-medium"
+              className="border-2 border-[#0b132b] bg-white px-2.5 py-1 text-xs font-bold text-[#0b132b]"
             >
               {questionOptions.map((o) => (
                 <option key={o.id} value={o.id}>
@@ -191,8 +187,8 @@ export default function ScopeIQPanel({
               ))}
             </select>
           </label>
-          <label className="flex min-w-0 max-w-full items-center gap-1.5">
-            <span className="text-[var(--muted)]">Right:</span>
+          <label className="flex items-center gap-1.5">
+            <span className="font-mono text-[#94a3b8]">Right:</span>
             <select
               value={selectedOptB || preview.option_b.option_id}
               onChange={(e) =>
@@ -202,7 +198,7 @@ export default function ScopeIQPanel({
                   e.target.value
                 )
               }
-              className="min-w-0 rounded-lg border border-[var(--line)] bg-[var(--cream)] px-2.5 py-1 text-xs font-medium"
+              className="border-2 border-[#0b132b] bg-white px-2.5 py-1 text-xs font-bold text-[#0b132b]"
             >
               {questionOptions.map((o) => (
                 <option key={o.id} value={o.id}>
@@ -219,11 +215,11 @@ export default function ScopeIQPanel({
         <OptionColumn option={preview.option_b} onPrefillReply={onPrefillReply} />
       </div>
 
-      <div className="flex items-center justify-center gap-2 rounded-xl border border-[var(--sage-strong)] bg-white px-4 py-2.5 text-xs text-[var(--ink)]">
-        <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--forest)]" aria-hidden="true" />
+      <div className="flex items-center justify-center gap-2 border-2 border-[#2ee59d] bg-[#111b36] px-4 py-2.5 font-mono text-[11px] font-bold uppercase text-[#2ee59d]">
+        <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>
-          <strong>Preview only. This option is not added to the saved brief.</strong>{" "}
-          Scope updates only after an actual client answer is recorded above.
+          Preview only. Brief stays unchanged until a real client answer is
+          recorded.
         </span>
       </div>
     </section>
