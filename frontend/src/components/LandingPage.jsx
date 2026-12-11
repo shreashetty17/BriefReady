@@ -136,7 +136,7 @@ export default function LandingPage({
   return (
     <div className="min-h-screen bg-[#f3f6fc] text-[#0b132b] page-enter">
       {/* Fixed Top Navbar */}
-      <header className="sticky top-0 z-40 h-20 border-b-4 border-[#0b132b] bg-white shadow-brutal-sm">
+      <header className="sticky top-0 z-40 h-20 border-b-4 border-[#0b132b] bg-[#f3f6fc] shadow-brutal-sm">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
           <BrandLogo
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -634,7 +634,6 @@ export default function LandingPage({
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-10">
           <div className="md:col-span-2">
             <BrandLogo
-              dark
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             />
             <p className="mt-4 max-w-sm text-xs leading-6 text-[#94a3b8]">

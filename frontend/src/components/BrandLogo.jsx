@@ -1,13 +1,13 @@
 import React from "react";
 import brandMark from "../assets/briefready-mark.png";
 
-export default function BrandLogo({ onClick, compact = false, dark = false }) {
+export default function BrandLogo({ onClick, compact = false }) {
   return (
     <button
       type="button"
       aria-label="BriefReady home"
       onClick={onClick}
-      className="inline-flex shrink-0 items-center gap-2 text-left"
+      className="inline-flex shrink-0 items-center gap-2 border-2 border-[#0b132b] bg-white px-2 py-0.5 text-left shadow-brutal-sm sm:px-3"
     >
       <img
         src={brandMark}
@@ -18,9 +18,9 @@ export default function BrandLogo({ onClick, compact = false, dark = false }) {
       />
       <span
         style={{ fontFamily: '"Barlow Condensed", "Arial Narrow", sans-serif' }}
-        className={`font-extrabold italic leading-none tracking-tight ${compact ? "text-2xl" : "text-3xl sm:text-4xl"} ${dark ? "text-white" : "text-[#0b132b]"}`}
+        className={`font-extrabold italic leading-none tracking-tight ${compact ? "text-2xl" : "text-3xl sm:text-4xl"} text-[#0b132b]`}
       >
-        Brief<span className={dark ? "text-[#8194ff]" : "text-[#2448e8]"}>Ready</span>
+        Brief<span className="text-[#2448e8]">Ready</span>
       </span>
     </button>
   );
