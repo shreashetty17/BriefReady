@@ -115,7 +115,7 @@ export default function App() {
       const idx = prev.findIndex((b) => b.session_id === stamped.session_id);
       if (idx === -1) return [stamped, ...prev];
       const copy = [...prev];
-      copy[idx] = stamped;
+      copy[idx] = { ...stamped, favorite: copy[idx].favorite };
       return copy;
     });
   };
@@ -221,7 +221,34 @@ export default function App() {
     navigate("request");
   };
 
+  const handleToggleFavorite = (sessionId) => {
+    setBriefs((current) => current.map((brief) =>
+      brief.session_id === sessionId ? { ...brief, favorite: !brief.favorite } : brief
+    ));
+  };
+
+  const handleDeleteBrief = async (brief) => {
+    if (busyAction || !window.confirm(`Delete “${brief.project_title || "Untitled brief"}”? This cannot be undone.`)) return;
+    setActionError("");
+    setBusyAction(true);
+    try {
+      await api.clearSession(brief.session_id);
+      setBriefs((current) => current.filter((item) => item.session_id !== brief.session_id));
+      if (session?.session_id === brief.session_id) {
+        setSession(null);
+        setPreview(null);
+        setRequestText("");
+      }
+    } catch {
+      setActionError("Could not delete the brief. Please try again.");
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
   const handleOpenSavedBrief = async (brief) => {
+    if (busyAction) return;
+    setBusyAction(true);
     setActionError("");
     setPreview(null);
     try {
@@ -232,6 +259,8 @@ export default function App() {
       // Fall back to stored session snapshot if backend memory was restarted
       setSession(brief);
       setRequestText(brief.original_request || "");
+    } finally {
+      setBusyAction(false);
     }
     navigate("brief");
   };
@@ -293,6 +322,10 @@ export default function App() {
           briefs={briefs}
           onNewReview={handleStartNewReview}
           onOpenBrief={handleOpenSavedBrief}
+          onToggleFavorite={handleToggleFavorite}
+          onDeleteBrief={handleDeleteBrief}
+          busy={busyAction}
+          actionError={actionError}
         />
       )}
 

@@ -6,6 +6,8 @@ import {
   HelpCircle,
   Plus,
   Search,
+  Star,
+  Trash2,
 } from "lucide-react";
 
 function formatDateLabel() {
@@ -29,8 +31,13 @@ export default function DashboardPage({
   briefs = [],
   onNewReview,
   onOpenBrief,
+  onToggleFavorite,
+  onDeleteBrief,
+  busy,
+  actionError,
 }) {
   const [searchQuery, setSearchQuery] = useState("");
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
 
   const readyCount = briefs.filter((b) => b.readiness?.is_ready).length;
   const openQuestionsCount = briefs.reduce(
@@ -40,13 +47,12 @@ export default function DashboardPage({
 
   const filteredBriefs = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return briefs;
-    return briefs.filter(
-      (b) =>
-        b.project_title?.toLowerCase().includes(q) ||
-        b.original_request?.toLowerCase().includes(q)
+    return briefs.filter((brief) =>
+      (!favoritesOnly || brief.favorite) &&
+      (!q || brief.project_title?.toLowerCase().includes(q) ||
+        brief.original_request?.toLowerCase().includes(q))
     );
-  }, [briefs, searchQuery]);
+  }, [briefs, searchQuery, favoritesOnly]);
 
   return (
     <div className="page-enter mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
@@ -67,6 +73,7 @@ export default function DashboardPage({
         <button
           type="button"
           onClick={onNewReview}
+          disabled={busy}
           className="inline-flex items-center gap-2 self-start border-2 border-[#0b132b] bg-[#2ee59d] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b132b] shadow-brutal brutal-press hover:bg-[#22d38d] sm:self-auto"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -140,6 +147,15 @@ export default function DashboardPage({
             </p>
           </div>
 
+          <button
+            type="button"
+            aria-pressed={favoritesOnly}
+            onClick={() => setFavoritesOnly(!favoritesOnly)}
+            className={`inline-flex items-center gap-2 border-2 border-[#0b132b] px-3 py-2.5 text-sm font-bold ${favoritesOnly ? "bg-[#fff8e1]" : "bg-white"}`}
+          >
+            <Star className={`h-4 w-4 ${favoritesOnly ? "fill-current" : ""}`} aria-hidden="true" />
+            Favorites only
+          </button>
           <div className="relative">
             <Search
               className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#0b132b]"
@@ -156,17 +172,19 @@ export default function DashboardPage({
           </div>
         </div>
 
+        {actionError && <p role="alert" className="mt-4 font-bold text-[#a21732]">{actionError}</p>}
+
         {filteredBriefs.length === 0 ? (
           <div className="mt-6 border-4 border-dashed border-[#0b132b] bg-white p-10 text-center shadow-brutal">
             <h3 className="text-xl font-black uppercase tracking-[-0.02em]">
               {briefs.length === 0
                 ? "Your first clear brief starts with one message."
-                : "No briefs match that search."}
+                : favoritesOnly ? "No favorites match this view." : "No briefs match that search."}
             </h3>
             <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#475569]">
               {briefs.length === 0
                 ? "Paste the request exactly as your client sent it. BriefReady keeps the source visible while surfacing the questions that matter."
-                : "Clear your search filter or start a fresh review."}
+                : favoritesOnly ? "Star a brief to see it here, or turn off Favorites only." : "Clear your search filter or start a fresh review."}
             </p>
             <button
               type="button"
@@ -186,39 +204,62 @@ export default function DashboardPage({
               const openCount =
                 brief.questions?.filter((q) => q.status === "open").length || 0;
               return (
-                <button
-                  key={brief.session_id}
-                  type="button"
-                  onClick={() => onOpenBrief(brief)}
-                  className="flex flex-col justify-between border-4 border-[#0b132b] bg-white p-5 text-left shadow-brutal brutal-press"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="border-2 border-[#0b132b] bg-[#2ee59d] p-2 text-[#0b132b]">
-                        <FileText className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-[11px] font-bold uppercase text-[#475569]">
-                        {formatUpdatedAt(brief.updatedAt)}
-                      </span>
+                <article key={brief.session_id} className="flex min-w-0 flex-col border-4 border-[#0b132b] bg-white shadow-brutal">
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => onOpenBrief(brief)}
+                    className="flex w-full flex-1 flex-col justify-between p-5 text-left hover:bg-[#f3f6fc] disabled:opacity-60"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="border-2 border-[#0b132b] bg-[#2ee59d] p-2 text-[#0b132b]">
+                          <FileText className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-[11px] font-bold uppercase text-[#475569]">
+                          {formatUpdatedAt(brief.updatedAt)}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 text-xl font-black uppercase tracking-[-0.02em] text-[#0b132b]">
+                        {brief.project_title}
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#475569]">
+                        {brief.original_request}
+                      </p>
                     </div>
 
-                    <h3 className="mt-4 text-xl font-black uppercase tracking-[-0.02em] text-[#0b132b]">
-                      {brief.project_title}
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#475569]">
-                      {brief.original_request}
-                    </p>
+                    <div className="mt-5 flex flex-wrap items-center gap-2 border-t-2 border-[#0b132b] pt-4">
+                      <span className="border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-0.5 font-mono text-[11px] font-black uppercase text-[#0b132b]">
+                        {confirmedCount} confirmed
+                      </span>
+                      <span className="border-2 border-[#0b132b] bg-[#fff8e1] px-2.5 py-0.5 font-mono text-[11px] font-black uppercase text-[#925f0d]">
+                        {openCount} open
+                      </span>
+                    </div>
+                  </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#0b132b] px-5 py-3">
+                    <button
+                      type="button"
+                      disabled={busy}
+                      aria-pressed={Boolean(brief.favorite)}
+                      onClick={() => onToggleFavorite(brief.session_id)}
+                      className={`inline-flex items-center gap-2 border-2 border-[#0b132b] px-3 py-2 text-sm font-bold disabled:opacity-60 ${brief.favorite ? "bg-[#fff8e1]" : "bg-white"}`}
+                    >
+                      <Star className={`h-4 w-4 ${brief.favorite ? "fill-current" : ""}`} aria-hidden="true" />
+                      Favorite
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => onDeleteBrief(brief)}
+                      className="inline-flex items-center gap-2 px-2 py-2 text-sm font-bold text-[#a21732] hover:underline disabled:opacity-60"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      Delete
+                    </button>
                   </div>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2 border-t-2 border-[#0b132b] pt-4">
-                    <span className="border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-0.5 font-mono text-[11px] font-black uppercase text-[#0b132b]">
-                      {confirmedCount} confirmed
-                    </span>
-                    <span className="border-2 border-[#0b132b] bg-[#fff8e1] px-2.5 py-0.5 font-mono text-[11px] font-black uppercase text-[#925f0d]">
-                      {openCount} open
-                    </span>
-                  </div>
-                </button>
+                </article>
               );
             })}
           </div>
