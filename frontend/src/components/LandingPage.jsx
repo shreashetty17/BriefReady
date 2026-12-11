@@ -634,7 +634,6 @@ export default function LandingPage({
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-10">
           <div className="md:col-span-2">
             <BrandLogo
-              dark
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             />
             <p className="mt-4 max-w-sm text-xs leading-6 text-[#94a3b8]">
