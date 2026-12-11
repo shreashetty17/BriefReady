@@ -3,11 +3,11 @@ import { FileText, LayoutGrid, LogOut, Menu, MessageSquare, Sparkles } from "luc
 import BrandLogo from "./BrandLogo.jsx";
 
 const NAV_ITEMS = [
-  { id: "dashboard", label: "Overview", icon: LayoutGrid },
-  { id: "request", label: "Client request", icon: Sparkles },
-  { id: "review", label: "Review", icon: FileText, needsReview: true },
-  { id: "clarity", label: "ClarityLoop", icon: MessageSquare, needsReview: true },
-  { id: "brief", label: "Brief", icon: FileText },
+  { id: "dashboard", label: "My briefs", icon: LayoutGrid },
+  { id: "request", label: "1. Add request", icon: Sparkles },
+  { id: "review", label: "2. Check requirements", icon: FileText, needsReview: true },
+  { id: "clarity", label: "3. Answer questions", icon: MessageSquare, needsReview: true },
+  { id: "brief", label: "4. Your brief", icon: FileText },
 ];
 
 export default function SidebarLayout({

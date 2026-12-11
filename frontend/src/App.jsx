@@ -447,11 +447,7 @@ function Workspace({ account }) {
         <ReviewPage
           key={session.session_id}
           session={session}
-          busyAction={busyAction || savingSnapshot}
           actionError={actionError}
-          onSaveToDashboard={saveSnapshot}
-          persistent={Boolean(accountId)}
-          onOpenBrief={() => navigate("brief")}
           onEditRequest={() => navigate("request")}
           onOpenClarity={() => navigate("clarity")}
         />

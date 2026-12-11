@@ -205,10 +205,10 @@ export default function LandingPage({
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--forest)]">
-              A calmer way to scope
+              How it works
             </p>
             <h2 className="mt-2 text-4xl font-semibold tracking-[-0.05em] text-[var(--ink)] sm:text-5xl">
-              Clarity before commitment.
+              From client message to project brief
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
               BriefReady keeps facts, questions, and possibilities separate so you can move
@@ -225,11 +225,10 @@ export default function LandingPage({
                   </span>
                 </div>
                 <h3 className="mt-8 text-xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
-                  EvidenceLock
+                  Check the requirements
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                  Pull out the exact words that support each requirement. No invented
-                  features.
+                  Paste the client’s message and see which details are clear, missing, or need an answer.
                 </p>
               </div>
 
@@ -242,11 +241,10 @@ export default function LandingPage({
                   </span>
                 </div>
                 <h3 className="mt-8 text-xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
-                  ScopeIQ
+                  Answer open questions
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                  Explore two ways to solve an open decision without changing the real
-                  brief.
+                  Add the client’s replies and compare options when you need to see what each choice changes.
                 </p>
               </div>
 
@@ -259,10 +257,10 @@ export default function LandingPage({
                   </span>
                 </div>
                 <h3 className="mt-8 text-xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
-                  ClarityLoop
+                  Edit and share the brief
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                  Bring a client reply back into the brief, with a clear trail and undo.
+                  Check the list of deliverables, edit the draft, and copy it when you’re ready to share.
                 </p>
               </div>
             </div>

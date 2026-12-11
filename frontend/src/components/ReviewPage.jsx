@@ -38,18 +38,13 @@ function HighlightedOriginalText({ text, selectedReq }) {
 
 export default function ReviewPage({
   session,
-  busyAction,
   actionError,
-  onSaveToDashboard,
-  persistent,
-  onOpenBrief,
   onEditRequest,
   onOpenClarity,
 }) {
   const [expandedReqId, setExpandedReqId] = useState(
     session?.requirements?.[0]?.id || null
   );
-  const [savedToast, setSavedToast] = useState(false);
 
   const selectedReq =
     session?.requirements?.find((r) => r.id === expandedReqId) || null;
@@ -60,17 +55,6 @@ export default function ReviewPage({
     session?.requirements?.filter((r) => r.status === "unclear").length || 0;
   const missingCount =
     session?.requirements?.filter((r) => r.status === "missing").length || 0;
-
-  const handleSave = async () => {
-    if (!session || !(await onSaveToDashboard(session))) return;
-    setSavedToast(true);
-    setTimeout(() => setSavedToast(false), 2000);
-  };
-
-  const handleSaveAndOpen = async () => {
-    if (!session || !(await onSaveToDashboard(session))) return;
-    onOpenBrief();
-  };
 
   return (
     <div className="page-enter mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
@@ -87,53 +71,30 @@ export default function ReviewPage({
           </button>
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
-              02 · Review
+              Step 2 of 4
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Client project brief
+              Check the requirements
             </h1>
-            <p className="mt-2 text-base text-[var(--muted)]">{session.project_title}</p>
+            <p className="mt-2 text-base text-[var(--muted)]">See what the client asked for and what you still need to confirm.</p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            disabled={!session || busyAction}
-            onClick={handleSave}
-            title={persistent ? "Save the original request and review to your private account" : undefined}
-            className="rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--forest)] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {savedToast ? "Saved!" : "Save brief"}
-          </button>
-          <button
-            type="button"
-            disabled={busyAction}
-            onClick={handleSaveAndOpen}
-            className="rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-sm font-semibold hover:border-[var(--forest)] disabled:opacity-60"
-          >
-            Save &amp; open
-          </button>
-          <button
-            type="button"
-            onClick={onOpenClarity}
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--forest)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--forest-dark)]"
-          >
-            Continue to ClarityLoop
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onOpenClarity}
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--forest)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--forest-dark)]"
+        >
+          Go to questions
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
       </div>
-
-      {persistent && session && (
-        <p className="mt-4 text-sm text-[var(--muted)]">Saving stores this review and the original client request in your private account.</p>
-      )}
 
       <div className="mt-8 space-y-8">
         <span className={`inline-block rounded-full px-3 py-1 text-sm font-bold ${session.readiness.is_ready
           ? "bg-[var(--sage)] text-[var(--forest-dark)]"
           : "bg-[var(--amber-soft)] text-[#925f0d]"}`}>
-          {session.readiness.is_ready ? "Ready to quote" : "Needs clarity"}
+          {session.readiness.is_ready ? "Key details confirmed" : "Questions remain"}
         </span>
 
         {/* 3 Status Tiles */}
@@ -195,7 +156,7 @@ export default function ReviewPage({
           <section aria-label="Original client message" className="self-start rounded-2xl border border-[#dce8dc] bg-[#f0f7ee] p-5 sm:p-6">
             <h3 className="text-lg font-semibold">Original client message</h3>
             <p className="mb-4 mt-1 text-sm text-[var(--muted)]">
-              Select a requirement to highlight its source.
+              Choose an item to see the words it came from.
             </p>
             <div className="rounded-xl border border-[var(--line)] bg-white p-4 break-words">
               <HighlightedOriginalText text={session.original_request} selectedReq={selectedReq} />
@@ -203,7 +164,7 @@ export default function ReviewPage({
           </section>
           {/* Requirement Review Card */}
           <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-white p-5 card-shadow sm:p-6">
-            <h3 className="text-lg font-semibold">Requirement review</h3>
+            <h3 className="text-lg font-semibold">What the client asked for</h3>
             <div className="space-y-2">
               {session.requirements.map((req) => (
                 <RequirementRow

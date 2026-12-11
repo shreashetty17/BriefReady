@@ -8,10 +8,10 @@ Submitted by **Neural Ninjas** (Shrea Shetty, Yugandhara Pawar, Shubham Surve, G
 
 [Open the public demo](https://briefready-jb7v.onrender.com/demo). It starts with a sample bakery request. No account is needed. [Download the Round 2 project PDF](BriefReady-Round-2.pdf).
 
-1. On **01 · EvidenceLock**, tick the privacy acknowledgment and select **Review request** to open **02 · Review**.
-2. Review the evidence and select **Continue to ClarityLoop**.
-3. On **03 · ClarityLoop**, compare the ScopeIQ options without changing the brief. Choose a priority question, use the example reply or enter your own, and select **Apply clarification**.
-4. Select **Save & open brief** to edit the brief and checklist. Use **Copy draft** to take the brief with you, or **Undo** to reverse the last clarification.
+1. Add the client’s request, tick the privacy acknowledgment, and select **Review request**.
+2. Check the requirements and select **Go to questions**.
+3. Choose a question, enter a client reply, and select **Add reply**. **Compare options** is optional.
+4. Select **Save and open brief** to edit the brief and checklist. Use **Copy draft** to take the brief with you, or **Undo** to reverse the last clarification.
 
 The live demo uses the Python rule engine and bundled decision rules. It retains draft work temporarily. Supabase is connected for account-based storage, and public confirmation email still requires a sender. The free Render service may take a moment to start after inactivity.
 

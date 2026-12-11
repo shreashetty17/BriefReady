@@ -40,10 +40,10 @@ export default function RequestPage({
         All briefs
       </button>
       <header className="mb-8 mt-7">
-        <p className="text-sm font-bold tracking-wide text-[var(--forest)]">01 · EvidenceLock</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Paste the client request</h1>
+        <p className="text-sm font-bold tracking-wide text-[var(--forest)]">Step 1 of 4</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Add the client’s request</h1>
         <p className="mt-3 max-w-xl text-base leading-7 text-[var(--muted)]">
-          Paste the message as you received it, or choose a sample to try a review.
+          Paste the client’s message. BriefReady will find what’s clear and what still needs an answer.
         </p>
       </header>
       <form
@@ -96,12 +96,12 @@ export default function RequestPage({
             <span>
               <span className="inline-flex items-center gap-1 font-semibold text-[var(--ink)]">
                 <ShieldAlert className="h-3.5 w-3.5 text-[var(--forest)]" aria-hidden="true" />
-                Privacy &amp; AI notice:
+                Before you continue:
               </span>{" "}
-              Ephemeral in-memory review with no permanent database logs.
+              This review is temporary unless you save it to an account.
               {healthInfo?.gemini_configured
-                ? " Uses server-side Gemini API for structured extraction."
-                : " Running with the local Python rule engine."}
+                ? " The message is sent to Gemini for analysis. Avoid including confidential details."
+                : ""}
             </span>
           </label>
         </div>
@@ -124,7 +124,7 @@ export default function RequestPage({
             disabled={loadingAnalyze || !requestText.trim() || !privacyAck}
             className="rounded-xl bg-[var(--forest)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--forest-dark)] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loadingAnalyze ? "Reviewing request…" : "Review request"}
+            {loadingAnalyze ? "Checking the request…" : "Review request"}
           </button>
         </div>
       </form>
