@@ -285,13 +285,10 @@ export default function BriefPage({
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="border-2 border-[#0b132b] bg-[#f3f6fc] p-4">
                 <p className="font-mono text-[10px] font-black uppercase text-[#475569]">
-                  Quote readiness
+                  Readiness
                 </p>
                 <p className="mt-1 text-3xl font-black">
                   {session.readiness.percentage}%
-                </p>
-                <p className="mt-1 text-xs font-bold uppercase text-[#475569]">
-                  {session.readiness.is_ready ? "Ready to quote" : `Not ready to quote · ${openCount} decisions open`}
                 </p>
               </div>
               <div className="border-2 border-[#0b132b] bg-[#2ee59d] p-4">
