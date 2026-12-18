@@ -11,7 +11,7 @@ Submitted by **Neural Ninjas** (Shrea Shetty, Yugandhara Pawar, Shubham Surve, G
 3. **ClarityLoop**: Records actual client answers, updates affected checklist items with `client_clarification` provenance, skips irrelevant follow-up questions, adds checkable acceptance criteria, and supports full undo via stored review snapshots.
 4. **Project profiles**: Website, mobile app, and data dashboard briefs get profile-specific questions and ScopeIQ comparisons. Other requests use the general brief profile.
 5. **Client approval and revisions**: Copy a client-ready draft, record its approval or requested changes, and start a revision. Approved checklist versions stay frozen while later revisions are edited.
-6. **Guest workspace**: Visitors can continue without creating an account. Each browser session gets an isolated, temporary workspace for trying the full review flow.
+6. **Guest workspace**: Visitors can continue without creating an account. Each browser session gets an isolated, temporary workspace for trying the full review flow; the interface explains its temporary storage and recommends synthetic examples.
 
 ## Technology Stack
 
