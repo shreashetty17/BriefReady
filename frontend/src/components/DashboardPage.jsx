@@ -72,15 +72,28 @@ export default function DashboardPage({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onNewReview}
-          disabled={busy}
-          className="inline-flex items-center gap-2 self-start border-2 border-[#0b132b] bg-[#2ee59d] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b132b] shadow-brutal brutal-press hover:bg-[#22d38d] sm:self-auto"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>New review</span>
-        </button>
+        <div className="flex flex-wrap gap-3 self-start sm:self-auto">
+          {!favoritesOnly && briefs.length === 0 && (
+            <button
+              type="button"
+              onClick={() => onNewReview(SAMPLE_REQUEST)}
+              disabled={busy}
+              className="inline-flex items-center gap-2 border-2 border-[#0b132b] bg-[#2448e8] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.1em] text-white shadow-brutal brutal-press hover:bg-[#1d3ccc] disabled:opacity-50"
+            >
+              <span>Try a sample request</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onNewReview}
+            disabled={busy}
+            className="inline-flex items-center gap-2 self-start border-2 border-[#0b132b] bg-[#2ee59d] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b132b] shadow-brutal brutal-press hover:bg-[#22d38d] sm:self-auto"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>New review</span>
+          </button>
+        </div>
       </div>
 
       {!favoritesOnly && (
@@ -190,16 +203,6 @@ export default function DashboardPage({
               <span>Create a review</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
-            {!favoritesOnly && briefs.length === 0 && (
-              <button
-                type="button"
-                onClick={() => onNewReview(SAMPLE_REQUEST)}
-                className="mt-3 inline-flex items-center gap-2 border-2 border-[#0b132b] bg-[#2448e8] px-5 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] text-white shadow-brutal-sm brutal-press hover:bg-[#1d3ccc]"
-              >
-                <span>Try a sample request</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
           </div>
         ) : (
           <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
