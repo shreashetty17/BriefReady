@@ -75,6 +75,11 @@ export const api = {
         checklist,
       }),
     }),
+  updateApproval: (sessionId, action, feedback = "") =>
+    request("/api/brief/approval", {
+      method: "POST",
+      body: JSON.stringify({ session_id: sessionId, action, feedback }),
+    }),
   clearSession: (sessionId) =>
     request(`/api/sessions/${sessionId}`, { method: "DELETE" }),
 };

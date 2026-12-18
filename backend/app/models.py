@@ -80,7 +80,7 @@ class ChangeLogEntry(BaseModel):
 class ReviewSession(BaseModel):
     session_id: str
     project_title: str
-    project_type: Literal["website", "general"]
+    project_type: Literal["website", "general", "mobile_app", "data_dashboard"]
     original_request: str
     ai_provider_used: str
     privacy_acknowledged: bool = True
@@ -94,6 +94,10 @@ class ReviewSession(BaseModel):
     can_undo: bool = False
     undo_count: int = 0
     history_log: list[ChangeLogEntry] = Field(default_factory=list)
+    approval_status: Literal["draft", "shared", "approved", "revision_requested"] = "draft"
+    approved_version: dict | None = None
+    revision_number: int = 0
+    revision_history: list[dict[str, str]] = Field(default_factory=list)
 
 
 class AnalyzeRequest(BaseModel):
@@ -143,3 +147,9 @@ class BriefUpdateRequest(BaseModel):
     session_id: str
     project_title: str | None = Field(default=None, max_length=200)
     checklist: list[ChecklistItem] | None = None
+
+
+class BriefApprovalRequest(BaseModel):
+    session_id: str
+    action: Literal["share", "approve", "request_revision", "start_revision"]
+    feedback: str = Field(default="", max_length=1500)

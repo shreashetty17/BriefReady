@@ -9,4 +9,5 @@ dist/
 .env.*
 !.env.example
 .venv/
+.codex_deps/
 .pytest_cache/

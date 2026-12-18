@@ -14,6 +14,7 @@ from .ai_service import AIServiceError, extract_requirements
 from .models import (
     AnalyzeRequest,
     BriefUpdateRequest,
+    BriefApprovalRequest,
     ChangeLogEntry,
     ReviewSession,
     ScopePreviewRequest,
@@ -57,11 +58,14 @@ app.add_middleware(
 
 @app.get("/api/health")
 def health_check() -> dict[str, object]:
+    demo_email = os.getenv("DEMO_EMAIL", "").strip()
+    demo_password = os.getenv("DEMO_PASSWORD", "")
     return {
         "status": "ok",
         "gemini_configured": bool(os.getenv("GEMINI_API_KEY", "").strip()),
         "storage_mode": "private_account" if supabase_config() else "ephemeral_in_memory",
         "auth": supabase_config(),
+        "demo_credentials": {"email": demo_email, "password": demo_password} if demo_email and demo_password else None,
     }
 
 
@@ -175,6 +179,12 @@ def update_brief(payload: BriefUpdateRequest, store: Store) -> ReviewSession:
     if not session:
         raise HTTPException(status_code=404, detail="Session not found.")
 
+    if session.approval_status != "draft" and (
+        (payload.project_title is not None and payload.project_title != session.project_title)
+        or (payload.checklist is not None and [x.model_dump() for x in payload.checklist] != [x.model_dump() for x in session.checklist])
+    ):
+        raise HTTPException(409, "This version is approved. Start a revision before changing it.")
+
     if payload.project_title is not None:
         cleaned_title = payload.project_title.strip()
         if cleaned_title:
@@ -189,4 +199,51 @@ def update_brief(payload: BriefUpdateRequest, store: Store) -> ReviewSession:
             summary="Updated editable brief checklist or title.",
         )
     )
+    return store.commit_with_undo(payload.session_id, session)
+
+
+@app.post("/api/brief/approval", response_model=ReviewSession)
+def update_approval(payload: BriefApprovalRequest, store: Store) -> ReviewSession:
+    session = store.get(payload.session_id)
+    if not session:
+        raise HTTPException(404, "Brief not found.")
+    now = _now_iso()
+    if payload.action == "share":
+        if session.approval_status == "approved":
+            raise HTTPException(409, "Start a revision before sharing a new draft.")
+        session.approval_status = "shared"
+        summary = f"Draft shared for client approval (revision {session.revision_number + 1})."
+        session.revision_history.append({"timestamp": now, "revision": str(session.revision_number + 1), "event": "shared", "feedback": ""})
+    elif payload.action == "approve":
+        if session.approval_status != "shared":
+            raise HTTPException(409, "Share the draft before recording client approval.")
+        session.approved_version = {
+            "project_title": session.project_title,
+            "project_type": session.project_type,
+            "original_request": session.original_request,
+            "requirements": [item.model_dump(mode="json") for item in session.requirements],
+            "checklist": [item.model_dump(mode="json") for item in session.checklist],
+            "exclusions": [item.model_dump(mode="json") for item in session.exclusions],
+            "questions": [item.model_dump(mode="json") for item in session.questions],
+            "approved_at": now,
+            "revision_number": session.revision_number + 1,
+            "client_note": payload.feedback.strip(),
+        }
+        session.revision_number += 1
+        session.approval_status = "approved"
+        summary = f"Client approved revision {session.revision_number}."
+        session.revision_history.append({"timestamp": now, "revision": str(session.revision_number), "event": "approved", "feedback": payload.feedback.strip()})
+    elif payload.action == "request_revision":
+        if session.approval_status not in ("shared", "approved"):
+            raise HTTPException(409, "Share a draft before recording a client change request.")
+        session.approval_status = "revision_requested"
+        summary = "Client requested changes."
+        session.revision_history.append({"timestamp": now, "revision": str(session.revision_number + 1), "event": "change_request", "feedback": payload.feedback.strip()})
+    else:
+        if session.approval_status not in ("approved", "revision_requested"):
+            raise HTTPException(409, "Record client approval or a change request before starting a revision.")
+        session.approval_status = "draft"
+        session.revision_history.append({"timestamp": now, "revision": str(session.revision_number + 1), "event": "revision_started", "feedback": payload.feedback.strip()})
+        summary = f"Started revision {session.revision_number + 1}; the approved version is preserved."
+    session.history_log.append(ChangeLogEntry(timestamp=now, action=f"approval_{payload.action}", summary=summary))
     return store.commit_with_undo(payload.session_id, session)

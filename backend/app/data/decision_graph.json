@@ -1,6 +1,11 @@
 {
   "version": "1.0",
-  "project_types": ["website", "general"],
+  "project_types": [
+    "website",
+    "general",
+    "mobile_app",
+    "data_dashboard"
+  ],
   "fields": [
     {
       "key": "project_goal",
@@ -75,6 +80,50 @@
       "criticality": 85,
       "default_question": "What should we check before handover (e.g., a test order reaches the owner)?",
       "required_for_ready": true
+    },
+    {
+      "key": "mobile_platform",
+      "label": "Supported Platforms",
+      "category": "platform",
+      "criticality": 90,
+      "default_question": "Which platforms should the mobile app support at launch?",
+      "required_for_ready": true,
+      "applies_to": [
+        "mobile_app"
+      ]
+    },
+    {
+      "key": "mobile_data",
+      "label": "Offline & Data Sync",
+      "category": "data",
+      "criticality": 78,
+      "default_question": "Should the app work offline, and when should it sync?",
+      "required_for_ready": false,
+      "applies_to": [
+        "mobile_app"
+      ]
+    },
+    {
+      "key": "dashboard_data",
+      "label": "Data Sources",
+      "category": "data",
+      "criticality": 90,
+      "default_question": "Which data sources should the dashboard connect to?",
+      "required_for_ready": true,
+      "applies_to": [
+        "data_dashboard"
+      ]
+    },
+    {
+      "key": "dashboard_refresh",
+      "label": "Refresh Schedule",
+      "category": "performance",
+      "criticality": 75,
+      "default_question": "How often should dashboard data refresh?",
+      "required_for_ready": false,
+      "applies_to": [
+        "data_dashboard"
+      ]
     }
   ],
   "decisions": {
@@ -83,13 +132,25 @@
       "field_key": "ordering",
       "question": "How should customers place orders?",
       "criticality": 100,
-      "unlocks": ["payment", "order_handling", "payment_gateway", "refund_rules"],
+      "unlocks": [
+        "payment",
+        "order_handling",
+        "payment_gateway",
+        "refund_rules"
+      ],
       "options": [
         {
           "id": "order_form",
           "label": "A. Order form, no online payment",
           "short_summary": "Order submission form; customers pay on pickup/delivery or offline.",
-          "keywords": ["form", "no online payment", "no payment", "just a form", "inquiry form", "without payment"],
+          "keywords": [
+            "form",
+            "no online payment",
+            "no payment",
+            "just a form",
+            "inquiry form",
+            "without payment"
+          ],
           "adds": [
             {
               "id": "deliv_order_form",
@@ -118,14 +179,28 @@
             "ordering": "Order submission form",
             "payment": "No online payments (order form only)"
           },
-          "activates_questions": ["order_handling"],
-          "deactivates_questions": ["payment_gateway", "refund_rules"]
+          "activates_questions": [
+            "order_handling"
+          ],
+          "deactivates_questions": [
+            "payment_gateway",
+            "refund_rules"
+          ]
         },
         {
           "id": "online_checkout",
           "label": "B. Checkout with online payment",
           "short_summary": "Full shopping cart and online payment gateway integration.",
-          "keywords": ["checkout", "pay online", "online payment", "stripe", "razorpay", "upi", "card", "cart"],
+          "keywords": [
+            "checkout",
+            "pay online",
+            "online payment",
+            "stripe",
+            "razorpay",
+            "upi",
+            "card",
+            "cart"
+          ],
           "adds": [
             {
               "id": "deliv_cart_checkout",
@@ -149,14 +224,22 @@
             "ordering": "Full online checkout",
             "payment": "Online payment required at checkout"
           },
-          "activates_questions": ["payment_gateway", "refund_rules", "order_handling"],
+          "activates_questions": [
+            "payment_gateway",
+            "refund_rules",
+            "order_handling"
+          ],
           "deactivates_questions": []
         },
         {
           "id": "whatsapp_order",
           "label": "C. WhatsApp pre-filled order button",
           "short_summary": "Customers pick items and send a pre-filled WhatsApp message.",
-          "keywords": ["whatsapp", "chat button", "message order"],
+          "keywords": [
+            "whatsapp",
+            "chat button",
+            "message order"
+          ],
           "adds": [
             {
               "id": "deliv_whatsapp_btn",
@@ -180,8 +263,13 @@
             "ordering": "WhatsApp order button",
             "payment": "Handled directly in WhatsApp / on delivery"
           },
-          "activates_questions": ["order_handling"],
-          "deactivates_questions": ["payment_gateway", "refund_rules"]
+          "activates_questions": [
+            "order_handling"
+          ],
+          "deactivates_questions": [
+            "payment_gateway",
+            "refund_rules"
+          ]
         }
       ]
     },
@@ -190,13 +278,25 @@
       "field_key": "payment",
       "question": "Should customers pay online or only submit orders?",
       "criticality": 95,
-      "unlocks": ["payment_gateway", "refund_rules", "order_handling"],
+      "unlocks": [
+        "payment_gateway",
+        "refund_rules",
+        "order_handling"
+      ],
       "options": [
         {
           "id": "no_online_payment",
           "label": "A. Order form, no online payment",
           "short_summary": "No online payments. Customers submit order details only.",
-          "keywords": ["no online payment", "no payment", "just a form", "cash", "pay on delivery", "pay later", "offline"],
+          "keywords": [
+            "no online payment",
+            "no payment",
+            "just a form",
+            "cash",
+            "pay on delivery",
+            "pay later",
+            "offline"
+          ],
           "adds": [
             {
               "id": "deliv_order_form",
@@ -220,14 +320,28 @@
             "payment": "No online payments; order submission form only",
             "ordering": "Online order form"
           },
-          "activates_questions": ["order_handling"],
-          "deactivates_questions": ["payment_gateway", "refund_rules"]
+          "activates_questions": [
+            "order_handling"
+          ],
+          "deactivates_questions": [
+            "payment_gateway",
+            "refund_rules"
+          ]
         },
         {
           "id": "online_payment_enabled",
           "label": "B. Checkout with online payment",
           "short_summary": "Customers pay online during checkout.",
-          "keywords": ["pay online", "online payment", "gateway", "checkout", "card", "upi", "stripe", "razorpay"],
+          "keywords": [
+            "pay online",
+            "online payment",
+            "gateway",
+            "checkout",
+            "card",
+            "upi",
+            "stripe",
+            "razorpay"
+          ],
           "adds": [
             {
               "id": "deliv_cart_checkout",
@@ -245,7 +359,11 @@
             "payment": "Online payment at checkout",
             "ordering": "Checkout with payment"
           },
-          "activates_questions": ["payment_gateway", "refund_rules", "order_handling"],
+          "activates_questions": [
+            "payment_gateway",
+            "refund_rules",
+            "order_handling"
+          ],
           "deactivates_questions": []
         }
       ]
@@ -255,13 +373,21 @@
       "field_key": "pages",
       "question": "How many pages does the website need?",
       "criticality": 70,
-      "unlocks": ["navigation_scope", "content"],
+      "unlocks": [
+        "navigation_scope",
+        "content"
+      ],
       "options": [
         {
           "id": "single_page",
           "label": "A. Single landing page",
           "short_summary": "One scrollable page with sections for menu/services, order, and contact.",
-          "keywords": ["1 page", "one page", "single page", "landing page"],
+          "keywords": [
+            "1 page",
+            "one page",
+            "single page",
+            "landing page"
+          ],
           "adds": [
             {
               "id": "deliv_single_page",
@@ -286,7 +412,13 @@
           "id": "multi_page",
           "label": "B. Multi-page site (4-5 pages)",
           "short_summary": "Dedicated pages for Home, Catalog/Menu, Ordering, About, and Contact.",
-          "keywords": ["4 pages", "5 pages", "multi-page", "multiple pages", "separate pages"],
+          "keywords": [
+            "4 pages",
+            "5 pages",
+            "multi-page",
+            "multiple pages",
+            "separate pages"
+          ],
           "adds": [
             {
               "id": "deliv_multi_page",
@@ -298,7 +430,9 @@
           "resolves": {
             "pages": "4-5 dedicated pages"
           },
-          "activates_questions": ["content"],
+          "activates_questions": [
+            "content"
+          ],
           "deactivates_questions": []
         }
       ]
@@ -308,13 +442,21 @@
       "field_key": "content",
       "question": "Who will provide the menu/copy and photos?",
       "criticality": 75,
-      "unlocks": ["content_deadline"],
+      "unlocks": [
+        "content_deadline"
+      ],
       "options": [
         {
           "id": "client_provides",
           "label": "A. Client provides all text and photos",
           "short_summary": "Client supplies final copy, pricing, and images before build.",
-          "keywords": ["i will provide", "client will provide", "we have photos", "we will send", "owner provides"],
+          "keywords": [
+            "i will provide",
+            "client will provide",
+            "we have photos",
+            "we will send",
+            "owner provides"
+          ],
           "adds": [
             {
               "id": "deliv_client_assets",
@@ -332,14 +474,22 @@
           "resolves": {
             "content": "Client provides all text and photos"
           },
-          "activates_questions": ["content_deadline"],
+          "activates_questions": [
+            "content_deadline"
+          ],
           "deactivates_questions": []
         },
         {
           "id": "freelancer_placeholders",
           "label": "B. Freelancer drafts copy & placeholders",
           "short_summary": "Freelancer writes starter copy and uses licensed stock imagery.",
-          "keywords": ["you write", "placeholder", "stock", "freelancer", "draft for us"],
+          "keywords": [
+            "you write",
+            "placeholder",
+            "stock",
+            "freelancer",
+            "draft for us"
+          ],
           "adds": [
             {
               "id": "deliv_starter_copy",
@@ -352,7 +502,9 @@
             "content": "Freelancer drafts copy and placeholder imagery"
           },
           "activates_questions": [],
-          "deactivates_questions": ["content_deadline"]
+          "deactivates_questions": [
+            "content_deadline"
+          ]
         }
       ]
     },
@@ -367,7 +519,13 @@
           "id": "test_order_owner",
           "label": "A. A test order reaches the owner",
           "short_summary": "Before handover, check that a test order reaches the owner and the site looks good on a phone.",
-          "keywords": ["test order", "reaches the owner", "email arrives", "mobile", "smoke test"],
+          "keywords": [
+            "test order",
+            "reaches the owner",
+            "email arrives",
+            "mobile",
+            "smoke test"
+          ],
           "adds": [
             {
               "id": "deliv_test_order",
@@ -386,7 +544,13 @@
           "id": "full_uat",
           "label": "B. Full UAT checklist & client signoff",
           "short_summary": "Formal staging review across desktop/mobile browsers with written signoff.",
-          "keywords": ["uat", "signoff", "staging", "all browsers", "checklist"],
+          "keywords": [
+            "uat",
+            "signoff",
+            "staging",
+            "all browsers",
+            "checklist"
+          ],
           "adds": [
             {
               "id": "deliv_uat_signoff",
@@ -414,7 +578,14 @@
           "id": "standard_timeline",
           "label": "A. Standard 2-3 week delivery",
           "short_summary": "Full review cycle, staging preview, and refinements over 2-3 weeks.",
-          "keywords": ["2 weeks", "3 weeks", "two weeks", "three weeks", "end of month", "flexible"],
+          "keywords": [
+            "2 weeks",
+            "3 weeks",
+            "two weeks",
+            "three weeks",
+            "end of month",
+            "flexible"
+          ],
           "adds": [
             {
               "id": "deliv_staging_cycle",
@@ -433,7 +604,15 @@
           "id": "rush_timeline",
           "label": "B. Rush 5-7 day launch",
           "short_summary": "Fast turnaround focused on essential launch pages only.",
-          "keywords": ["this week", "5 days", "7 days", "next week", "urgent", "friday", "monday"],
+          "keywords": [
+            "this week",
+            "5 days",
+            "7 days",
+            "next week",
+            "urgent",
+            "friday",
+            "monday"
+          ],
           "adds": [
             {
               "id": "deliv_mvp_launch",
@@ -467,7 +646,13 @@
           "id": "clean_template",
           "label": "A. Clean modern preset with brand colors",
           "short_summary": "Use a clean responsive layout styled with logo and brand palette.",
-          "keywords": ["clean", "minimal", "simple", "template", "brand colors"],
+          "keywords": [
+            "clean",
+            "minimal",
+            "simple",
+            "template",
+            "brand colors"
+          ],
           "adds": [
             {
               "id": "deliv_brand_styling",
@@ -486,7 +671,13 @@
           "id": "custom_visual",
           "label": "B. Custom bespoke layout from references",
           "short_summary": "Create custom UI mockups from 2-3 client reference sites.",
-          "keywords": ["custom", "bespoke", "figma", "reference", "unique"],
+          "keywords": [
+            "custom",
+            "bespoke",
+            "figma",
+            "reference",
+            "unique"
+          ],
           "adds": [
             {
               "id": "deliv_custom_mockup",
@@ -532,6 +723,118 @@
       "question": "By what date will you share the final menu/text and photos?",
       "criticality": 64,
       "unlocks_count": 0
+    }
+  },
+  "profile_decisions": {
+    "mobile_app": {
+      "mobile_platform": {
+        "id": "mobile_platform",
+        "field_key": "mobile_platform",
+        "question": "Which mobile platforms are in scope?",
+        "criticality": 90,
+        "unlocks": [],
+        "options": [
+          {
+            "id": "ios_only",
+            "label": "A. iOS only",
+            "short_summary": "Build and release for iPhone and iPad.",
+            "keywords": [],
+            "adds": [
+              {
+                "id": "mobile_ios",
+                "text": "Build and release the app for iOS",
+                "category": "platform"
+              }
+            ],
+            "excludes": [
+              {
+                "id": "mobile_android_excluded",
+                "text": "Android app release",
+                "category": "platform"
+              }
+            ],
+            "resolves": {
+              "mobile_platform": "iOS only"
+            },
+            "activates_questions": [],
+            "deactivates_questions": []
+          },
+          {
+            "id": "ios_android",
+            "label": "B. iOS and Android",
+            "short_summary": "Plan, build and test releases for both platforms.",
+            "keywords": [],
+            "adds": [
+              {
+                "id": "mobile_both",
+                "text": "Build and release the app for iOS and Android",
+                "category": "platform"
+              }
+            ],
+            "excludes": [],
+            "resolves": {
+              "mobile_platform": "iOS and Android"
+            },
+            "activates_questions": [],
+            "deactivates_questions": []
+          }
+        ]
+      }
+    },
+    "data_dashboard": {
+      "dashboard_data": {
+        "id": "dashboard_data",
+        "field_key": "dashboard_data",
+        "question": "Which data sources should the dashboard connect to?",
+        "criticality": 90,
+        "unlocks": [],
+        "options": [
+          {
+            "id": "one_source",
+            "label": "A. One source",
+            "short_summary": "Connect one agreed source for the first release.",
+            "keywords": [],
+            "adds": [
+              {
+                "id": "dashboard_single",
+                "text": "Connect one agreed data source",
+                "category": "data"
+              }
+            ],
+            "excludes": [
+              {
+                "id": "dashboard_multi_excluded",
+                "text": "Multiple data source integrations",
+                "category": "data"
+              }
+            ],
+            "resolves": {
+              "dashboard_data": "One source"
+            },
+            "activates_questions": [],
+            "deactivates_questions": []
+          },
+          {
+            "id": "multiple_sources",
+            "label": "B. Multiple sources",
+            "short_summary": "Connect and reconcile multiple agreed sources.",
+            "keywords": [],
+            "adds": [
+              {
+                "id": "dashboard_multi",
+                "text": "Connect and reconcile multiple data sources",
+                "category": "data"
+              }
+            ],
+            "excludes": [],
+            "resolves": {
+              "dashboard_data": "Multiple sources"
+            },
+            "activates_questions": [],
+            "deactivates_questions": []
+          }
+        ]
+      }
     }
   }
 }

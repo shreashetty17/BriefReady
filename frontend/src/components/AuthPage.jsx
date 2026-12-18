@@ -7,6 +7,7 @@ export default function AuthPage({
   onBackHome,
   auth,
   authError,
+  demoCredentials,
 }) {
   const [mode, setMode] = useState(initialMode); // "signin" | "signup"
   const [name, setName] = useState("");
@@ -85,6 +86,21 @@ export default function AuthPage({
             ? "Create a private workspace for every brief you scope."
             : "Log in to continue where you left off."}
         </p>
+
+        {demoCredentials?.email && demoCredentials?.password && (
+          <section className="mt-5 border-2 border-[#0b132b] bg-[#f3f6fc] p-3" aria-label="Judge demo account">
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.1em]">Judge demo account</p>
+            <p className="mt-2 text-xs"><strong>Email:</strong> <code>{demoCredentials.email}</code></p>
+            <p className="mt-1 text-xs"><strong>Password:</strong> <code>{demoCredentials.password}</code></p>
+            <button
+              type="button"
+              onClick={() => { setMode("signin"); setEmail(demoCredentials.email); setPassword(demoCredentials.password); setError(""); }}
+              className="mt-3 border-2 border-[#0b132b] bg-[#2ee59d] px-3 py-2 font-mono text-[10px] font-black uppercase"
+            >
+              Use demo account
+            </button>
+          </section>
+        )}
 
         {/* Mode Switcher */}
         <div className="mt-6 grid grid-cols-2 border-2 border-[#0b132b] bg-[#f3f6fc] p-1">

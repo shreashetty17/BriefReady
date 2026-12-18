@@ -260,3 +260,51 @@ def test_7_preview_cancel_and_apply_client_reply_with_undo() -> None:
     assert undo_resp.status_code == 200
     reverted = undo_resp.json()
     assert not any(c["is_acceptance_criterion"] for c in reverted["checklist"])
+
+
+def test_round_3_labelled_evidence_benchmark_has_30_cases() -> None:
+    from evaluation.evaluate_evidence import evaluate
+
+    metrics = evaluate()
+    assert metrics["sample_count"] >= 30
+    assert metrics["unsupported_confirmations"] == 0
+    assert metrics["source_quote_accuracy"] == 1.0
+    assert metrics["missed_critical_details"] == []
+    assert metrics["project_type_accuracy"] == 1.0
+
+
+@pytest.mark.parametrize(
+    ("request_text", "expected_type", "expected_field"),
+    [
+        ("Build a mobile app for dog walking.", "mobile_app", "mobile_platform"),
+        ("Create a sales analytics dashboard.", "data_dashboard", "dashboard_data"),
+    ],
+)
+def test_round_3_profiles_add_relevant_decision_questions(request_text, expected_type, expected_field):
+    response = client.post("/api/analyze", json={"request_text": request_text, "privacy_acknowledged": True})
+    assert response.status_code == 200
+    session = response.json()
+    assert session["project_type"] == expected_type
+    assert any(item["field_key"] == expected_field and item["status"] == "missing" for item in session["requirements"])
+    assert any(question["field_key"] == expected_field and question["has_preview"] for question in session["questions"])
+
+
+def test_round_3_approval_freezes_and_preserves_approved_version():
+    created = client.post("/api/analyze", json={"request_text": "Build a bakery website.", "privacy_acknowledged": True}).json()
+    session_id = created["session_id"]
+    shared = client.post("/api/brief/approval", json={"session_id": session_id, "action": "share"})
+    assert shared.status_code == 200 and shared.json()["approval_status"] == "shared"
+    approved = client.post("/api/brief/approval", json={"session_id": session_id, "action": "approve"})
+    assert approved.status_code == 200
+    approved_json = approved.json()
+    assert approved_json["approval_status"] == "approved"
+    frozen = approved_json["approved_version"]["checklist"]
+    edit = client.patch("/api/brief", json={"session_id": session_id, "project_title": "Changed title"})
+    assert edit.status_code == 409
+    revision = client.post("/api/brief/approval", json={"session_id": session_id, "action": "start_revision"})
+    assert revision.status_code == 200
+    edited_items = revision.json()["checklist"] + [{"id": "new", "text": "Add agreed contact form", "checked": False, "category": "deliverable", "source": "user_edit", "is_acceptance_criterion": False}]
+    edit = client.patch("/api/brief", json={"session_id": session_id, "project_title": "Revision 2", "checklist": edited_items})
+    assert edit.status_code == 200
+    assert edit.json()["approved_version"]["checklist"] == frozen
+    assert edit.json()["revision_number"] == 1
