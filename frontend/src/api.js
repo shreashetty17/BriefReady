@@ -1,12 +1,18 @@
 import { API_BASE, getAuthClient } from "./supabase.js";
 
 async function request(path, options = {}) {
-  const token = path === "/api/health" ? null :
+  const guestToken = window.sessionStorage.getItem("briefready_guest_token");
+  const token = path === "/api/health" || guestToken ? null :
     (await (await getAuthClient()).auth.getSession()).data.session?.access_token;
   const res = await fetch(`${API_BASE}${path}`, {
     cache: "no-store",
     ...options,
-    headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }), ...options.headers },
+    headers: {
+      "Content-Type": "application/json",
+      ...(token && { Authorization: `Bearer ${token}` }),
+      ...(guestToken && { "X-Demo-Token": guestToken }),
+      ...options.headers,
+    },
   });
 
   let payload = null;

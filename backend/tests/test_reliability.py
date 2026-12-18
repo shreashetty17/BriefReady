@@ -308,3 +308,26 @@ def test_round_3_approval_freezes_and_preserves_approved_version():
     assert edit.status_code == 200
     assert edit.json()["approved_version"]["checklist"] == frozen
     assert edit.json()["revision_number"] == 1
+
+
+def test_guest_workspace_is_session_isolated_and_supports_saved_briefs():
+    guest_a = {"X-Demo-Token": "a" * 64}
+    guest_b = {"X-Demo-Token": "b" * 64}
+    created = client.post(
+        "/api/analyze",
+        headers=guest_a,
+        json={"request_text": "Build a bakery website with three pages.", "privacy_acknowledged": True},
+    )
+    assert created.status_code == 200
+    session_id = created.json()["session_id"]
+    assert len(client.get("/api/sessions", headers=guest_a).json()) == 1
+    assert client.get("/api/sessions", headers=guest_b).json() == []
+    assert client.get(f"/api/sessions/{session_id}", headers=guest_b).status_code == 404
+    favorite = client.patch(f"/api/sessions/{session_id}/favorite", headers=guest_a, json={"favorite": True})
+    assert favorite.status_code == 200
+    assert client.get("/api/sessions", headers=guest_a).json()[0]["favorite"] is True
+
+
+def test_guest_workspace_rejects_malformed_session_token():
+    response = client.get("/api/sessions", headers={"X-Demo-Token": "not-a-guest-token"})
+    assert response.status_code == 401

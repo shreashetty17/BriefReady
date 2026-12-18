@@ -7,7 +7,7 @@ export default function AuthPage({
   onBackHome,
   auth,
   authError,
-  demoCredentials,
+  onGuestAccess,
 }) {
   const [mode, setMode] = useState(initialMode); // "signin" | "signup"
   const [name, setName] = useState("");
@@ -87,18 +87,18 @@ export default function AuthPage({
             : "Log in to continue where you left off."}
         </p>
 
-        {demoCredentials?.email && demoCredentials?.password && (
-          <section className="mt-5 border-2 border-[#0b132b] bg-[#f3f6fc] p-3" aria-label="Judge demo account">
-            <p className="font-mono text-[10px] font-black uppercase tracking-[0.1em]">Judge demo account</p>
-            <p className="mt-2 text-xs"><strong>Email:</strong> <code>{demoCredentials.email}</code></p>
-            <p className="mt-1 text-xs"><strong>Password:</strong> <code>{demoCredentials.password}</code></p>
+        {!isSignUp && (
+          <section className="mt-5 border-2 border-[#0b132b] bg-[#f3f6fc] p-3" aria-label="Guest demo workspace">
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.1em]">Just looking?</p>
+            <p className="mt-1 text-xs text-[#475569]">Open a temporary guest workspace. No account or password needed.</p>
             <button
               type="button"
-              onClick={() => { setMode("signin"); setEmail(demoCredentials.email); setPassword(demoCredentials.password); setError(""); }}
-              className="mt-3 border-2 border-[#0b132b] bg-[#2ee59d] px-3 py-2 font-mono text-[10px] font-black uppercase"
+              onClick={onGuestAccess}
+              className="mt-3 w-full border-2 border-[#0b132b] bg-[#2ee59d] px-3 py-3 font-mono text-xs font-black uppercase"
             >
-              Use demo account
+              Continue as guest
             </button>
+            <p className="mt-2 text-[10px] text-[#475569]">Guest briefs stay in this session and are cleared when the service restarts.</p>
           </section>
         )}
 

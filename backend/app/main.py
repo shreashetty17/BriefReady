@@ -58,14 +58,12 @@ app.add_middleware(
 
 @app.get("/api/health")
 def health_check() -> dict[str, object]:
-    demo_email = os.getenv("DEMO_EMAIL", "").strip()
-    demo_password = os.getenv("DEMO_PASSWORD", "")
     return {
         "status": "ok",
         "gemini_configured": bool(os.getenv("GEMINI_API_KEY", "").strip()),
         "storage_mode": "private_account" if supabase_config() else "ephemeral_in_memory",
         "auth": supabase_config(),
-        "demo_credentials": {"email": demo_email, "password": demo_password} if demo_email and demo_password else None,
+        "guest_mode_available": True,
     }
 
 
@@ -104,14 +102,15 @@ class FavoriteRequest(BaseModel):
 
 @app.get("/api/sessions")
 def list_sessions(store: Store) -> list[dict]:
-    return store.list() if isinstance(store, SupabaseSessionStore) else []
+    return store.list()
 
 
 @app.patch("/api/sessions/{session_id}/favorite")
 def favorite_session(session_id: str, payload: FavoriteRequest, store: Store) -> dict:
-    if not isinstance(store, SupabaseSessionStore):
-        raise HTTPException(503, "Account storage is not configured.")
-    store.favorite(session_id, payload.favorite)
+    try:
+        store.favorite(session_id, payload.favorite)
+    except KeyError as exc:
+        raise HTTPException(404, "Brief not found.") from exc
     return {"favorite": payload.favorite}
 
 
