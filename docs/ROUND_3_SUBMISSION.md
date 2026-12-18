@@ -42,7 +42,7 @@ BriefReady turns an unstructured client request into a reviewable project brief.
 - Evidence benchmark: `cd backend; python evaluation/evaluate_evidence.py` (30 labelled requests; metrics listed above).
 - Frontend production build: `cd frontend; npm ci; npm run build` (passed after the sample-entry UI change).
 - Core failure cases covered in backend tests include empty input, malformed AI output, AI timeout, unsupported quote downgrading, embedded instructions treated as request data, preview isolation, project profiles, and approval/revision behavior.
-- Live check: guest sign-in reached the dashboard and showed the empty state. A full browser end-to-end journey through analyze, clarify, compare, approval, and refresh still needs a final human/device check.
+- Live browser journey: guest sign-in, empty state, one-click sample, EvidenceLock analysis, ClarityLoop answer, ScopeIQ comparison, overall brief, refresh recovery, draft sharing, approval recording, and revision start were exercised on the deployed site. The approved snapshot remained visible after the revision began.
 
 ## Roadmap
 
