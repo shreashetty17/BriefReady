@@ -38,7 +38,7 @@ BriefReady turns an unstructured client request into a reviewable project brief.
 
 ## Testing evidence
 
-- Backend reliability tests: `cd backend; .venv\\Scripts\\pytest.exe -v` (13 tests passed in the prior recorded run).
+- Backend reliability tests: `cd backend; python -m pytest -v` (13 tests passed in the prior recorded run).
 - Evidence benchmark: `cd backend; python evaluation/evaluate_evidence.py` (30 labelled requests; metrics listed above).
 - Frontend production build: `cd frontend; npm ci; npm run build` (passed after the sample-entry UI change).
 - Core failure cases covered in backend tests include empty input, malformed AI output, AI timeout, unsupported quote downgrading, embedded instructions treated as request data, preview isolation, project profiles, and approval/revision behavior.
