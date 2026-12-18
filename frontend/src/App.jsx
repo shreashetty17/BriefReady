@@ -387,6 +387,7 @@ function Workspace({ account, auth, authError, guestToken }) {
         <DashboardPage
           key={route}
           favoritesOnly={route === "favorites"}
+          guestMode={Boolean(guestToken)}
           briefs={briefs}
           onNewReview={handleStartNewReview}
           onOpenBrief={handleOpenSavedBrief}
@@ -405,6 +406,7 @@ function Workspace({ account, auth, authError, guestToken }) {
           setRequestText={setRequestText}
           privacyAck={privacyAck}
           setPrivacyAck={setPrivacyAck}
+          guestMode={Boolean(guestToken)}
           session={session}
           preview={preview}
           loadingAnalyze={loadingAnalyze}

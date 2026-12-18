@@ -32,6 +32,7 @@ function formatUpdatedAt(isoString) {
 export default function DashboardPage({
   briefs = [],
   favoritesOnly = false,
+  guestMode = false,
   onNewReview,
   onOpenBrief,
   onToggleFavorite,
@@ -98,7 +99,7 @@ export default function DashboardPage({
               {briefs.length}
             </p>
             <p className="mt-1 font-mono text-[11px] uppercase text-[#475569]">
-              Saved to your account
+              {guestMode ? "Temporary guest session" : "Saved to your account"}
             </p>
           </div>
 
@@ -146,7 +147,9 @@ export default function DashboardPage({
               Your briefs
             </h2>
             <p className="mt-1 text-sm text-[#475569]">
-              Reviewed requests saved to your account.
+              {guestMode
+                ? "Briefs in this temporary guest workspace."
+                : "Reviewed requests saved to your account."}
             </p>
           </div>
 

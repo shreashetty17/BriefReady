@@ -16,6 +16,8 @@ export function formatQuestionsForClient(session) {
 export function formatDraftBrief(session) {
   if (!session) return "";
   const deliverables = (session.checklist || []).filter((c) => !c.is_acceptance_criterion);
+  const suggestions = deliverables.filter((c) => c.source === "rule_engine");
+  const confirmedDeliverables = deliverables.filter((c) => c.source !== "rule_engine");
   const acceptance = (session.checklist || []).filter((c) => c.is_acceptance_criterion);
   const exclusions = session.exclusions || [];
   const openDecisions = session.open_decisions || [];
@@ -24,15 +26,20 @@ export function formatDraftBrief(session) {
     `# ${session.project_title} — Project Brief`,
     `Readiness: ${session.readiness.resolved_count}/${session.readiness.total_count} fields confirmed (${session.readiness.is_ready ? "Ready for quote" : "Open decisions remain"})`,
     "",
-    "## Draft Deliverables Checklist",
+    "## Confirmed Deliverables",
   ];
 
-  if (deliverables.length === 0) {
+  if (confirmedDeliverables.length === 0) {
     lines.push("- No confirmed deliverables yet.");
   } else {
-    deliverables.forEach((item) => {
+    confirmedDeliverables.forEach((item) => {
       lines.push(`- [${item.checked ? "x" : " "}] ${item.text}`);
     });
+  }
+
+  if (suggestions.length > 0) {
+    lines.push("", "## Suggested scope additions (not confirmed)");
+    suggestions.forEach((item) => lines.push(`- [ ] ${item.text}`));
   }
 
   if (acceptance.length > 0) {
