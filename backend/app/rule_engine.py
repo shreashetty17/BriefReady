@@ -572,6 +572,7 @@ def verify_and_assemble_session(
         # Only confirmed non-negation deliverables enter the draft checklist
         if (
             status == "confirmed"
+            and bool(matched_quote)
             and "negation" not in flags
             and category != "constraint"
             and field_key not in ("budget", "deadline")

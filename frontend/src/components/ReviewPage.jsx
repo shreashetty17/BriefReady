@@ -52,7 +52,7 @@ const STEPS = {
 };
 
 export default function ReviewPage({
-  step, requestText, setRequestText, privacyAck, setPrivacyAck, session, preview,
+  step, requestText, setRequestText, privacyAck, setPrivacyAck, guestMode = false, session, preview,
   loadingAnalyze, analyzeError, busyAction, actionError, healthInfo, onAnalyze,
   onRunPreview, onClosePreview, onClarify, onUndo, onNavigate,
 }) {
@@ -189,7 +189,9 @@ export default function ReviewPage({
                   <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                   Privacy &amp; AI notice:
                 </span>{" "}
-                This request and its review are saved to your account. You can delete the brief from your dashboard.
+                {guestMode
+                  ? "This review is saved in your temporary guest session and may be cleared when the browser session ends or the service restarts. Use sample or synthetic text; avoid sensitive client information."
+                  : "This request and its review are saved to your account. You can delete the brief from your dashboard."}
                 {healthInfo?.gemini_configured
                   ? " Uses server-side Gemini API for structured extraction."
                   : " Running with the local Python rule engine."}
