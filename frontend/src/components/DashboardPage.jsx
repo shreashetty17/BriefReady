@@ -10,6 +10,8 @@ import {
   Trash2,
 } from "lucide-react";
 
+const SAMPLE_REQUEST = "Build a modern website for my bakery with online ordering. I need it ASAP.";
+
 function formatDateLabel() {
   return new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -188,6 +190,16 @@ export default function DashboardPage({
               <span>Create a review</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
+            {!favoritesOnly && briefs.length === 0 && (
+              <button
+                type="button"
+                onClick={() => onNewReview(SAMPLE_REQUEST)}
+                className="mt-3 inline-flex items-center gap-2 border-2 border-[#0b132b] bg-[#2448e8] px-5 py-3 font-mono text-xs font-black uppercase tracking-[0.1em] text-white shadow-brutal-sm brutal-press hover:bg-[#1d3ccc]"
+              >
+                <span>Try a sample request</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
         ) : (
           <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">

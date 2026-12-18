@@ -256,12 +256,12 @@ function Workspace({ account, auth, authError, guestToken }) {
     }
   };
 
-  const handleStartNewReview = () => {
+  const handleStartNewReview = (initialRequest = "") => {
     if (busyAction || loadingAnalyze) return;
     setPrivacyAck(false);
     setSession(null);
     setPreview(null);
-    setRequestText("");
+    setRequestText(typeof initialRequest === "string" ? initialRequest : "");
     setAnalyzeError("");
     setActionError("");
     navigate("request");
