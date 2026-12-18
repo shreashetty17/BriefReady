@@ -177,19 +177,22 @@ export default function LandingPage({
             <button
               type="button"
               onClick={() => onNavigateAuth("signin")}
-              className="hidden text-xs font-extrabold uppercase tracking-[0.1em] text-[#0b132b] underline-offset-4 hover:text-[#2448e8] hover:underline sm:block"
+              className={isAuthenticated
+                ? "inline-flex items-center gap-1.5 border-2 border-[#0b132b] bg-[#2448e8] px-2 py-2.5 text-xs font-black uppercase tracking-[0.08em] min-[360px]:px-4 text-white shadow-brutal-sm brutal-press hover:bg-[#1d3ccc]"
+                : "hidden text-xs font-extrabold uppercase tracking-[0.1em] text-[#0b132b] underline-offset-4 hover:text-[#2448e8] hover:underline sm:block"}
             >
               {isAuthenticated ? "Workspace" : "Log in"}
+              {isAuthenticated && <ArrowUpRight className="hidden h-4 w-4 min-[360px]:block" aria-hidden="true" />}
             </button>
 
-            <button
+            {!isAuthenticated && <button
               type="button"
               onClick={() => onNavigateAuth("signin")}
               className="inline-flex items-center gap-1.5 border-2 border-[#0b132b] bg-[#2ee59d] px-2 py-2.5 text-xs font-black uppercase tracking-[0.08em] min-[360px]:px-4 text-[#0b132b] shadow-brutal-sm brutal-press hover:bg-[#22d38d]"
             >
-              <span>{isAuthenticated ? "Open App" : "Start here"}</span>
+              <span>Start here</span>
               <ArrowUpRight className="hidden h-4 w-4 min-[360px]:block" aria-hidden="true" />
-            </button>
+            </button>}
           </div>
         </div>
       </header>
