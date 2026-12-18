@@ -1,0 +1,412 @@
+[
+  {
+    "id": "Bakery order website",
+    "request": "Build a website for my bakery with online ordering. I need it ASAP.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      },
+      {
+        "field_key": "ordering",
+        "quote": "online ordering",
+        "expected_status": "confirmed"
+      },
+      {
+        "field_key": "deadline",
+        "quote": "ASAP",
+        "expected_status": "unclear"
+      }
+    ]
+  },
+  {
+    "id": "Portfolio pages",
+    "request": "Create a portfolio website for a photographer. Make it modern.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      },
+      {
+        "field_key": "design_style",
+        "quote": "modern",
+        "expected_status": "unclear"
+      }
+    ]
+  },
+  {
+    "id": "Freelance site",
+    "request": "Build a website for my design studio with four pages.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      },
+      {
+        "field_key": "pages",
+        "quote": "four pages",
+        "expected_status": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "Restaurant order flow",
+    "request": "Need a restaurant website with online ordering, no online payments.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      },
+      {
+        "field_key": "payment",
+        "quote": "no online payments",
+        "expected_status": "confirmed"
+      },
+      {
+        "field_key": "ordering",
+        "quote": "online ordering",
+        "expected_status": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "Clinic site",
+    "request": "Create a website for a clinic. We will provide the photos.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      },
+      {
+        "field_key": "content",
+        "quote": "We will provide the photos",
+        "expected_status": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "Yoga studio",
+    "request": "Build a website for my yoga studio with three pages and a clean look.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      },
+      {
+        "field_key": "design_style",
+        "quote": "clean",
+        "expected_status": "unclear"
+      },
+      {
+        "field_key": "pages",
+        "quote": "three pages",
+        "expected_status": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "Online shop",
+    "request": "Create an ecommerce website for my craft store with a $2,000 budget.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      },
+      {
+        "field_key": "budget",
+        "quote": "$2,000",
+        "expected_status": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "Consultant site",
+    "request": "Need a landing page for my consulting practice. Launch by Friday.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "landing page"
+      },
+      {
+        "field_key": "deadline",
+        "quote": "by Friday",
+        "expected_status": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "Bakery refresh",
+    "request": "Refresh the website for our bakery; make it fast and deliver soon.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      },
+      {
+        "field_key": "speed_target",
+        "quote": "fast",
+        "expected_status": "unclear"
+      },
+      {
+        "field_key": "deadline",
+        "quote": "soon",
+        "expected_status": "unclear"
+      }
+    ]
+  },
+  {
+    "id": "School site",
+    "request": "Build a website for a school with five pages.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      },
+      {
+        "field_key": "pages",
+        "quote": "five pages",
+        "expected_status": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "Pet app",
+    "request": "Build a mobile app for dog walking bookings.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      }
+    ]
+  },
+  {
+    "id": "Fitness app",
+    "request": "Create a mobile app for my fitness coaching business.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      }
+    ]
+  },
+  {
+    "id": "Android app",
+    "request": "Need an Android app for a neighborhood group.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      }
+    ]
+  },
+  {
+    "id": "iOS app",
+    "request": "Build an iOS app for tracking garden tasks.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      }
+    ]
+  },
+  {
+    "id": "Delivery app",
+    "request": "Create a mobile app for food delivery with online payments.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      },
+      {
+        "field_key": "payment",
+        "quote": "online payments",
+        "expected_status": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "Travel app",
+    "request": "Make an iPhone app for a local travel guide.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      }
+    ]
+  },
+  {
+    "id": "Budget app",
+    "request": "Build a mobile app for personal budgeting; no bank connection.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      }
+    ]
+  },
+  {
+    "id": "Learning app",
+    "request": "Create an Android app for language lessons.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      }
+    ]
+  },
+  {
+    "id": "Care app",
+    "request": "Build a mobile app for scheduling clinic visits.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      }
+    ]
+  },
+  {
+    "id": "Community app",
+    "request": "Need a mobile app for a community garden, two platforms.",
+    "expected_project_type": "mobile_app",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "app"
+      }
+    ]
+  },
+  {
+    "id": "Sales dashboard",
+    "request": "Build a sales analytics dashboard for our team.",
+    "expected_project_type": "data_dashboard",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "dashboard"
+      }
+    ]
+  },
+  {
+    "id": "Support metrics",
+    "request": "Create a dashboard for customer support response times.",
+    "expected_project_type": "data_dashboard",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "dashboard"
+      }
+    ]
+  },
+  {
+    "id": "Finance dashboard",
+    "request": "Need a data dashboard to track monthly expenses.",
+    "expected_project_type": "data_dashboard",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "dashboard"
+      }
+    ]
+  },
+  {
+    "id": "Inventory dashboard",
+    "request": "Build an inventory dashboard with daily refresh.",
+    "expected_project_type": "data_dashboard",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "dashboard"
+      },
+      {
+        "field_key": "dashboard_refresh",
+        "quote": "daily refresh",
+        "expected_status": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "School analytics",
+    "request": "Create a reporting dashboard for student attendance.",
+    "expected_project_type": "data_dashboard",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "dashboard"
+      }
+    ]
+  },
+  {
+    "id": "Campaign dashboard",
+    "request": "Build a data visualization dashboard for a campaign.",
+    "expected_project_type": "data_dashboard",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "dashboard"
+      }
+    ]
+  },
+  {
+    "id": "Operations dashboard",
+    "request": "Need a dashboard for warehouse operations with five views.",
+    "expected_project_type": "data_dashboard",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "dashboard"
+      }
+    ]
+  },
+  {
+    "id": "Web metrics",
+    "request": "Create an analytics dashboard for website traffic.",
+    "expected_project_type": "data_dashboard",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "dashboard"
+      }
+    ]
+  },
+  {
+    "id": "Marketing website",
+    "request": "Build a marketing website for our new product.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      }
+    ]
+  },
+  {
+    "id": "Event website",
+    "request": "Create an event website for the annual design conference.",
+    "expected_project_type": "website",
+    "expected_critical": [
+      {
+        "field_key": "project_goal",
+        "quote": "website"
+      }
+    ]
+  }
+]

@@ -59,18 +59,21 @@ export default function App() {
     };
   }, []);
 
-  return <Workspace key={account?.id || "signed-out"} account={account} auth={auth} authError={authError} />;
+  const guestToken = window.sessionStorage.getItem("briefready_guest_token");
+  return <Workspace key={guestToken || account?.id || "signed-out"} account={account} auth={auth} authError={authError} guestToken={guestToken} />;
 }
 
-function Workspace({ account, auth, authError }) {
+function Workspace({ account, auth, authError, guestToken }) {
   const [route, setRoute] = useState(getRouteFromPath);
   const [authMode, setAuthMode] = useState("signin");
-  const user = account && { email: account.email, name: account.user_metadata?.name || account.email };
+  const user = guestToken
+    ? { email: "Guest workspace", name: "Guest" }
+    : account && { email: account.email, name: account.user_metadata?.name || account.email };
   const [briefs, setBriefs] = useState([]);
   const [session, setSession] = useState(null);
   const [requestText, setRequestText] = useState("");
-  const [loadingBriefs, setLoadingBriefs] = useState(Boolean(account));
-  const activeKey = account && `briefready_active_${account.id}`;
+  const [loadingBriefs, setLoadingBriefs] = useState(Boolean(account || guestToken));
+  const activeKey = guestToken ? "briefready_active_guest" : account && `briefready_active_${account.id}`;
   const [privacyAck, setPrivacyAck] = useState(false);
   const [preview, setPreview] = useState(null);
   const [healthInfo, setHealthInfo] = useState(null);
@@ -129,8 +132,8 @@ function Workspace({ account, auth, authError }) {
   };
 
   useEffect(() => {
-    if (account && route === "auth") navigate("dashboard");
-  }, [account, route]);
+    if ((account || guestToken) && route === "auth") navigate("dashboard");
+  }, [account, guestToken, route]);
 
   const upsertBrief = (nextSession) => {
     if (!nextSession?.session_id) return;
@@ -236,6 +239,23 @@ function Workspace({ account, auth, authError }) {
     }
   };
 
+  const handleApproval = async (action, feedback = "") => {
+    if (!session || busyAction) return false;
+    setActionError("");
+    setBusyAction(true);
+    try {
+      const updated = await api.updateApproval(session.session_id, action, feedback);
+      setSession(updated);
+      upsertBrief(updated);
+      return true;
+    } catch (err) {
+      setActionError(err.message || "Could not update the approval record.");
+      return false;
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
   const handleStartNewReview = () => {
     if (busyAction || loadingAnalyze) return;
     setPrivacyAck(false);
@@ -302,6 +322,12 @@ function Workspace({ account, auth, authError }) {
   };
 
   const handleSignOut = async () => {
+    if (guestToken) {
+      window.sessionStorage.removeItem("briefready_guest_token");
+      window.sessionStorage.removeItem(activeKey);
+      window.location.assign("/");
+      return;
+    }
     const { error } = await auth.auth.signOut({ scope: "local" });
     if (error) {
       setActionError(error.message);
@@ -337,6 +363,12 @@ function Workspace({ account, auth, authError }) {
         onBackHome={() => navigate("landing")}
         auth={auth}
         authError={authError}
+        onGuestAccess={() => {
+          const bytes = window.crypto.getRandomValues(new Uint8Array(32));
+          const token = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+          window.sessionStorage.setItem("briefready_guest_token", token);
+          window.location.assign("/dashboard");
+        }}
       />
     );
   }
@@ -398,6 +430,7 @@ function Workspace({ account, auth, authError }) {
           busyAction={busyAction}
           onBackToScope={() => navigate("scopeiq")}
           onSaveBrief={handleSaveBrief}
+          onApproval={handleApproval}
           onUndo={handleUndo}
           onNewReview={handleStartNewReview}
           onBackToDashboard={() => navigate("dashboard")}

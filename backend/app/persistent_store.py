@@ -1,18 +1,34 @@
 from __future__ import annotations
 
 import os
+import re
+from collections import OrderedDict
 from datetime import datetime, timezone
 from typing import Annotated
 from uuid import UUID
 
 import httpx
-from fastapi import Depends, HTTPException
+from fastapi import Depends, Header, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from .models import ReviewSession
-from .session_store import session_store
+from .session_store import InMemorySessionStore, session_store
 
 bearer = HTTPBearer(auto_error=False)
+_guest_stores: OrderedDict[str, InMemorySessionStore] = OrderedDict()
+
+
+def _guest_store(token: str) -> InMemorySessionStore:
+    if not re.fullmatch(r"[a-f0-9]{64}", token):
+        raise HTTPException(401, "Guest session expired. Start a new guest session.")
+    store = _guest_stores.get(token)
+    if store is None:
+        store = InMemorySessionStore()
+        _guest_stores[token] = store
+    _guest_stores.move_to_end(token)
+    while len(_guest_stores) > 500:
+        _guest_stores.popitem(last=False)
+    return store
 
 
 def supabase_config() -> dict[str, str] | None:
@@ -140,7 +156,12 @@ class SupabaseSessionStore:
         self.snapshots("DELETE", params={"id": f"eq.{session_id}"})
 
 
-def get_store(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
+def get_store(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+    guest_token: Annotated[str | None, Header(alias="X-Demo-Token")] = None,
+):
+    if guest_token:
+        return _guest_store(guest_token)
     config = supabase_config()
     if not config:
         if os.getenv("RENDER"):

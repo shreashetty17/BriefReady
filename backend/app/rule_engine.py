@@ -102,6 +102,11 @@ WEBSITE_HINTS = [
     "pages",
 ]
 
+PROJECT_TYPE_HINTS = {
+    "mobile_app": ("mobile app", "ios app", "android app", "iphone app"),
+    "data_dashboard": ("dashboard", "analytics dashboard", "reporting dashboard", "data visualization"),
+}
+
 
 def load_decision_graph() -> dict[str, Any]:
     with GRAPH_PATH.open("r", encoding="utf-8") as f:
@@ -156,6 +161,9 @@ def detect_prompt_injection(text: str) -> bool:
 
 def detect_project_type(text: str) -> str:
     lower = text.lower()
+    for project_type, hints in PROJECT_TYPE_HINTS.items():
+        if any(hint in lower for hint in hints):
+            return project_type
     return "website" if any(hint in lower for hint in WEBSITE_HINTS) else "general"
 
 
@@ -229,7 +237,7 @@ def analyze_with_rules(request_text: str) -> dict[str, Any]:
 
     # 1. Project goal / website deliverable
     goal_match = re.search(
-        r"(?:website|site|landing page)\s+for\s+(?:my|our|a|an)?\s*[a-z0-9\s]{2,35}|(?:build|create|need)\s+(?:a|an)?\s*[a-z0-9\s]{0,20}(?:website|site|app|project)",
+        r"(?:website|site|landing page|mobile app|dashboard)\s+for\s+(?:my|our|a|an)?\s*[a-z0-9\s]{2,35}|(?:build|create|need|make)\s+(?:a|an)?\s*[a-z0-9\s]{0,20}(?:website|site|app|dashboard|project)",
         extraction_text,
         flags=re.IGNORECASE,
     )
@@ -239,9 +247,10 @@ def analyze_with_rules(request_text: str) -> dict[str, Any]:
         bakery_m = re.search(r"website\s+for\s+my\s+bakery", extraction_text, flags=re.IGNORECASE)
         if bakery_m:
             q = bakery_m.group(0)
-        statement = "Bakery website" if "bakery" in lower else (
-            "Website build" if project_type == "website" else "Project deliverable"
-        )
+        statement = "Bakery website" if "bakery" in lower else {
+            "website": "Website build", "mobile_app": "Mobile app",
+            "data_dashboard": "Data dashboard", "general": "Project deliverable",
+        }[project_type]
         items.append(
             {
                 "category": "deliverable",
@@ -276,6 +285,36 @@ def analyze_with_rules(request_text: str) -> dict[str, Any]:
                 "text": "Online payment integration (excluded by client)",
                 "category": "payment",
                 "source": "original_request",
+            }
+        )
+    else:
+        payment_m = re.search(r"\bonline\s+payments?\b", extraction_text, flags=re.IGNORECASE)
+        if payment_m:
+            items.append(
+                {
+                    "category": "payment",
+                    "field_key": "payment",
+                    "statement": "Online payments",
+                    "status": "confirmed",
+                    "quote": payment_m.group(0),
+                    "source": "original_request",
+                    "flags": [],
+                    "reason": "Online payment support was explicitly requested.",
+                }
+            )
+
+    refresh_m = re.search(r"\b(?:daily|hourly|weekly|real[- ]time)\s+refresh\b", extraction_text, flags=re.IGNORECASE)
+    if refresh_m and project_type == "data_dashboard":
+        items.append(
+            {
+                "category": "performance",
+                "field_key": "dashboard_refresh",
+                "statement": refresh_m.group(0).title(),
+                "status": "confirmed",
+                "quote": refresh_m.group(0),
+                "source": "original_request",
+                "flags": [],
+                "reason": "Dashboard refresh cadence was explicitly stated.",
             }
         )
 
@@ -369,7 +408,7 @@ def analyze_with_rules(request_text: str) -> dict[str, Any]:
         )
     else:
         # Check explicit date mention like "by Friday" or "by May 15"
-        date_m = re.search(r"\bby\s+(?:[A-Z][a-z]+\s+\d{1,2}|next\s+\w+|\d{1,2}[/-]\d{1,2})\b", extraction_text)
+        date_m = re.search(r"\bby\s+(?:[A-Z][a-z]+(?:\s+\d{1,2})?|next\s+\w+|\d{1,2}[/-]\d{1,2})\b", extraction_text)
         if date_m:
             items.append(
                 {
@@ -468,7 +507,7 @@ def verify_and_assemble_session(
     """Validate quotes against original_request, inject missing fields, and build ReviewSession."""
     graph = load_decision_graph()
     project_type = raw_extraction.get("project_type") or detect_project_type(original_request)
-    if project_type not in ("website", "general"):
+    if project_type not in ("website", "general", "mobile_app", "data_dashboard"):
         project_type = "general"
 
     project_title = raw_extraction.get("project_title") or _derive_project_title(original_request, project_type)
@@ -565,10 +604,13 @@ def verify_and_assemble_session(
         fkey = field["key"]
         if fkey in covered_fields:
             continue
+        applies_to = field.get("applies_to")
+        if applies_to and project_type not in applies_to:
+            continue
         if field.get("applies_when") == "ordering_mentioned_or_ecommerce" and not has_ordering:
             continue
         # For general unknown project types, keep project_goal, deadline, content, budget, completion
-        if project_type == "general" and fkey in ("pages", "design_style"):
+        if project_type in ("general", "mobile_app", "data_dashboard") and fkey in ("pages", "design_style"):
             continue
 
         verified_requirements.append(
@@ -644,7 +686,9 @@ def _recompute_derived_state(session: ReviewSession, graph: dict[str, Any]) -> N
     ordering_req = next((r for r in session.requirements if r.field_key == "ordering"), None)
     ordering_needs_method = bool(ordering_req and "method_undecided" in ordering_req.flags)
 
-    for qid, dec in decisions_map.items():
+    profile_decisions = graph.get("profile_decisions", {}).get(session.project_type, {})
+    active_decisions = {**decisions_map, **profile_decisions}
+    for qid, dec in active_decisions.items():
         fkey = dec["field_key"]
         existing = existing_by_id.get(qid)
         if existing and existing.status in ("answered", "skipped"):
@@ -875,6 +919,7 @@ def generate_scope_preview(
     """ScopeIQ: Generate two what-if previews on deep copies without changing confirmed session."""
     graph = load_decision_graph()
     decision = graph["decisions"].get(question_id)
+    decision = decision or graph.get("profile_decisions", {}).get(session.project_type, {}).get(question_id)
     if not decision or len(decision["options"]) < 2:
         raise ValueError(f"No preview decision options available for question '{question_id}'.")
 

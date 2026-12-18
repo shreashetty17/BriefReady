@@ -7,6 +7,7 @@ export default function AuthPage({
   onBackHome,
   auth,
   authError,
+  onGuestAccess,
 }) {
   const [mode, setMode] = useState(initialMode); // "signin" | "signup"
   const [name, setName] = useState("");
@@ -85,6 +86,21 @@ export default function AuthPage({
             ? "Create a private workspace for every brief you scope."
             : "Log in to continue where you left off."}
         </p>
+
+        {!isSignUp && (
+          <section className="mt-5 border-2 border-[#0b132b] bg-[#f3f6fc] p-3" aria-label="Guest demo workspace">
+            <p className="font-mono text-[10px] font-black uppercase tracking-[0.1em]">Just looking?</p>
+            <p className="mt-1 text-xs text-[#475569]">Open a temporary guest workspace. No account or password needed.</p>
+            <button
+              type="button"
+              onClick={onGuestAccess}
+              className="mt-3 w-full border-2 border-[#0b132b] bg-[#2ee59d] px-3 py-3 font-mono text-xs font-black uppercase"
+            >
+              Continue as guest
+            </button>
+            <p className="mt-2 text-[10px] text-[#475569]">Guest briefs stay in this session and are cleared when the service restarts.</p>
+          </section>
+        )}
 
         {/* Mode Switcher */}
         <div className="mt-6 grid grid-cols-2 border-2 border-[#0b132b] bg-[#f3f6fc] p-1">
