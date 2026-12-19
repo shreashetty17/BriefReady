@@ -6,7 +6,7 @@ Team: Neural Ninjas
 
 - Live app: https://briefready-jb7v.onrender.com/
 - Source: https://github.com/shreashetty17/BriefReady
-- Judge entry: choose **Log in**, then **Continue as guest**. No password is needed.
+- Judge entry: choose **Start Here**, then choose **Continue as guest** for a temporary demo or complete the sign-up form. The separate **Log in** link opens a login-only page.
 - Guest data is temporary and isolated by browser session. It is cleared when that browser session ends or the service restarts. Use synthetic input in the guest workspace.
 
 ## Product and features
