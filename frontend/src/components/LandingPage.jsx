@@ -187,7 +187,7 @@ export default function LandingPage({
 
             {!isAuthenticated && <button
               type="button"
-              onClick={() => onNavigateAuth("signin")}
+              onClick={() => onNavigateAuth("signup")}
               className="inline-flex items-center gap-1.5 border-2 border-[#0b132b] bg-[#2ee59d] px-2 py-2.5 text-xs font-black uppercase tracking-[0.08em] min-[360px]:px-4 text-[#0b132b] shadow-brutal-sm brutal-press hover:bg-[#22d38d]"
             >
               <span>Start here</span>
@@ -230,7 +230,7 @@ export default function LandingPage({
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
-                  onClick={() => onNavigateAuth("signin")}
+                  onClick={() => onNavigateAuth("signup")}
                   className="inline-flex items-center gap-2 border-2 border-[#0b132b] bg-[#2ee59d] px-6 py-4 text-sm font-black uppercase tracking-[0.06em] text-[#0b132b] shadow-brutal brutal-press hover:bg-[#22d38d]"
                 >
                   <span>Start here</span>

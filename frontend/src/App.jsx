@@ -11,7 +11,8 @@ import BriefPage from "./components/BriefPage.jsx";
 
 const ROUTE_PATHS = {
   landing: "/",
-  auth: "/auth",
+  login: "/login",
+  signup: "/signup",
   dashboard: "/dashboard",
   favorites: "/favorites",
   request: "/request",
@@ -24,7 +25,8 @@ const ROUTE_PATHS = {
 function getRouteFromPath() {
   const path = window.location.pathname;
   if (path === "/how-it-works") return "how-it-works";
-  if (path === "/auth") return "auth";
+  if (path === "/login" || path === "/auth") return "login";
+  if (path === "/signup") return "signup";
   if (path === "/dashboard") return "dashboard";
   if (path === "/favorites") return "favorites";
   if (path === "/request" || path === "/workspace") return "request";
@@ -65,7 +67,6 @@ export default function App() {
 
 function Workspace({ account, auth, authError, guestToken }) {
   const [route, setRoute] = useState(getRouteFromPath);
-  const [authMode, setAuthMode] = useState("signin");
   const user = guestToken
     ? { email: "Guest workspace", name: "Guest" }
     : account && { email: account.email, name: account.user_metadata?.name || account.email };
@@ -132,7 +133,7 @@ function Workspace({ account, auth, authError, guestToken }) {
   };
 
   useEffect(() => {
-    if ((account || guestToken) && route === "auth") navigate("dashboard");
+    if ((account || guestToken) && (route === "login" || route === "signup")) navigate("dashboard");
   }, [account, guestToken, route]);
 
   const upsertBrief = (nextSession) => {
@@ -347,19 +348,20 @@ function Workspace({ account, auth, authError, guestToken }) {
           if (user) {
             navigate("dashboard");
           } else {
-            setAuthMode(mode);
-            navigate("auth");
+            navigate(mode === "signup" ? "signup" : "login");
           }
         }}
       />
     );
   }
 
-  // Unauthenticated access to /auth or gated routes renders AuthPage directly
-  if (route === "auth" || !user) {
+  // Sign-in and sign-up each have a focused page; gated routes send visitors to sign-in.
+  if (route === "login" || route === "signup" || !user) {
     return (
       <AuthPage
-        initialMode={authMode}
+        key={route === "signup" ? "signup" : "login"}
+        initialMode={route === "signup" ? "signup" : "signin"}
+        onNavigateMode={(mode) => navigate(mode === "signup" ? "signup" : "login")}
         onBackHome={() => navigate("landing")}
         auth={auth}
         authError={authError}

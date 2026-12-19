@@ -4,12 +4,12 @@ import BrandLogo from "./BrandLogo.jsx";
 
 export default function AuthPage({
   initialMode = "signin",
+  onNavigateMode,
   onBackHome,
   auth,
   authError,
   onGuestAccess,
 }) {
-  const [mode, setMode] = useState(initialMode); // "signin" | "signup"
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,7 +17,7 @@ export default function AuthPage({
   const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const isSignUp = mode === "signup";
+  const isSignUp = initialMode === "signup";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -43,7 +43,7 @@ export default function AuthPage({
       const { data, error: authFailure } = isSignUp
         ? await auth.auth.signUp({
           ...credentials,
-          options: { data: { name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth` },
+          options: { data: { name: name.trim() }, emailRedirectTo: `${window.location.origin}/login` },
         })
         : await auth.auth.signInWithPassword(credentials);
       if (authFailure) throw authFailure;
@@ -74,10 +74,6 @@ export default function AuthPage({
 
       {/* Centered Crisp White Card */}
       <main className="mx-auto my-10 w-full max-w-md border-4 border-[#0b132b] bg-white p-7 shadow-brutal-lg sm:p-9">
-        <span className="inline-block border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-1 font-mono text-[11px] font-black uppercase tracking-[0.12em]">
-          {isSignUp ? "CREATE ACCOUNT" : "LOG IN"}
-        </span>
-
         <h1 className="mt-4 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#0b132b]">
           {isSignUp ? "START FREE" : "WELCOME BACK"}
         </h1>
@@ -101,38 +97,6 @@ export default function AuthPage({
             <p className="mt-2 text-[10px] text-[#475569]">Guest briefs stay in this session and are cleared when the service restarts.</p>
           </section>
         )}
-
-        {/* Mode Switcher */}
-        <div className="mt-6 grid grid-cols-2 border-2 border-[#0b132b] bg-[#f3f6fc] p-1">
-          <button
-            type="button"
-            onClick={() => {
-              setMode("signin");
-              setError("");
-            }}
-            className={`py-2 font-mono text-xs font-black uppercase tracking-[0.08em] transition ${
-              !isSignUp
-                ? "border-2 border-[#0b132b] bg-[#2ee59d] text-[#0b132b] shadow-brutal-sm"
-                : "border-2 border-transparent text-[#475569] hover:text-[#0b132b]"
-            }`}
-          >
-            Log in
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode("signup");
-              setError("");
-            }}
-            className={`py-2 font-mono text-xs font-black uppercase tracking-[0.08em] transition ${
-              isSignUp
-                ? "border-2 border-[#0b132b] bg-[#2ee59d] text-[#0b132b] shadow-brutal-sm"
-                : "border-2 border-transparent text-[#475569] hover:text-[#0b132b]"
-            }`}
-          >
-            Sign up
-          </button>
-        </div>
 
         {notice && <p role="status" className="mt-4 font-bold text-[#2448e8]">{notice}</p>}
 
@@ -210,21 +174,18 @@ export default function AuthPage({
           </button>
         </form>
 
-        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#475569]">
-          <span>
-            {isSignUp ? "Already have an account?" : "Don’t have an account?"}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              setMode(isSignUp ? "signin" : "signup");
-              setError("");
-            }}
-            className="border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-1 font-mono text-[11px] font-black uppercase text-[#0b132b] shadow-brutal-sm"
-          >
-            {isSignUp ? "LOG IN" : "SIGN UP"}
-          </button>
-        </div>
+        {!isSignUp && (
+          <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#475569]">
+            <span>Don&apos;t have an account?</span>
+            <button
+              type="button"
+              onClick={() => onNavigateMode?.("signup")}
+              className="border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-1 font-mono text-[11px] font-black uppercase text-[#0b132b] shadow-brutal-sm"
+            >
+              SIGN UP
+            </button>
+          </div>
+        )}
       </main>
 
       {/* Bottom Legal / Privacy Tag */}
