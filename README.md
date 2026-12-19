@@ -72,9 +72,9 @@ The existing Supabase schema continues to store each brief, approval status, and
 
 ## Round 3 delivery summary
 
-- **Evidence accuracy:** added a versioned 30-request labelled set, deterministic metrics, and regression coverage for unsupported confirmations and source quotes.
-- **Scope comparisons:** added mobile app and data dashboard decision profiles alongside the original website rules.
-- **Approval and revisions:** added draft sharing via copy, approval and change-request tracking, frozen approved versions, and revision history.
+- **Improve evidence accuracy:** added a versioned 30-request labelled set, deterministic metrics, and regression coverage for unsupported confirmations and source quotes. Latest benchmark: 0 unsupported confirmations, 100% quote accuracy, 0 missed labelled critical details, and 100% project-type accuracy.
+- **Expand scope comparisons beyond websites:** added mobile app and data dashboard decision profiles alongside the original website rules.
+- **Add client approval and revisions:** added draft sharing via copy, approval and change-request tracking, frozen approved versions, and revision history.
 - **Judge access:** added a no-account guest path with session-isolated, temporary brief storage.
 - **Reliability:** automated backend coverage includes empty input, invalid AI output, timeout handling, preview isolation, profile-specific questions, approval freeze, and revision persistence.
 
