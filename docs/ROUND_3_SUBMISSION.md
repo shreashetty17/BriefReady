@@ -25,9 +25,9 @@ BriefReady turns an unstructured client request into a reviewable project brief.
 
 ## Round 2 improvements delivered
 
-1. **Evidence accuracy:** a labelled regression set of 30 varied requests measures unsupported confirmations, source-quote accuracy, missed labelled critical details, and project-type accuracy. Recorded result on this set: 0 unsupported confirmations, 100% quote accuracy, 0 missed labelled critical details, and 100% project-type accuracy. This is a small labelled sample, not a guarantee for all client requests.
-2. **Scope comparisons:** added decision profiles and comparisons for mobile apps and data dashboards alongside the website profile.
-3. **Client approval and revisions:** added copy-to-share draft, owner-recorded approval/change requests, frozen approved checklist versions, and revision event history. There is no direct client-facing approval URL.
+1. **Improve evidence accuracy:** a labelled regression set of 30 varied requests measures unsupported confirmations, source-quote accuracy, missed labelled critical details, and project-type accuracy. Latest run: 0 unsupported confirmations, 100% quote accuracy, 0 missed labelled critical details, and 100% project-type accuracy. This is a small labelled sample, not a guarantee for all client requests.
+2. **Expand scope comparisons beyond websites:** added decision profiles and comparisons for mobile apps and data dashboards alongside the website profile.
+3. **Add client approval and revisions:** added copy-to-share draft, owner-recorded approval/change requests, frozen approved checklist versions, and revision event history. There is no direct client-facing approval URL.
 
 ## Additional Round 3 improvements
 
