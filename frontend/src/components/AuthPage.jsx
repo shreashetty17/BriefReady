@@ -4,7 +4,6 @@ import BrandLogo from "./BrandLogo.jsx";
 
 export default function AuthPage({
   initialMode = "signin",
-  onNavigateMode,
   onBackHome,
   auth,
   authError,
@@ -83,7 +82,7 @@ export default function AuthPage({
             : "Log in to continue where you left off."}
         </p>
 
-        {!isSignUp && (
+        {isSignUp && (
           <section className="mt-5 border-2 border-[#0b132b] bg-[#f3f6fc] p-3" aria-label="Guest demo workspace">
             <p className="font-mono text-[10px] font-black uppercase tracking-[0.1em]">Just looking?</p>
             <p className="mt-1 text-xs text-[#475569]">Open a temporary guest workspace. No account or password needed.</p>
@@ -174,18 +173,6 @@ export default function AuthPage({
           </button>
         </form>
 
-        {!isSignUp && (
-          <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#475569]">
-            <span>Don&apos;t have an account?</span>
-            <button
-              type="button"
-              onClick={() => onNavigateMode?.("signup")}
-              className="border-2 border-[#0b132b] bg-[#2ee59d] px-2.5 py-1 font-mono text-[11px] font-black uppercase text-[#0b132b] shadow-brutal-sm"
-            >
-              SIGN UP
-            </button>
-          </div>
-        )}
       </main>
 
       {/* Bottom Legal / Privacy Tag */}

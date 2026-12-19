@@ -361,7 +361,6 @@ function Workspace({ account, auth, authError, guestToken }) {
       <AuthPage
         key={route === "signup" ? "signup" : "login"}
         initialMode={route === "signup" ? "signup" : "signin"}
-        onNavigateMode={(mode) => navigate(mode === "signup" ? "signup" : "login")}
         onBackHome={() => navigate("landing")}
         auth={auth}
         authError={authError}

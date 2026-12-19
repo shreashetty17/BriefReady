@@ -66,7 +66,7 @@ In the Overall brief screen, **Share draft for approval** copies the client-read
 
 ## Guest demo workspace
 
-On the sign-in page, select **Continue as guest** to open a temporary workspace without email or password. The browser holds a random session token and the API keeps that guest's briefs separate from other guest sessions. Guest briefs are in memory: they disappear when the browser session ends or the service restarts. Use synthetic examples only; sign in for private, durable briefs.
+From the homepage, choose **Start Here**, then select **Continue as guest** for a temporary demo or create an account. The separate **Log in** page is for email and password sign-in only. The browser holds a random session token and the API keeps that guest's briefs separate from other guest sessions. Guest briefs are in memory: they disappear when the browser session ends or the service restarts. Use synthetic examples only; sign in for private, durable briefs.
 
 The existing Supabase schema continues to store each brief, approval status, and revision history in the owner's `review_snapshots` JSON record, protected by the existing row-level security policy. No additional database migration is needed.
 
